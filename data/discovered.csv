@@ -56,7 +56,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 1537690962,601130232,Bee Swarm Simulator,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 1554960397,605887098,Car Dealership Tycoon ,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 1730877806,648454481,[🎃HALLOWEEN PT 3] Grand Piece Online,,,2026-11-07,,2026-11-07,mild,,2026-11-29
-1788251222,659118871,Streamlined [ALPHA],,2018-05-17T18:50:22Z,2026-11-07,,,minimal,4360179,2026-11-28
+1788251222,659118871,Streamlined [ALPHA],,2018-05-17T18:50:22Z,2026-11-07,,,minimal,4360179,2026-11-29
 1801008322,661340744,Gear Tower 2,,,2026-11-07,,2026-11-07,mild,,2026-11-10
 1962086868,703124385,Tower of Hell,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 2134735070,747065879,🛒 [COME BACK AND BACK] ANIMATICA! Avatar Editor,https://tr.rbxcdn.com/180DAY-20d856b00ffaedb325b2611ed94d3713/150/150/Image/Webp/noFilter,,2026-11-14,,,minimal,,2026-11-29
@@ -126,7 +126,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 4620174796,1514363493,[ALPRS] Tennessee Roleplay Community,https://tr.rbxcdn.com/180DAY-1ced6299360d2175e7572f3e651b4c06/150/150/Image/Webp/noFilter,2020-01-21T21:26:04Z,2026-11-07,,,minimal,19184087,2026-11-21
 4622480690,1515869119,Coded Clothing Mall V3,,2020-01-22T21:37:06Z,2026-11-07,,,minimal,63288999,2026-11-29
 4623386862,1516533665,Piggy,,,2026-11-07,,2026-11-07,mild,,2026-11-29
-4632627223,1522593851,Black Grimoire: Sealing Magic,,,2026-11-07,,2026-11-07,mild,,2026-11-29
+4632627223,1522593851,Black Grimoire: Sealing Magic,,,2026-11-07,,2026-11-07,vng-rating-override,,2026-11-29
 4637668954,1525626450,[🦃 UPDATE!] Rensselaer County,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 4639625707,1526814825,[SALE] War Tycoon,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 4640354700,1527252839,Ben 10 Super Hero Time,,,2026-11-07,,2026-11-07,mild,,2026-11-29
@@ -202,7 +202,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 6205205961,2274830359,Escape Running Head,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 6222531507,2283649692,CHESS!,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 6225076142,2284882312,8th Annual Bloxy Awards,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
-6243699076,2294168059,[50% OFF] The Mimic,,,2026-11-07,,2026-11-07,mild,,2026-11-29
+6243699076,2294168059,The Mimic,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 6266940721,2308115211,StockRise: Stock Simulator,,,2026-11-07,,2026-11-07,minimal,,
 6270290407,2309918273,[🎃HOLLOVVEEN] VV: ULTIMATUM,,,2026-11-07,,2026-11-07,moderate,,2026-11-15
 6298464951,2324018757,Roblox Is Unbreakable,,,2026-11-07,,2026-11-07,moderate,,2026-11-28
@@ -225,7 +225,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 6558526079,2463681758,Anime World Tower Defense,,,2026-11-15,,2026-11-15,minimal,,2026-11-17
 6586268946,2478815382,[UPD] Ball Pit Simulator,,,2026-11-20,,2026-11-20,minimal,,2026-11-23
 6608498361,2491559356,Cursed Tank Simulator【HOLD THE LINE】,,,2026-11-07,,2026-11-07,mild,,2026-11-29
-6652606416,2501141430,Circuit Maker 2,,2021-04-08T01:49:09Z,2026-11-07,,,minimal,5770221,2026-11-22
+6652606416,2501141430,Circuit Maker 2,,2021-04-08T01:49:09Z,2026-11-07,,,minimal,5770221,2026-11-29
 6653964354,2501896830,Emergency Port-Marie 🚨,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 6667042496,2509333429,The Victoria Line,https://tr.rbxcdn.com/180DAY-9a35c3237a9099f49e4120cae891aa9c/150/150/Image/Webp/noFilter,,2026-11-14,,,minimal,,2026-11-14
 6686932749,2520686564,Thalassodromeus! | Prehistoria,,,2026-11-07,,2026-11-07,mild,,2026-11-29
@@ -250,7 +250,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 6924758805,2647834887,🔨 MM2 Aim Trainer,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 6934310111,2652888345,Avatar Simulator,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 6938803436,2655311011,[🌌] Anime Dimensions,,,2026-11-07,,2026-11-07,mild,,2026-11-29
-6939111033,2655478023,Escape Papa Pizza's Pizzeria! (SCARY OBBY),,,2026-11-08,,2026-11-08,mild,,2026-11-23
+6939111033,2655478023,Escape Papa Pizza's Pizzeria! (SCARY OBBY),,,2026-11-08,,2026-11-08,mild,,2026-11-29
 6961824067,2668101271,Fling Things and People,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 6989310863,2682938349,Wild Horse Islands,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 7041939546,2711375305,Catalog Avatar Creator,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
@@ -262,7 +262,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 7232621271,2816987917,Luobu Mystery Box Hunt,,,2026-11-15,,2026-11-15,minimal,,2026-11-18
 7232779505,2817076516,Type Race!,,,2026-11-07,,2026-11-07,minimal,,
 7243409883,2822776643,Elemental Magic Arena [⚙️],,,2026-11-11,,2026-11-11,mild,,2026-11-29
-7305309231,2851381018,Taxi Boss 🚖,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+7305309231,2851381018,[LIMITED] Taxi Boss 🚖,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 7331676440,2860485766,[😱] Horror Elevator!,https://tr.rbxcdn.com/180DAY-a3752dc92379fa8901b4d69ebca452bf/150/150/Image/Webp/noFilter,2021-08-26T01:53:30Z,2026-11-07,,,mild,58944633,2026-11-29
 7336302630,2862098693,Project Delta,,,2026-11-07,,2026-11-07,moderate,,2026-11-29
 7346416636,2865535599,Pop It Trading ✨,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
@@ -303,7 +303,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 8389627336,3211189518,Find Everything,,,2026-11-07,,,mild,,
 8416011646,3219540889, [🍂 FALL] Maple County,,,2026-11-07,,2026-11-07,moderate,,
 8446283285,3229518631,Heroes of Robloxia 2,,,2026-11-07,,,mild,,
-8455137364,3232181171,The Backrooms With Guns [UPD🥳],,,2026-11-07,,2026-11-07,mild,,2026-11-29
+8455137364,3232181171,The Backrooms With Guns,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 8457392226,3232838484,🎶 [V2.5] RH Dance Studio,https://tr.rbxcdn.com/180DAY-7e5837413a0ceff1b85303f62dc66dc4/150/150/Image/Webp/noFilter,2022-01-05T04:44:26Z,2026-11-07,,,minimal,93185302,2026-11-29
 8481844229,3240075297,Berry Avenue 🏠 RP,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 8554378337,3262314006,[👊UPD] Weapon Fighting Simulator,,,2026-11-07,,2026-11-07,minimal,,2026-11-10
@@ -357,6 +357,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 10228136016,3747388906,Fallen Survival🏹,,,2026-11-07,,2026-11-07,moderate,,2026-11-29
 10253248401,3754482795,Elemental Powers Tycoon,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 10260193230,3756501373,Meme Sea,,,2026-11-07,,2026-11-07,mild,,2026-11-29
+10272636261,3759884822,Infinite Tower Tycoon,,,2026-11-29,,2026-11-29,mild,,2026-11-29
 10277607801,3761186887,Apeirophobia,,,2026-11-08,,2026-11-08,mild,,2026-11-29
 10424585322,3801413348,⭐ Face Animations [Demo],https://tr.rbxcdn.com/180DAY-40c60da4c1726cc6f114905353bc42c6/150/150/Image/Webp/noFilter,2022-07-31T06:21:59Z,2026-11-07,,,minimal,75986099,2026-11-29
 10425361163,3801657309,CurioCity,,,2026-11-07,,,minimal,,
@@ -384,7 +385,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 10982620122,3958291198,[🧣] Undertale: Last Corridor,,,2026-11-09,,2026-11-09,moderate,,2026-11-24
 11106338443,3974441055,⚡Ultimate Dodgeball,https://tr.rbxcdn.com/180DAY-5fcffaef4d1b1e3038448afc9c44b31e/150/150/Image/Webp/noFilter,2022-09-28T14:57:04Z,2026-11-07,,,minimal,7257672,2026-11-13
 11145865512,3986508457,[NEW CAR] Car Driving Ultimate,https://tr.rbxcdn.com/180DAY-becdd6c6b137936e489bd00d2e92db10/150/150/Image/Webp/noFilter,2022-10-02T15:02:10Z,2026-11-07,,,minimal,269394403,2026-11-29
-11158043705,3990106548,[🦃] Baddies 💅,,,2026-11-07,,2026-11-07,mild,,2026-11-29
+11158043705,3990106548,Baddies 💅,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 11232592166,4007686136,Touch Soccer,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 11328835705,4034530348,Word Search!,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 11334800850,4036453752,Chainsaw Man Testing Place,https://tr.rbxcdn.com/180DAY-7d811cb5967d739dcce7a5fc6b7ceac1/150/150/Image/Webp/noFilter,2022-10-21T15:47:13Z,2026-11-12,,,mild,169457395,2026-11-13
@@ -597,7 +598,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 16572004551,5703870642,💪 Training Simulator,,,2026-11-11,,2026-11-11,mild,,2026-11-17
 16604539122,5713331975, [🔥JUGG] Bathroom Defense ,https://tr.rbxcdn.com/180DAY-3782e2eaab5cfbbe9eb3af61012806e9/150/150/Image/Webp/noFilter,,2026-11-20,,,minimal,,2026-11-23
 16605303570,5713659018,[⏰UPD!] Artemis Royale,https://tr.rbxcdn.com/180DAY-c37e42060e2137644bc2496da051b230/150/150/Image/Webp/noFilter,2024-03-03T06:27:54Z,2026-11-07,,,mild,39774985,2026-11-17
-16625391970,5720553711,NewSmith 🏡 RP [🗣️Talk to Kid!],,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+16625391970,5720553711,NewSmith 🏡 RP,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 16630762868,5721900060,Amazonian Survival EA,,,2026-11-07,,,mild,,
 16720848315,5747152246,My Little Pony RP,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 16732694052,5750914919,Fisch 🦃 [FISCHGIVING],,,2026-11-07,,2026-11-07,minimal,,2026-11-29
@@ -610,7 +611,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 16916122579,5809308870,Indian Bank Story,https://tr.rbxcdn.com/180DAY-4c7f9021b3aff9b12fd4486e0264683c/150/150/Image/Webp/noFilter,2024-03-29T04:50:04Z,2026-11-07,,,minimal,3287022,2026-11-17
 16927467487,5812546130,"[🚢🛠️] West Coast, Florida",,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 16948929364,5818442577,[BETA] Eternal,https://tr.rbxcdn.com/180DAY-97ea7d95d7d0296f556a3b58c2c142dd/150/150/Image/Webp/noFilter,,2026-11-14,,,moderate,,2026-11-24
-16981421605,5827120940,Reborn As Swordsman,,,2026-11-07,,2026-11-07,vng-rating-override,,2026-11-29
+16981421605,5827120940,Reborn As Swordsman,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 16991287194,5829613337,something evil will happen [🎃🎃🎃],,,2026-11-07,,2026-11-07,mild,,2026-11-25
 17011057137,5835014039,[UPDATE] New Journey,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 17027058704,5839302258,Spectral Fades REMAKE,https://tr.rbxcdn.com/180DAY-f817e032f5c4033e69bea80331196d95/150/150/Image/Webp/noFilter,2024-04-05T23:48:47Z,2026-11-07,,,moderate,17895941,2026-11-29
@@ -627,7 +628,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 17322799547,5926918873,[HIJACKER!] Toilet Universe Roleplay,https://tr.rbxcdn.com/180DAY-9adc293c72407161c1f054d3c1f7bcdb/150/150/Image/Webp/noFilter,2024-04-28T20:59:55Z,2026-11-07,,,minimal,62561925,2026-11-29
 17367418320,5943303494,Toy Trains 🚂,,,2026-11-07,,2026-11-07,minimal,,2026-11-10
 17431446039,5965229557,[TSID] Truk Simulator Indonesia,https://tr.rbxcdn.com/180DAY-a58df9b853404e9e3afdb97073ef15ab/150/150/Image/Webp/noFilter,,2026-11-24,,,minimal,,2026-11-29
-17450551531,5972059550,[THANKSGIVING] Gym League ,,,2026-11-07,,2026-11-07,vng-rating-override,,2026-11-29
+17450551531,5972059550,[THANKSGIVING] Gym League ,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 17457986005,5974860429,[ENDLESS] The Noob Experiment Battlefront,,,2026-11-07,,2026-11-07,minimal,,2026-11-24
 17468372420,5978534307,Derp land,https://tr.rbxcdn.com/180DAY-fd477f3680b732b348b8f46ed728a4e7/150/150/Image/Webp/noFilter,2024-05-12T08:01:43Z,2026-11-07,,,minimal,11450247,2026-11-15
 17495769916,5988250208,[2X XP] 🌴 monkey raft 🌴,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
@@ -718,7 +719,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 70670854739587,10482775464,[🎃] Bad Guy Mystery,,,2026-11-07,,2026-11-07,mild,,2026-11-13
 70678684254072,10101087598,KATSEYE: COACHELLA,https://tr.rbxcdn.com/180DAY-af2b31a4bac62b83b9edf24beb630678/150/150/Image/Webp/noFilter,2026-04-30T05:05:59Z,2026-11-07,,,minimal,5138660,2026-11-28
 70733580049633,10725799494,Wash the Car 🧽,,,2026-11-07,,2026-11-07,minimal,,2026-11-24
-70747479576202,9692058649,Possible Donation | Time Challenge ⏰,,,2026-11-29,,,minimal,,
+70747479576202,9692058649,Possible Donation | Time Challenge ⏰,https://tr.rbxcdn.com/180DAY-1b41b09f52d737d48aed66aab943baa2/150/150/Image/Webp/noFilter,,2026-11-29,,,minimal,,2026-11-29
 70756739170479,10769884871,Car Tower Defense 🚗,https://tr.rbxcdn.com/180DAY-17bad4c1a2ffe0ed2edc1bc875b4220b/150/150/Image/Webp/noFilter,2026-10-08T16:37:46Z,2026-11-10,2026-11-13,,minimal,210909,2026-11-27
 70760459069379,10766473593,Steal and Cure a Zombie,https://tr.rbxcdn.com/180DAY-cd7ed54ce1caaee78e306b11230859a8/150/150/Image/Webp/noFilter,,2026-11-14,,,minimal,,2026-11-16
 70771995853821,9371639838,آخر حرف 🇸🇦💬,https://tr.rbxcdn.com/180DAY-51092396798377c9f78b1b86a5a8ba8b/150/150/Image/Webp/noFilter,2025-12-17T11:42:29Z,2026-11-07,,,mild,3308151,2026-11-29
@@ -783,7 +784,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 72151041427151,9853864328,Watch cartoon movies,https://tr.rbxcdn.com/180DAY-f46ede55ed7837449a0a08676434f866/150/150/Image/Webp/noFilter,2026-03-08T12:03:24Z,2026-11-07,,,mild,2347226,2026-11-29
 72169370437173,10768498581,Tribes 3v3,,,2026-11-07,,2026-11-07,moderate,,2026-11-25
 72177609716429,10771905406,[🔥]  Iraqi Driver (Beta),,,2026-11-25,2026-11-25,2026-11-25,minimal,,2026-11-29
-72198716631731,10772569320,[⏳] Sidestrike Soccer,https://tr.rbxcdn.com/180DAY-871e1d641c6253c9e4678cb41721b3f3/150/150/Image/Webp/noFilter,2026-10-23T14:49:22Z,2026-11-07,2026-11-12,,minimal,536591,2026-11-29
+72198716631731,10772569320,[⚽] Sidestrike Soccer,https://tr.rbxcdn.com/180DAY-871e1d641c6253c9e4678cb41721b3f3/150/150/Image/Webp/noFilter,2026-10-23T14:49:22Z,2026-11-07,2026-11-12,,minimal,536591,2026-11-29
 72212564918217,7907828295,Steal A Fish,,,2026-11-20,,2026-11-20,minimal,,2026-11-23
 72238253016204,7209131331,[NEW MAPS!] Arena of Survival,,,2026-11-23,,2026-11-23,moderate,,2026-11-29
 72248722616845,10059548251,Samurai DUELS,,,2026-11-07,,2026-11-07,mild,,2026-11-18
@@ -805,7 +806,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 72791172004828,10773610400,Build a Superhero,https://tr.rbxcdn.com/180DAY-e66c95eb73dc19ba8ad6310c6e799858/150/150/Image/Webp/noFilter,2026-10-29T07:09:39Z,2026-11-12,2026-11-12,,mild,290005,2026-11-28
 72835604369883,10770190697,[X2 CASH] Survive Monochrome in Area 51,https://tr.rbxcdn.com/180DAY-1ed9731e1a49ad48fe9f17bc3b3b1f9f/150/150/Image/Webp/noFilter,2026-10-10T14:22:00Z,2026-11-07,2026-11-07,,mild,1817940,2026-11-13
 72845937010155,8365871374,[✋] Gear Slap Tower,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
-72858262610964,10629695169,🤠 Tap Simulator REBORN,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+72858262610964,10629695169,🏴‍☠️ Tap Simulator REBORN,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 72905171016695,10773124191,[👥MULTIPLAYER] Pimple Pop Clinic 💥,https://tr.rbxcdn.com/180DAY-b00821071d3f2c787366b599a04424cb/150/150/Image/Webp/noFilter,,2026-11-23,2026-11-23,,minimal,,2026-11-24
 72926315136902,10765058272,TRANSFORMERS:DEFENDERS,,2026-09-04T06:48:55Z,2026-11-07,,,minimal,1052124,2026-11-07
 72930661540365,9914581074,[UPD 6] Timebomb Ultimate 💣💥,,,2026-11-18,,2026-11-18,mild,,2026-11-19
@@ -815,7 +816,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 73136526659195,9459951439,🛍️ Tiramisu Outfit Catalog,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 73141787999911,10767767686,[💥UPDT 2] Command a Squad,https://tr.rbxcdn.com/180DAY-ac3518af6a69227662847dfca1dbaf49/150/150/Image/Webp/noFilter,,2026-11-21,,2026-11-27,minimal,,2026-11-29
 73148702508017,10772947345,ЭЛЛИ [ELLY],https://tr.rbxcdn.com/180DAY-23de18a31c36e6166a8b873178908b44/150/150/Image/Webp/noFilter,2026-10-25T14:11:04Z,2026-11-11,2026-11-11,,mild,502974,2026-11-29
-73153085372622,10172066108,Truck MBG Extreme,,,2026-11-08,,2026-11-08,minimal,,2026-11-27
+73153085372622,10172066108,Truck MBG Extreme,,,2026-11-08,,2026-11-08,minimal,,2026-11-29
 73189418496132,10774709071,جدي وينه [رعب] | Where's Grandpa,,,2026-11-25,2026-11-25,,minimal,,2026-11-25
 73196711512051,10586268297,SCP MORPHS NEW,https://tr.rbxcdn.com/180DAY-9ef46e740cb7bc5f6b147f5e3e5bfe4a/150/150/Image/Webp/noFilter,2026-07-28T16:03:36Z,2026-11-07,,,minimal,5625430,2026-11-28
 73260333430576,10130906700,[UPDATE] MAGICSA WALLHOP TOWER,https://tr.rbxcdn.com/180DAY-6f3e35f2e1c36b9f9a3d95fa1d4b1083/150/150/Image/Webp/noFilter,,2026-11-29,,,minimal,,2026-11-29
@@ -828,7 +829,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 73424130196505,10778773764,Suspect Hunt‍‌⁠‏⁠,https://tr.rbxcdn.com/180DAY-9e0fad897433637db4dfc190967a9bad/150/150/Image/Webp/noFilter,,2026-11-25,2026-11-25,,mild,,2026-11-29
 73435402573922,10774223573,[SCYTHE FIN] +1 Leviathan Evolution,https://tr.rbxcdn.com/180DAY-de846e8788885fd7d641325fcfd7e14d/150/150/Image/Webp/noFilter,,2026-11-22,2026-11-22,,minimal,,2026-11-29
 73463473679870,10590149941,Fuse Anything into Brainrot,https://tr.rbxcdn.com/180DAY-bc4a49ea731136b0a6d500ae76885d79/150/150/Image/Webp/noFilter,2026-07-29T03:41:26Z,2026-11-07,,,minimal,12824771,2026-11-13
-73503837134305,9762578530,Color Catch,,2026-02-20T10:06:12Z,2026-11-07,,,minimal,3171564,2026-11-28
+73503837134305,9762578530,Color Catch,,2026-02-20T10:06:12Z,2026-11-07,,,minimal,3171564,2026-11-29
 73517220164735,10775166914,[UPD] Dummy Lab 🩸,https://tr.rbxcdn.com/180DAY-3af73f61f4e5c5ac709e7e896e045a45/150/150/Image/Webp/noFilter,,2026-11-15,2026-11-15,,mild,,2026-11-29
 73535452172577,10774761774,Relaxing Nature Obby,https://tr.rbxcdn.com/180DAY-766d0426a166127ef74e3fbcba030bea/150/150/Image/Webp/noFilter,,2026-11-27,2026-11-27,,minimal,,2026-11-29
 73547227876007,10773149360,Half Punch,https://tr.rbxcdn.com/180DAY-3ec7576ce77f9359563cc4fb73312a70/150/150/Image/Webp/noFilter,,2026-11-10,2026-11-10,2026-11-24,minimal,,2026-11-29
@@ -863,7 +864,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 74164633882084,10771124452,TROLL Jail Hug Tower,https://tr.rbxcdn.com/180DAY-91c309994ef12b10d0e56bc6c377022d/150/150/Image/Webp/noFilter,,2026-11-07,2026-11-07,2026-11-11,mild,,2026-11-29
 74183246285569,10770228857,[⚡] Steal a Superpower!,https://tr.rbxcdn.com/180DAY-779569dd2e881a757e029c3676924c36/150/150/Image/Webp/noFilter,,2026-11-07,2026-11-07,2026-11-07,mild,,2026-11-29
 74188431054457,9978329815,Mukbang Game [Testing]🍚🏮!,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
-74192124888778,10770904982,[W4] Gym Monster 💪,https://tr.rbxcdn.com/180DAY-d07556fa2f46ba5697421449d90d826f/150/150/Image/Webp/noFilter,,2026-11-26,2026-11-26,,minimal,,2026-11-29
+74192124888778,10770904982,[WORLD4] Gym Monster 💪,https://tr.rbxcdn.com/180DAY-d07556fa2f46ba5697421449d90d826f/150/150/Image/Webp/noFilter,,2026-11-26,2026-11-26,,minimal,,2026-11-29
 74193384885075,10772624066,Rare Egg Game,https://tr.rbxcdn.com/180DAY-cdd0c29c177b3c15563448fc215f26ef/150/150/Image/Webp/noFilter,,2026-11-24,2026-11-24,,minimal,,2026-11-25
 74205509034203,10766456501,The Hunt: Roblox 20,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 74231131119820,10773109486,[🚀 FPS UPDATE] Prime Dash,https://tr.rbxcdn.com/180DAY-62ff2c5a101186bc795ee79be329d4b1/150/150/Image/Webp/noFilter,2026-10-26T12:39:22Z,2026-11-08,2026-11-08,,minimal,2217123,2026-11-29
@@ -891,7 +892,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 74581423482101,10391461348,[UP] Keyboard Slide +1 Speed,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 74595922690455,10774187603,Quick! Deliver the Baby!,https://tr.rbxcdn.com/180DAY-df891e79a78de8a4b3da8b5604db44d2/150/150/Image/Webp/noFilter,2026-11-01T13:54:31Z,2026-11-10,2026-11-10,,minimal,704501,2026-11-13
 74600544691853,10771684661,[DEC 4👀] Drill City: Chicago,https://tr.rbxcdn.com/180DAY-eb439feb99425f46a2820b2ee8ded726/150/150/Image/Webp/noFilter,2026-10-18T09:46:11Z,2026-11-10,,,mild,382833,2026-11-29
-74624534477792,7452857402,[Pogo trend] Pad Thai Meme Animation,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+74624534477792,7452857402,[I love u i hate u] Pad Thai Meme Animation,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 74629631798007,10759638075,[🦃EVENT] Pets Universe! 🐾,,,2026-11-11,,2026-11-11,minimal,,2026-11-29
 74630098184329,10770582427,SLED SURFERS [WORLD 5🌙],https://tr.rbxcdn.com/180DAY-3261e4797e2466a421396bcde21352fb/150/150/Image/Webp/noFilter,2026-10-12T21:04:25Z,2026-11-07,2026-11-07,,minimal,6450448,2026-11-13
 74704918243319,10772181577,[UPD] Start Your K-Pop Idol Career,https://tr.rbxcdn.com/180DAY-3b688c71b1c513cbfd2d829223610d1d/150/150/Image/Webp/noFilter,2026-10-21T04:12:02Z,2026-11-07,2026-11-07,,minimal,1416618,2026-11-17
@@ -989,7 +990,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 76812848652979,10188144423,Dorothy! Just Tornadoes,,,2026-11-07,,2026-11-07,minimal,,2026-11-24
 76814078654313,10455280395,[🦁 CUBS!] Zoo Builder Tycoon ,https://tr.rbxcdn.com/180DAY-b9137fc1ec47f54c6fbbbe409df32aaf/150/150/Image/Webp/noFilter,2026-07-06T01:40:47Z,2026-11-08,2026-11-08,,minimal,2248845,2026-11-13
 76827275723724,10771620506,[⛄ UPD] Build a Bank,https://tr.rbxcdn.com/180DAY-4c8f58a58c82b3300293b3b0c9764a62/150/150/Image/Webp/noFilter,,2026-11-27,2026-11-27,,minimal,,2026-11-29
-76841016201110,10667357873,[1 DAY⌛] 💭Dream Car Collection,,,2026-11-15,,2026-11-15,minimal,,2026-11-29
+76841016201110,10667357873,[🚨NOW!] 💭Dream Car Collection,,,2026-11-15,,2026-11-15,minimal,,2026-11-29
 76842920359834,10064401653,🏢 The Company [UPD],,,2026-11-07,,2026-11-07,minimal,,2026-11-08
 76870565041704,10772281976,Unstable SMP FFA,https://tr.rbxcdn.com/180DAY-608578743fc822e5bc4eb97494043121/150/150/Image/Webp/noFilter,2026-10-21T18:42:16Z,2026-11-07,2026-11-07,2026-11-16,mild,15832090,2026-11-28
 76870741008359,9100931675,Escape Playground Obby,https://tr.rbxcdn.com/180DAY-078847fe588b9c2d7cdcf35be2802c2a/150/150/Image/Webp/noFilter,,2026-11-26,,,minimal,,2026-11-29
@@ -1126,7 +1127,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 79691971935309,10777383209,Christmas Admin Troll Tower [1 ROBUX],https://tr.rbxcdn.com/180DAY-12109b4e2d9ffe7480591070ce10eac2/150/150/Image/Webp/noFilter,,2026-11-29,2026-11-29,,minimal,,2026-11-29
 79704041227603,10638048650,[REWORK] SpinPractices,https://tr.rbxcdn.com/180DAY-2b44cdf3ba5f07ced0c9c7770f237e26/150/150/Image/Webp/noFilter,2026-08-05T21:43:06Z,2026-11-07,,,mild,6178825,2026-11-28
 79726149410614,10770254650,[🦃] Bey Rivals,https://tr.rbxcdn.com/180DAY-93d4cf301d3e9f5474cd8b3b8163da9b/150/150/Image/Webp/noFilter,2026-10-10T20:57:43Z,2026-11-07,2026-11-07,,minimal,16405653,2026-11-29
-79796059986653,10778452008,[GTA 6] Run for PS5 GAMES,https://tr.rbxcdn.com/180DAY-3be7a7b7be271244958b1a288886fa7d/150/150/Image/Webp/noFilter,,2026-11-29,2026-11-29,,minimal,,2026-11-29
+79796059986653,10778452008,[1 HOUR] [GTA 6] Run for PS5 GAMES,https://tr.rbxcdn.com/180DAY-3be7a7b7be271244958b1a288886fa7d/150/150/Image/Webp/noFilter,,2026-11-29,2026-11-29,,minimal,,2026-11-29
 79814286115585,10769878950,⚽ Cage Soccer [beta],https://tr.rbxcdn.com/180DAY-af4f1d3e3e4de299acb3a498ad646893/150/150/Image/Webp/noFilter,2026-10-08T15:53:50Z,2026-11-07,,,minimal,9632240,2026-11-29
 79839792580565,10772822966,Portal genius[1.9],https://tr.rbxcdn.com/180DAY-955fb1ea5975ef275342c65ca5004695/150/150/Image/Webp/noFilter,2026-10-24T21:38:56Z,2026-11-11,,,mild,361447,2026-11-17
 79862723087324,10769082317,Fust Survival [ALPHA TESTING LIVE],https://tr.rbxcdn.com/180DAY-81646699aa0f5e32dd4fa8c6672d3b3b/150/150/Image/Webp/noFilter,2026-10-03T03:22:06Z,2026-11-08,,,minimal,5636511,2026-11-13
@@ -1151,6 +1152,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 80294884004773,10776349670,[✨] HUTCHERS but F2P ADMIN PANEL LUCK X999,https://tr.rbxcdn.com/180DAY-604b86816aa542d46870ba960af8e2ad/150/150/Image/Webp/noFilter,,2026-11-25,2026-11-25,,minimal,,2026-11-25
 80310402465538,10772287037,[🦃] Facecard: Makeup Showdown (Junior),https://tr.rbxcdn.com/180DAY-fd28ff5315481fb073490c8b421d2174/150/150/Image/Webp/noFilter,2026-10-21T19:21:10Z,2026-11-07,2026-11-07,,minimal,18466605,2026-11-29
 80313924189207,10770296110,Escape Traffic,https://tr.rbxcdn.com/180DAY-cf8ad63ba860d0e69de71c4283e8482f/150/150/Image/Webp/noFilter,2026-10-11T03:19:51Z,2026-11-07,2026-11-07,,minimal,2086174,2026-11-13
+80341226412007,10777545325,Ragdoll Reality🩸 ,https://tr.rbxcdn.com/180DAY-8307e00b1ab6fa8bdf843c030e42e2b0/150/150/Image/Webp/noFilter,,2026-11-29,2026-11-29,,mild,,2026-11-29
 80364693006131,10205303532,Boats Go BOOM💥[FPS],https://tr.rbxcdn.com/180DAY-6e8b25fe42194c7a17723e4719b8de66/150/150/Image/Webp/noFilter,2026-05-22T20:09:06Z,2026-11-10,2026-11-10,,mild,2092296,2026-11-17
 80379629003961,10772608754,[NOW] Roller Life,https://tr.rbxcdn.com/180DAY-4b50d0796e8d317c74d49fe9d25be791/150/150/Image/Webp/noFilter,2026-10-23T19:18:48Z,2026-11-13,2026-11-13,,minimal,291501,2026-11-15
 80392427444524,10768905764,Build Your World! 🔨,https://tr.rbxcdn.com/180DAY-6ad70d697f8adf3911ec9ff8c2d82c4e/150/150/Image/Webp/noFilter,2026-10-01T20:31:38Z,2026-11-12,,2026-11-27,mild,2490513,2026-11-28
@@ -1195,7 +1197,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 81321308940826,10774141738,[😈TROLL] Drive a Bed Downhill!,https://tr.rbxcdn.com/180DAY-5f508fd5a3fa61b611eb35e4b3ec2097/150/150/Image/Webp/noFilter,2026-11-01T08:27:31Z,2026-11-12,2026-11-12,,minimal,257730,2026-11-29
 81326559117887,10772662309,[GHOST] Joy Infection,https://tr.rbxcdn.com/180DAY-b065120047308a07e629a1458472e141/150/150/Image/Webp/noFilter,,2026-11-22,2026-11-22,,minimal,,2026-11-22
 81348016870238,7598875406,Run or be rich,https://tr.rbxcdn.com/180DAY-7b6549c8f233d0e90775b27475cd5b8f/150/150/Image/Webp/noFilter,2025-04-26T00:59:57Z,2026-11-07,,,moderate,3926515,2026-11-10
-81387538570957,10751153610,[3 DAYS🎄] Larp Shopping 🛍️,https://tr.rbxcdn.com/180DAY-26691170376a5a7f9469c3f02c143706/150/150/Image/Webp/noFilter,2026-08-22T03:11:19Z,2026-11-07,,,minimal,1755489,2026-11-29
+81387538570957,10751153610,[2 DAYS🎄] Larp Shopping 🛍️,https://tr.rbxcdn.com/180DAY-26691170376a5a7f9469c3f02c143706/150/150/Image/Webp/noFilter,2026-08-22T03:11:19Z,2026-11-07,,,minimal,1755489,2026-11-29
 81401614223973,10180660785,🔪Survive Hulk The Killer,,,2026-11-07,,,mild,,
 81403703556465,10766420770,[🌱] Bahay Kubo Garden,,,2026-11-23,,2026-11-23,minimal,,2026-11-23
 81415302844493,10768912999,Plants VS Zombies [NEW],,,2026-11-27,,,minimal,,2026-11-27
@@ -1258,7 +1260,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 82983707799188,9481391333,[⚫] WEAPON DUELS [Murderers vs Sheriffs],,,2026-11-28,,2026-11-28,mild,,2026-11-28
 83048653078891,10769851460,[🏦HEISTS] Criminal Simulator 💰,,,2026-11-07,2026-11-07,2026-11-07,mild,,2026-11-29
 83071937793922,10770844081,[⭐DAILY TOWERS] Vex's Difficulty Chart Obby,https://tr.rbxcdn.com/180DAY-a807f4c8ac67cede9e38e94c734c77e1/150/150/Image/Webp/noFilter,2026-10-14T11:28:45Z,2026-11-16,,,minimal,775342,2026-11-29
-83133501920301,10648985835,KKN: THE HAUNTED VILLAGE [HORROR],https://tr.rbxcdn.com/180DAY-cdca1369f44eba21d09730cd59d5868a/150/150/Image/Webp/noFilter,2026-08-07T14:46:31Z,2026-11-07,,,mild,11915973,2026-11-29
+83133501920301,10648985835,KKN2: THE HAUNTED VILLAGE [HORROR],https://tr.rbxcdn.com/180DAY-cdca1369f44eba21d09730cd59d5868a/150/150/Image/Webp/noFilter,2026-08-07T14:46:31Z,2026-11-07,,,mild,11915973,2026-11-29
 83309363449395,10769297843,[FPS] Trickshot Arena,https://tr.rbxcdn.com/180DAY-499e90a354c12c4f3f7fd99ed34302de/150/150/Image/Webp/noFilter,,2026-11-23,,,mild,,2026-11-29
 83312952548612,7429689898,Troll is a pinning tower 2,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 83325975879599,10204542673,MM2: PVP,,,2026-11-07,,2026-11-07,mild,,2026-11-29
@@ -1364,7 +1366,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 86082995079744,7789403886,Slap Tower 4 🖐️,,,2026-11-07,,2026-11-07,mild,,2026-11-21
 86092120807299,10255903592,[W3] 🐰 +1 Speed Bunny Evolve,https://tr.rbxcdn.com/180DAY-5f0a7d79222479fe7e58c94388beba9a/150/150/Image/Webp/noFilter,,2026-11-24,,,minimal,,2026-11-29
 86110236742109,8374787126,[🟡BACKROOMS] Lethal Ape: Rampage,,,2026-11-09,,2026-11-09,mild,,2026-11-11
-86120014865160,10777464027,[🩸CHOSO+MAHITO🤚] Jujutsu Ragdoll Sandbox,https://tr.rbxcdn.com/180DAY-736dc08dabc0017df86d5a02faffed40/150/150/Image/Webp/noFilter,,2026-11-26,2026-11-26,,mild,,2026-11-29
+86120014865160,10777464027,[🐦‍⬛Mei Mei+200k🎉] Jujutsu Ragdoll Sandbox,https://tr.rbxcdn.com/180DAY-736dc08dabc0017df86d5a02faffed40/150/150/Image/Webp/noFilter,,2026-11-26,2026-11-26,,mild,,2026-11-29
 86133912102064,10774640812,Fart Together,https://tr.rbxcdn.com/180DAY-0bee2de1a86a3759dbf991fe1925c69d/150/150/Image/Webp/noFilter,,2026-11-26,2026-11-27,,mild,,2026-11-29
 86135107163390,10770275992,(INFECTED STICKMAN) Tiny universe but cluttered,https://tr.rbxcdn.com/180DAY-4edb9b182fe3c8837bfce6a9e2adc576/150/150/Image/Webp/noFilter,2026-10-10T23:56:15Z,2026-11-10,,,minimal,341207,2026-11-23
 86145498709536,10188861194,🛍️ Catalog Avatar Outfits ,https://tr.rbxcdn.com/180DAY-3dfdbdb32e1a0d817e94d45c93e9e9bf/150/150/Image/Webp/noFilter,2026-05-19T05:47:22Z,2026-11-07,,,minimal,3557279,2026-11-29
@@ -1373,6 +1375,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 86225558060596,9848640469,Lethal ape Remixed (Backrooms Update),https://tr.rbxcdn.com/180DAY-162984611258da979ab8767bdb6ae6f3/150/150/Image/Webp/noFilter,2026-03-07T16:17:17Z,2026-11-07,,,mild,13810528,2026-11-29
 86268685858813,10768838846,Ride Mobs For Eggs,https://tr.rbxcdn.com/180DAY-08eb4e50896968a0fe239c55dbfbdc62/150/150/Image/Webp/noFilter,2026-10-01T10:52:48Z,2026-11-07,2026-11-07,,minimal,719247,2026-11-17
 86278918117445,9943273705,Red Eyes Runner Server,https://tr.rbxcdn.com/180DAY-9a38dcd36ecf65e1264d7ab4854c9422/150/150/Image/Webp/noFilter,2026-03-26T14:15:00Z,2026-11-07,,,mild,24879332,2026-11-29
+86291575339764,9757678202,Doom Mountain 🗻,https://tr.rbxcdn.com/180DAY-4d8430a9ea34e4493440d7516753637d/150/150/Image/Webp/noFilter,,2026-11-29,,,mild,,2026-11-29
 86355335942235,10769582272,Okishima:1336 [UPDATE 3],https://tr.rbxcdn.com/180DAY-e4315f5f2d59e5d3cde5c2a15362eb38/150/150/Image/Webp/noFilter,2026-10-06T05:23:32Z,2026-11-11,2026-11-12,,mild,400843,2026-11-29
 86368783421928,9793308933,Fall For Brainrots! 🪂,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 86374876468143,9395278151,[💥] Troll Ragdoll Tower,,,2026-11-07,,2026-11-07,mild,,2026-11-29
@@ -1407,7 +1410,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 87084982257617,10773525028,[🎯 100 LIKES = New Maps] Chicken Ragdoll Physics,https://tr.rbxcdn.com/180DAY-d989f0861b3009616364d612b9b796ca/150/150/Image/Webp/noFilter,2026-10-28T17:04:37Z,2026-11-17,2026-11-17,,mild,204572,2026-11-19
 87085181648009,10771937981,[NEW] Matching Outfits & Clothing [R6/R15],https://tr.rbxcdn.com/180DAY-7f97f0aed625e90a485942b36589b2cd/150/150/Image/Webp/noFilter,2026-10-19T16:02:39Z,2026-11-20,,,minimal,30627,2026-11-21
 87141336196355,8615743734,Build your Escape,https://tr.rbxcdn.com/180DAY-0439b20a5d59560f63adeed35924bb4b/150/150/Image/Webp/noFilter,2025-09-02T10:24:07Z,2026-11-07,,,mild,125951862,2026-11-13
-87143426961808,10746187651,[🔥BIG UPDATE] SKIBIDI TOILET WAR,https://tr.rbxcdn.com/180DAY-d015d9f8e148e996f431f22c2dea36b0/150/150/Image/Webp/noFilter,2026-08-20T17:26:13Z,2026-11-07,,,mild,19421016,2026-11-29
+87143426961808,10746187651,[🔥FREE TITAN] SKIBIDI TOILET WAR,https://tr.rbxcdn.com/180DAY-d015d9f8e148e996f431f22c2dea36b0/150/150/Image/Webp/noFilter,2026-08-20T17:26:13Z,2026-11-07,,,mild,19421016,2026-11-29
 87150381049018,10773850006,TERJEBAK DI RUMAH ATOK [HORROR],https://tr.rbxcdn.com/180DAY-059eafba7a6f9732155d05713ab5b54d/150/150/Image/Webp/noFilter,2026-10-30T17:19:55Z,2026-11-07,2026-11-07,,minimal,124592,2026-11-19
 87204735676240,10764885410,[🎁STICKERS] Kontra,https://tr.rbxcdn.com/180DAY-2587149d22305df79bdc2271bbf96112/150/150/Image/Webp/noFilter,2026-09-02T19:11:34Z,2026-11-07,,,mild,4164210,2026-11-27
 87240085704881,10773785000,[UPD] Ragdoll City,https://tr.rbxcdn.com/180DAY-50647df1a065d6c3c9958aaaa7a3c861/150/150/Image/Webp/noFilter,2026-10-30T09:31:53Z,2026-11-18,2026-11-18,,moderate,212729,2026-11-29
@@ -1422,6 +1425,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 87387138319840,10067734777,Go Viral! 🎬 | Chelly,https://tr.rbxcdn.com/180DAY-ab01e31543533368467fb4baf8d4dc18/150/150/Image/Webp/noFilter,2026-04-22T03:34:56Z,2026-11-07,,,minimal,34711666,2026-11-29
 87483534479816,10772864993,Untitled Symbiote Suit Game [VENOM],https://tr.rbxcdn.com/180DAY-05fcd994a79efd354893f33454617aa8/150/150/Image/Webp/noFilter,2026-10-25T04:00:41Z,2026-11-07,2026-11-07,,minimal,852924,2026-11-17
 87514474328232,10772798097,+1 DONT SPLASH,https://tr.rbxcdn.com/180DAY-7987b6d0ec405064000c2fa23305faf3/150/150/Image/Webp/noFilter,2026-10-24T18:51:02Z,2026-11-07,2026-11-07,,minimal,1390962,2026-11-13
+87567685109760,10773144722,the jupiter incident,https://tr.rbxcdn.com/180DAY-bb430f79092521dbc93473b36742c504/150/150/Image/Webp/noFilter,,2026-11-29,,,minimal,,2026-11-29
 87604112704506,10761760907,Lucky Scoop Order [BETA],https://tr.rbxcdn.com/180DAY-f4ca8c23e049f50e729d23d244c6b0c6/150/150/Image/Webp/noFilter,2026-08-26T01:19:21Z,2026-11-07,,,minimal,19792380,2026-11-13
 87854712391754,10773667261,[🌱] Throw Seeds For Plants,https://tr.rbxcdn.com/180DAY-bdca9c0b2a49a6f0b40629b77883c1cd/150/150/Image/Webp/noFilter,2026-10-29T15:19:57Z,2026-11-14,2026-11-14,,minimal,330805,2026-11-19
 87910146561305,10774809271,Eat Jelly For Eggs 🥄,https://tr.rbxcdn.com/180DAY-691134809e4165bdb099a656374c4e00/150/150/Image/Webp/noFilter,2026-11-05T14:13:29Z,2026-11-21,2026-11-21,,minimal,112695,2026-11-22
@@ -1485,7 +1489,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 89343390950953,7893515528,🎤 My Singing Brainrot,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 89413975336733,7778848023,Build and Destroy [2 Player Obby],,,2026-11-18,,2026-11-18,minimal,,2026-11-24
 89443857690211,10769157654,Babies! 👶[2 Player Obby],https://tr.rbxcdn.com/180DAY-a65cff794e51efb41273f4dcb8b9f390/150/150/Image/Webp/noFilter,2026-10-03T13:48:55Z,2026-11-07,2026-11-07,,mild,145005,2026-11-13
-89469502395769,10004244222,[X8🍀] Kick a Lucky Block,,,2026-11-07,,2026-11-07,mild,,2026-11-29
+89469502395769,10004244222,Kick a Lucky Block,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 89537559330901,10770699460,[❄️] Raise the Biggest Family,https://tr.rbxcdn.com/180DAY-e5dd9cfc526579b888453d72947d9376/150/150/Image/Webp/noFilter,2026-10-13T18:13:01Z,2026-11-07,2026-11-07,2026-11-07,minimal,15393553,2026-11-29
 89544555099898,10643993738,Motel Maniac [HORROR],https://tr.rbxcdn.com/180DAY-175a81d9e337a70eca4b9e698485c217/150/150/Image/Webp/noFilter,2026-08-06T21:15:04Z,2026-11-07,,,minimal,5670564,2026-11-29
 89567479974950,10768745770,Submerged [BETA],https://tr.rbxcdn.com/180DAY-aaef25af728c43a266fd661bdb56e6cd/150/150/Image/Webp/noFilter,2026-09-30T16:32:25Z,2026-11-21,,,minimal,1021013,2026-11-26
@@ -1526,7 +1530,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 90568084448279,9294074907,[FPS] One Tap,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 90611980824716,10770934840,[🍀2X LUCK] UNDERTALE Fight!,https://tr.rbxcdn.com/180DAY-d8e313106469c2f833654e3b2e0d4929/150/150/Image/Webp/noFilter,2026-10-14T21:44:13Z,2026-11-07,2026-11-07,,minimal,6501312,2026-11-15
 90685037633474,10768018088,Would You Rather: Fashion Madness!,https://tr.rbxcdn.com/180DAY-71830befb94eb54eec90fb7f7ca2caed/150/150/Image/Webp/noFilter,2026-09-25T18:13:07Z,2026-11-13,,,minimal,245240,2026-11-13
-90686759228638,10775401445,Hard Enduro | Early Alpha Testing Place,https://tr.rbxcdn.com/180DAY-4fa564a22afc511a48d98c01770f5e88/150/150/Image/Webp/noFilter,2026-11-08T17:27:28Z,2026-11-24,2026-11-24,,minimal,269504,2026-11-29
+90686759228638,10775401445,Hard Enduro | Alpha Testing,https://tr.rbxcdn.com/180DAY-4fa564a22afc511a48d98c01770f5e88/150/150/Image/Webp/noFilter,2026-11-08T17:27:28Z,2026-11-24,2026-11-24,,minimal,269504,2026-11-29
 90740816183375,10351850295,[NOW!!!] +1 Speed Ninja Keyboard Escape,,,2026-11-07,,2026-11-07,minimal,,2026-11-07
 90773083590844,10771643321,Steal A Balut,https://tr.rbxcdn.com/180DAY-9b19b6e86b2a54df7b74dbcb8e320df5/150/150/Image/Webp/noFilter,2026-10-18T05:01:10Z,2026-11-07,2026-11-07,2026-11-07,minimal,3844319,2026-11-28
 90782805916094,10766468438,أكاديمية ريسبكت العسكريه | الاصلي,https://tr.rbxcdn.com/180DAY-cd92d3fe389e5a992a74652db7302f96/150/150/Image/Webp/noFilter,2026-09-14T18:22:27Z,2026-11-23,,,mild,67899,2026-11-29
@@ -1634,7 +1638,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 93260452879395,10771770567,Hateen School [HORROR],https://tr.rbxcdn.com/180DAY-7aba120a0e84faa9870c2c6fd27006a0/150/150/Image/Webp/noFilter,2026-10-18T17:16:47Z,2026-11-10,2026-11-11,,mild,60706,2026-11-29
 93349291960708,10771533429,Stay the Night,https://tr.rbxcdn.com/180DAY-b6b9eb56eb7acd45aff99b41eb460573/150/150/Image/Webp/noFilter,2026-10-17T16:35:58Z,2026-11-18,2026-11-18,2026-11-27,moderate,392128,2026-11-29
 93351403341460,9833548054,[🎵] SURVEI 100 INDONESIA,https://tr.rbxcdn.com/180DAY-75049540509dd6ba4f8b0ff725f089a2/150/150/Image/Webp/noFilter,2026-03-04T13:34:58Z,2026-11-09,,,minimal,1573902,2026-11-09
-93361401490452,6942586315,[HUGE UPDATE] AdrenaLane [BETA],https://tr.rbxcdn.com/180DAY-cfff6c7dca930f9da77f19b726c6383d/150/150/Image/Webp/noFilter,2024-12-19T20:48:19Z,2026-11-07,,,minimal,2211861,2026-11-22
+93361401490452,6942586315,[FISHING UPDATE] AdrenaLane [BETA],https://tr.rbxcdn.com/180DAY-cfff6c7dca930f9da77f19b726c6383d/150/150/Image/Webp/noFilter,2024-12-19T20:48:19Z,2026-11-07,,,minimal,2211861,2026-11-22
 93365009198479,10773837893,Play Chess!,https://tr.rbxcdn.com/180DAY-423e7c54c187bff9ae3ec8f3bbff3b71/150/150/Image/Webp/noFilter,2026-10-30T15:59:40Z,2026-11-13,2026-11-23,,minimal,219530,2026-11-29
 93385817142139,10773186898,Record on Bike,https://tr.rbxcdn.com/180DAY-3af12f1337ed7984d7a791b19421c36a/150/150/Image/Webp/noFilter,2026-10-26T21:09:28Z,2026-11-07,2026-11-07,,minimal,280845,2026-11-25
 93400241783915,10299762956,[UPD 1.6.0] WW3 Commander,https://tr.rbxcdn.com/180DAY-4fff2981518582a4e9b89da58e5f6aae/150/150/Image/Webp/noFilter,2026-06-10T08:52:01Z,2026-11-07,,,mild,39437263,2026-11-29
@@ -1719,14 +1723,14 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 94819462143504,10774955833,Story Creator,https://tr.rbxcdn.com/180DAY-d92a6cd5cb6e056df4225911ede55e86/150/150/Image/Webp/noFilter,2026-11-06T14:04:44Z,2026-11-21,,,minimal,86650,2026-11-29
 94845773826960,7546582051,[🦐 EVENT] Dungeon Heroes ,,,2026-11-28,,2026-11-28,mild,,2026-11-29
 94877808062580,10113294071,PAPER PLANES!,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
-94891079210424,10767380385,[💎] Sell Fries! [Anomaly] 🍟,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+94891079210424,10767380385,[🎄] Sell Fries! [Anomaly] 🍟,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 94909971919932,10754356208,OUTFITS 👔,https://tr.rbxcdn.com/180DAY-d8683c6dfc0acb0b32db8a4c15bed8b4/150/150/Image/Webp/noFilter,2026-08-22T23:35:55Z,2026-11-07,,,mild,17034558,2026-11-29
 94923685934437,10774224502,Throw Dice For Anime,https://tr.rbxcdn.com/180DAY-b4acca6a0fa7a0400e79799441e173b2/150/150/Image/Webp/noFilter,2026-11-01T17:34:28Z,2026-11-25,2026-11-25,,minimal,301527,2026-11-29
 94948862110933,10772655297,[UPD] Save A Life! 🩺,https://tr.rbxcdn.com/180DAY-9a8564871274c5b7d9bba5c4190e5cc6/150/150/Image/Webp/noFilter,2026-10-24T02:16:40Z,2026-11-11,2026-11-11,,mild,563296,2026-11-17
 94998162120172,10765718479,[PVP] Build a Car to Go Far,https://tr.rbxcdn.com/180DAY-f2e94422f4998a5aea66afd93b477e34/150/150/Image/Webp/noFilter,2026-09-08T20:18:35Z,2026-11-10,,2026-11-20,minimal,631619,2026-11-29
 95047916580305,8292068736,The Block,,,2026-11-16,,2026-11-16,minimal,,2026-11-29
 95074043367215,10771463793,(🌈) COINS TREADMIL GAME,https://tr.rbxcdn.com/180DAY-b4521130345c7d3a32151fed568d1109/150/150/Image/Webp/noFilter,2026-10-17T11:05:36Z,2026-11-07,2026-11-07,,mild,105135,2026-11-09
-95082159892680,9584852943,X100| +1 Speed Keyboard Escape | Candy & Chocolate,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+95082159892680,9584852943,[X2] +1 Speed Keyboard Escape | Candy & Chocolate,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 95094324354820,9142917248,🍎 Fly Hide & Seek,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 95102966884364,10776436556,Suzy Says! [HORROR],https://tr.rbxcdn.com/180DAY-efbbe2d882c553990ee852093df0812a/150/150/Image/Webp/noFilter,2026-11-13T21:42:09Z,2026-11-16,2026-11-16,,mild,162627,2026-11-23
 95105291546154,10770526777,[UPD] 100 Miles Down the River,https://tr.rbxcdn.com/180DAY-4e8b0a9cc582c58465457a037eca2f3b/150/150/Image/Webp/noFilter,2026-10-12T14:18:44Z,2026-11-17,2026-11-17,2026-11-20,mild,682116,2026-11-29
@@ -1755,7 +1759,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 95650469203997,10773918255,[SUPERCAR] Pine Ridge County,https://tr.rbxcdn.com/180DAY-46ee4a89f5bda3a3e70658afc8adb030/150/150/Image/Webp/noFilter,2026-10-31T02:13:22Z,2026-11-19,,,moderate,1067116,2026-11-28
 95651261712519,10773167150,evil crawling things,https://tr.rbxcdn.com/180DAY-9410661e38010b869b52a6c18a779198/150/150/Image/Webp/noFilter,2026-10-26T19:32:23Z,2026-11-18,2026-11-18,2026-11-24,moderate,492260,2026-11-29
 95651999683728,10775487566,Forge The Egg!,https://tr.rbxcdn.com/180DAY-54a4210905fdf9ae4616d48e21907aae/150/150/Image/Webp/noFilter,2026-11-09T04:24:16Z,2026-11-17,2026-11-17,,minimal,136640,2026-11-29
-95656495100644,10236790775,[BARU] Ekspedisi Gunung Rinjani,https://tr.rbxcdn.com/180DAY-a7009345d0777e2d9c8bbe601b07a2bf/150/150/Image/Webp/noFilter,2026-05-28T19:59:21Z,2026-11-19,,,minimal,2479356,2026-11-28
+95656495100644,10236790775,[BARU] Ekspedisi Gunung Rinjani,https://tr.rbxcdn.com/180DAY-a7009345d0777e2d9c8bbe601b07a2bf/150/150/Image/Webp/noFilter,2026-05-28T19:59:21Z,2026-11-19,,,minimal,2479356,2026-11-29
 95685043209957,6957393054,LITE Rebates - [FLAKE PC] - BETA,https://tr.rbxcdn.com/180DAY-60c4424659e6857559ae8d00fa7c4d5f/150/150/Image/Webp/noFilter,2024-12-22T15:13:47Z,2026-11-07,,,minimal,5971509,2026-11-29
 95721658376580,7414497778,[REDLINE] Multicrew Tank Combat,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 95745594063679,10773362651,[🔱] Ability Ragdoll Playground,https://tr.rbxcdn.com/180DAY-a50db12afe720ad776ada522d2cd4190/150/150/Image/Webp/noFilter,2026-10-27T22:18:34Z,2026-11-09,2026-11-09,,mild,227119,2026-11-15
@@ -1763,7 +1767,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 95906000281221,10776216397, (SEASON 1🔥) CYBERPSYCHOSIS  [BETA],https://tr.rbxcdn.com/180DAY-3001977e60475c5be90049e0a2c5a05c/150/150/Image/Webp/noFilter,2026-11-12T20:46:37Z,2026-11-23,2026-11-23,,moderate,1428578,2026-11-29
 96011561805257,10773109057,Brick a House,https://tr.rbxcdn.com/180DAY-88e2bf05b398a499b2741fae11e89e53/150/150/Image/Webp/noFilter,2026-10-26T12:36:04Z,2026-11-18,2026-11-18,,minimal,509395,2026-11-29
 96040168895349,10775599302,Draw Your Cart!,https://tr.rbxcdn.com/180DAY-8a8695241e4af84bba577a67f673f13d/150/150/Image/Webp/noFilter,2026-11-09T22:42:40Z,2026-11-25,2026-11-25,,mild,1108781,2026-11-29
-96041842832519,10282569694,Baltic Bus Simulator | AI PASSENGER,https://tr.rbxcdn.com/180DAY-6c8193a565304a6de04874cb611f73ba/150/150/Image/Webp/noFilter,2026-06-06T19:07:13Z,2026-11-07,,,minimal,110143,2026-11-29
+96041842832519,10282569694,Baltic Bus Simulator | EARLY ACCESS [UPDATE],https://tr.rbxcdn.com/180DAY-6c8193a565304a6de04874cb611f73ba/150/150/Image/Webp/noFilter,2026-06-06T19:07:13Z,2026-11-07,,,minimal,110143,2026-11-29
 96058414266541,10623237963,[🎄UPDATE] Mount Senadi ⛅,https://tr.rbxcdn.com/180DAY-a1c37542bbad04c29a84710c4baa67aa/150/150/Image/Webp/noFilter,2026-08-03T08:42:51Z,2026-11-07,,,minimal,2841002,2026-11-29
 96084440704354,10767311806,Escape the Basement!,https://tr.rbxcdn.com/180DAY-bc10fbef36440beb3896e6a346d1fa84/150/150/Image/Webp/noFilter,2026-09-20T19:52:53Z,2026-11-10,,,minimal,867981,2026-11-18
 96120449121277,10770533880,Hit Bout' It! [🦃],https://tr.rbxcdn.com/180DAY-068f8cbc901a3eb4de3e472f4523740d/150/150/Image/Webp/noFilter,2026-10-12T15:14:55Z,2026-11-07,2026-11-07,,mild,2797621,2026-11-13
@@ -1850,7 +1854,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 98404569002855,10771371262,[W2] +1 Shoot a Bullet,https://tr.rbxcdn.com/180DAY-89cb5a90ddb89e9f618a27482bbb368d/150/150/Image/Webp/noFilter,2026-10-17T01:19:08Z,2026-11-07,2026-11-07,,minimal,876371,2026-11-13
 98470255236513,10777065076,Sandworm Symbiote Evolution,https://tr.rbxcdn.com/180DAY-acc049ffb213a887a467c374a6151d31/150/150/Image/Webp/noFilter,2026-11-16T05:33:51Z,2026-11-26,2026-11-26,,minimal,179853,2026-11-27
 98487757108234,10778869268,The Great Build,https://tr.rbxcdn.com/180DAY-4a2939a63d0bf21a2fd08d1cb8331775/150/150/Image/Webp/noFilter,2026-11-24T18:01:16Z,2026-11-26,2026-11-26,2026-11-27,minimal,4527104,2026-11-29
-98502499119821,8342498724,[👊UPD] Heavyweight Fishing,,,2026-11-07,,2026-11-07,vng-rating-override,,2026-11-29
+98502499119821,8342498724,[🦶UPD] Heavyweight Fishing,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 98509274950627,10420698896,INDOPOLY v2🎲,https://tr.rbxcdn.com/180DAY-a83aaabbe004981abc4841f90ac990c6/150/150/Image/Webp/noFilter,2026-06-30T09:14:51Z,2026-11-07,,,minimal,2413468,2026-11-20
 98570521143306,10770458796,Fake Dead or DIE 💀,https://tr.rbxcdn.com/180DAY-2319be704de9d8cec4f1d70e19ad19a3/150/150/Image/Webp/noFilter,2026-10-12T00:15:55Z,2026-11-07,2026-11-07,,mild,9381992,2026-11-13
 98592272079599,10770229863,T-Rex vs 99 Players,https://tr.rbxcdn.com/180DAY-99c620d9afc846692aba9ffd44f41cd9/150/150/Image/Webp/noFilter,2026-10-10T18:16:25Z,2026-11-07,,,mild,9397428,2026-11-13
@@ -1952,7 +1956,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 100878446394441,10770964381,[UPDATE 1.0🛠️] BlockUp,https://tr.rbxcdn.com/180DAY-d18e6247dbad5f9fb4f80783ea94f3dd/150/150/Image/Webp/noFilter,2026-10-15T01:10:54Z,2026-11-07,2026-11-07,,minimal,534527,2026-11-20
 100911287331536,9157758111,🌕 แห่นาค HAENAKH,https://tr.rbxcdn.com/180DAY-0f9459e3c290f434bf912a0c0f72ea23/150/150/Image/Webp/noFilter,2025-11-13T03:17:25Z,2026-11-08,,,minimal,15069693,2026-11-29
 100975894126710,10767308126,Guess And Slap,https://tr.rbxcdn.com/180DAY-3680aa3e3cec766b40569162ba45ace4/150/150/Image/Webp/noFilter,2026-09-20T19:23:56Z,2026-11-07,,,minimal,1661430,2026-11-29
-100981917200669,10772968523,Impossible Hill Climb,https://tr.rbxcdn.com/180DAY-11f0bd849fca2bdcf7fd90270a8d21ab/150/150/Image/Webp/noFilter,2026-10-25T16:13:46Z,2026-11-07,2026-11-07,2026-11-16,minimal,374525,2026-11-29
+100981917200669,10772968523,[3H] Impossible Hill Climb,https://tr.rbxcdn.com/180DAY-11f0bd849fca2bdcf7fd90270a8d21ab/150/150/Image/Webp/noFilter,2026-10-25T16:13:46Z,2026-11-07,2026-11-07,2026-11-16,minimal,374525,2026-11-29
 100988524818303,10712258231,Ludo Classic 🎲,https://tr.rbxcdn.com/180DAY-85b5d0e7dad461471ede5c7b1145ea94/150/150/Image/Webp/noFilter,2026-08-15T11:18:20Z,2026-11-07,,,minimal,3697845,2026-11-29
 101001957765810,10768827250,Thai Word Chain,,,2026-11-07,,2026-11-07,minimal,,2026-11-11
 101008509919540,10774906107,😺+1 Catboy Evolution,https://tr.rbxcdn.com/180DAY-ee6fd757cd11cd4bb801ed126180cab5/150/150/Image/Webp/noFilter,2026-11-06T05:21:03Z,2026-11-18,2026-11-18,,minimal,355107,2026-11-25
@@ -2008,7 +2012,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 102534103997064,10771607144,[PvP] Hair Empire (barber & salon),https://tr.rbxcdn.com/180DAY-af0767cab813769b03386a95cf94d697/150/150/Image/Webp/noFilter,2026-10-18T00:10:35Z,2026-11-12,2026-11-12,,minimal,1281316,2026-11-14
 102555956950143,10766135603,[⭐UPD] +1 Lift Rock for Treasure,,,2026-11-07,,2026-11-07,minimal,,2026-11-09
 102574559184919,9155036056,Craft Food,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
-102612844247090,10205184118,[UPDATE] SELL YOUR AVATAR,,,2026-11-07,,2026-11-07,minimal,,2026-11-23
+102612844247090,10205184118,[UPDATE] SELL YOUR AVATAR,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 102641813310870,10776213189,اطبخ كبسة! [أنومالي],https://tr.rbxcdn.com/180DAY-60b0bfca0683c4955b56bd71c1b58a7c/150/150/Image/Webp/noFilter,2026-11-12T20:28:40Z,2026-11-20,2026-11-20,,minimal,54816,2026-11-24
 102707722047411,10178882407,Copy The Drawing 🎨,https://tr.rbxcdn.com/180DAY-61d7313c922c2cd79b7877111e2a6043/150/150/Image/Webp/noFilter,2026-05-17T00:36:36Z,2026-11-07,,,mild,17655421,2026-11-29
 102721722413168,10775286965,🌈 TAKE & HATCH X947Qa!,https://tr.rbxcdn.com/180DAY-85fdf8fd871095152d60bc09347c294f/150/150/Image/Webp/noFilter,2026-11-08T05:21:09Z,2026-11-23,2026-11-23,,minimal,650378,2026-11-26
@@ -2044,6 +2048,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 103312202588404,7733436648,Italian Brainrot Strength Clicker 🧠💪,,,2026-11-11,,2026-11-11,mild,,2026-11-11
 103331563595376,10752833252,Gnomes! [Steal & Escape],,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 103343300633379,8756168031,[Missing Bacon!] 🍐Pear Tower!,https://tr.rbxcdn.com/180DAY-ad8b5d5484970e80fc25796ae489d36e/150/150/Image/Webp/noFilter,2025-09-20T06:16:51Z,2026-11-07,,,minimal,3663243,2026-11-20
+103348425290870,10777133826,Pickup Simulator Indonesia,https://tr.rbxcdn.com/180DAY-dc8639d41bf193a9be3b171d878b0db6/150/150/Image/Webp/noFilter,2026-11-16T16:28:07Z,2026-11-29,2026-11-29,,minimal,93648,2026-11-29
 103359323206989,10768419447,Block Puzzle Blast,https://tr.rbxcdn.com/180DAY-750b26ab72d1bb4fdc3b0d85d048af7f/150/150/Image/Webp/noFilter,2026-09-28T06:18:52Z,2026-11-18,,,minimal,104031,2026-11-29
 103363457515322,10767386157,Chop A Forest,,,2026-11-07,,2026-11-07,minimal,,2026-11-28
 103461839968825,10765728692,Build Together! [🔨],https://tr.rbxcdn.com/180DAY-4569bdd29de7cad2bf4d7d61672c1e99/150/150/Image/Webp/noFilter,2026-09-08T22:20:06Z,2026-11-07,,,minimal,3306218,2026-11-17
@@ -2067,7 +2072,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 103928732848630,10775831798,Wrap 1M Presents To Escape,https://tr.rbxcdn.com/180DAY-71731c9d418b8e4fa316bcf4be6fb6c0/150/150/Image/Webp/noFilter,2026-11-11T03:43:35Z,2026-11-26,2026-11-26,,minimal,425647,2026-11-29
 103993041704310,10768475316,BLOCKFRONT (Global RTS PVP)!,https://tr.rbxcdn.com/180DAY-60b260ed490c5505b31d7b2cf7f4c5c8/150/150/Image/Webp/noFilter,2026-09-28T17:16:11Z,2026-11-07,,,minimal,384437,2026-11-08
 104037903021580,10773846639,Lucky Block World,https://tr.rbxcdn.com/180DAY-f578e92416903f66c0d987ffab8d33b2/150/150/Image/Webp/noFilter,2026-10-30T16:57:25Z,2026-11-18,2026-11-18,,mild,663490,2026-11-19
-104067066727140,7174773198,Vox Seas [Update 0.5],https://tr.rbxcdn.com/180DAY-cc539a06ff12ee8a393ed30d36358268/150/150/Image/Webp/noFilter,2025-01-31T18:13:54Z,2026-11-14,,2026-11-24,minimal,27494034,2026-11-29
+104067066727140,7174773198,Vox Seas [Update 0.5],https://tr.rbxcdn.com/180DAY-cc539a06ff12ee8a393ed30d36358268/150/150/Image/Webp/noFilter,2025-01-31T18:13:54Z,2026-11-14,,2026-11-24,mild,27494034,2026-11-29
 104094931084106,10775697826,Illegal Bikes,https://tr.rbxcdn.com/180DAY-5f5f5181be545c3fdbcaf826c737559b/150/150/Image/Webp/noFilter,2026-11-10T16:26:04Z,2026-11-24,2026-11-24,,mild,308503,2026-11-29
 104123171301797,10773056739,Paint Clash ⚔️  [1v1],https://tr.rbxcdn.com/180DAY-a7b110e350420cafcbd2b716c09a31f2/150/150/Image/Webp/noFilter,2026-10-26T03:28:40Z,2026-11-09,,,minimal,58980,2026-11-17
 104155717798808,10759401628,Destroy Verity 💥🫠,https://tr.rbxcdn.com/180DAY-f1d21bc7ad378e561a493dcf20fbd118/150/150/Image/Webp/noFilter,2026-08-24T16:35:06Z,2026-11-07,2026-11-07,,mild,6333601,2026-11-09
@@ -2077,7 +2082,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 104259439179020,10416475193,HUNTRESS 🕷️ [UPDATE!],https://tr.rbxcdn.com/180DAY-75c7ee2a8fbe27d7f657d24fea80d57b/150/150/Image/Webp/noFilter,2026-06-29T12:58:00Z,2026-11-07,,,mild,11892152,2026-11-29
 104272856227105,10769746958,+1 Climb to Slide!,https://tr.rbxcdn.com/180DAY-33bbccd536e5acdd66bf5f2041ec5716/150/150/Image/Webp/noFilter,2026-10-07T14:43:29Z,2026-11-07,,,minimal,7688354,2026-11-13
 104275231844451,10767173925,😠 Angry Verity,https://tr.rbxcdn.com/180DAY-213eff946e1d5f1adad97a39b3e4d20a/150/150/Image/Webp/noFilter,2026-09-20T01:09:07Z,2026-11-15,,,mild,384251,2026-11-18
-104279340671788,10774440546, [🌲UPD] Shoot to Escape! 🔫,https://tr.rbxcdn.com/180DAY-53261d62a414901fd2b6610432d999ea/150/150/Image/Webp/noFilter,2026-11-03T00:57:12Z,2026-11-24,2026-11-24,,minimal,446400,2026-11-29
+104279340671788,10774440546, [1 HOUR] Shoot to Escape! 🔫,https://tr.rbxcdn.com/180DAY-53261d62a414901fd2b6610432d999ea/150/150/Image/Webp/noFilter,2026-11-03T00:57:12Z,2026-11-24,2026-11-24,,minimal,446400,2026-11-29
 104320321984431,10744310825,Paint to Get Rich 🎨,,,2026-11-08,,2026-11-08,minimal,,2026-11-23
 104345297504500,10771477888,[🦃] Steal A Sanrio Egg,https://tr.rbxcdn.com/180DAY-eb2b8664adeaec6d70c67938acd5662e/150/150/Image/Webp/noFilter,2026-10-17T12:19:07Z,2026-11-14,2026-11-14,,minimal,412994,2026-11-28
 104347694974983,10769266554,BRASS HELL BULLET INCREMENTAL,https://tr.rbxcdn.com/180DAY-5a57163f9eee7023455542a61bdd970e/150/150/Image/Webp/noFilter,2026-10-04T03:51:49Z,2026-11-07,,,minimal,2474278,2026-11-13
@@ -2199,7 +2204,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 107421036622861,10753604376,[MISSION REVAMPS] Super Bot Brawl,https://tr.rbxcdn.com/180DAY-ecfcd61c82aba17c080b7bddf7146701/150/150/Image/Webp/noFilter,2026-08-22T18:43:56Z,2026-11-24,,,mild,7010165,2026-11-29
 107430170196919,10767330648,[ABILITIES] CRAZY 8 Ball,https://tr.rbxcdn.com/180DAY-85a7a5874747dc1174e6e1fa785cd589/150/150/Image/Webp/noFilter,2026-09-20T22:14:19Z,2026-11-07,,2026-11-11,minimal,13881119,2026-11-29
 107439332165200,10770985295,AeroSpace,https://tr.rbxcdn.com/180DAY-eee727c2421b3b5ec4857fb6d820b02b/150/150/Image/Webp/noFilter,2026-10-15T04:24:40Z,2026-11-29,,,mild,145285,2026-11-29
-107441628144306,10771454447,🧪 SOMETHING IS GLOWING… 0.00001%,https://tr.rbxcdn.com/180DAY-1069c17b4483f49ac5a719198d8f5517/150/150/Image/Webp/noFilter,2026-10-17T10:14:54Z,2026-11-09,2026-11-09,,mild,95767,2026-11-26
+107441628144306,10771454447,🧪 SOMETHING IS GLOWING… 0.00001%,https://tr.rbxcdn.com/180DAY-1069c17b4483f49ac5a719198d8f5517/150/150/Image/Webp/noFilter,2026-10-17T10:14:54Z,2026-11-09,2026-11-09,,mild,95767,2026-11-29
 107467295209358,7398552394,A desrt [SANDBOX],,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 107480159099352,10774213456,Stickman Battlegrounds,https://tr.rbxcdn.com/180DAY-41406a330dbfd776e8c51d207c5e2d5f/150/150/Image/Webp/noFilter,2026-11-01T16:30:00Z,2026-11-17,2026-11-17,,moderate,358956,2026-11-19
 107507933910594,10769733200,🦈 SHARK BARRY'S PRISON RUN! (OBBY),https://tr.rbxcdn.com/180DAY-19ceced12f795f99b9b30bee4ddf95e0/150/150/Image/Webp/noFilter,2026-10-07T12:30:52Z,2026-11-15,,,minimal,599640,2026-11-17
@@ -2207,7 +2212,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 107536743067655,10770039043,Shoot Eggs for Pets,https://tr.rbxcdn.com/180DAY-04375e5ee0b1260d1442c8d3f4de9a6a/150/150/Image/Webp/noFilter,2026-10-09T19:04:23Z,2026-11-12,2026-11-12,,minimal,795620,2026-11-13
 107539345580031,10163137378,Find the Treasures: World Tour 🗺️,https://tr.rbxcdn.com/180DAY-6183f6c870e20206feb21797696f5c51/150/150/Image/Webp/noFilter,2026-05-13T11:37:01Z,2026-11-07,,,minimal,3913236,2026-11-29
 107567115319456,10769958996,+9999 THE BEST SPEED GAME!,https://tr.rbxcdn.com/180DAY-3d975b0416a981b93b961b9ae52e6ab9/150/150/Image/Webp/noFilter,2026-10-09T06:17:16Z,2026-11-22,,,minimal,129654,2026-11-26
-107573139811370,7660436108,[🦃] Anime Crusaders X,,,2026-11-16,,2026-11-16,vng-rating-override,,2026-11-29
+107573139811370,7660436108,[🦃] Anime Crusaders X,,,2026-11-16,,2026-11-16,minimal,,2026-11-29
 107639911935315,8906870648,FREE Fades! 👊,https://tr.rbxcdn.com/180DAY-f3c859c79aa46dbe42167497b028031f/150/150/Image/Webp/noFilter,2025-10-09T14:37:26Z,2026-11-07,,,mild,56262766,2026-11-13
 107646426076756,10039338037,[🌽] Build A Ring Farm,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 107653234825538,10611823566,+1 Universe Keyboard Escape!,https://tr.rbxcdn.com/180DAY-da44cdad3515801ecc9050ddff3e6ab0/150/150/Image/Webp/noFilter,2026-08-01T16:02:35Z,2026-11-07,,,minimal,686603,2026-11-13
@@ -2347,7 +2352,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 110920665538163,10771570570,[🎃]Cars Overboard,https://tr.rbxcdn.com/180DAY-8dd8b6bcc4c3cdc0ad3109e5fb6afac9/150/150/Image/Webp/noFilter,2026-10-17T19:38:24Z,2026-11-08,2026-11-08,,minimal,224207,2026-11-29
 110974555182616,10769205469,🧟 INFECTION 🧟 Grapple Strike,https://tr.rbxcdn.com/180DAY-7c6b183d6ebe30f178b59d4ff0490d14/150/150/Image/Webp/noFilter,2026-10-03T18:56:15Z,2026-11-07,,,mild,5390617,2026-11-13
 111016047652730,10773064825,Crocodile UGC TRY ON,https://tr.rbxcdn.com/180DAY-cea04c64973f7e4e36cc172ce5e62c77/150/150/Image/Webp/noFilter,2026-10-26T05:05:57Z,2026-11-15,,,minimal,34124,2026-11-20
-111016777164678,10770931426,Formula Velocity | Early Access,https://tr.rbxcdn.com/180DAY-4c497310c58f8bca0ced6eb1b251f89e/150/150/Image/Webp/noFilter,2026-10-14T21:11:35Z,2026-11-07,,,minimal,45590,2026-11-28
+111016777164678,10770931426,Formula Velocity | Early Access,https://tr.rbxcdn.com/180DAY-4c497310c58f8bca0ced6eb1b251f89e/150/150/Image/Webp/noFilter,2026-10-14T21:11:35Z,2026-11-07,,,minimal,45590,2026-11-29
 111053011787075,10768556372,[UPD 2 🍭] Candy Kingdom Defense,https://tr.rbxcdn.com/180DAY-23fb3c41daea076ca9697b5272fe9de2/150/150/Image/Webp/noFilter,2026-09-29T05:31:24Z,2026-11-07,,,mild,9007653,2026-11-13
 111070510644304,10773685997,🐧 GUGUGAGA FAMILY PRISON RUN! (Obby),https://tr.rbxcdn.com/180DAY-023aeec31f606b34fe325c11c39f40a5/150/150/Image/Webp/noFilter,2026-10-29T17:31:50Z,2026-11-12,2026-11-12,,minimal,340270,2026-11-14
 111091502843748,10772359919,(UPD3.0) Rooster Rivals,https://tr.rbxcdn.com/180DAY-692628ecf9b2697860101cdda2bad708/150/150/Image/Webp/noFilter,2026-10-22T06:22:11Z,2026-11-10,2026-11-15,,minimal,1658332,2026-11-29
@@ -2530,7 +2535,8 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 115006898156370,10772423220,[🎄] Fake a Player ,https://tr.rbxcdn.com/180DAY-72df764b22d3d9d04f5b5b6e39252139/150/150/Image/Webp/noFilter,2026-10-22T15:45:09Z,2026-11-27,,,minimal,1103685,2026-11-29
 115068315659966,10765938934,[🦃] Roll A Stickman!,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 115068496875949,10580761772,AHS : American Horror Story,https://tr.rbxcdn.com/180DAY-e081da8e85c734070c47e4c3f83326fb/150/150/Image/Webp/noFilter,2026-07-27T17:19:21Z,2026-11-18,,,minimal,142487,2026-11-19
-115092911061119,7339682753,[ALFA EXE] 🏠 RP by FEDE VIGEVANI 🏠 ,,,2026-11-07,,2026-11-07,mild,,2026-11-28
+115092911061119,7339682753,[ALFA EXE] 🏠 RP by FEDE VIGEVANI 🏠 ,,,2026-11-07,,2026-11-07,mild,,2026-11-29
+115107298435045,10777858509,Satisfying ASMR Slap Tower!,https://tr.rbxcdn.com/180DAY-6a8ec71d045470a0befc7b3ab19ef556/150/150/Image/Webp/noFilter,2026-11-19T15:17:15Z,2026-11-29,2026-11-29,,mild,208849,2026-11-29
 115132134695110,6970074970,Sprunki,https://tr.rbxcdn.com/180DAY-08fdcc2d935664e5d807726b1d9f68c1/150/150/Image/Webp/noFilter,2024-12-25T01:21:06Z,2026-11-07,,,minimal,8358016,2026-11-29
 115149060102504,10769742168,[🏠] Say The Same Thing!,https://tr.rbxcdn.com/180DAY-23361d98b269f9a345e1261a7e2d2f22/150/150/Image/Webp/noFilter,2026-10-07T14:00:08Z,2026-11-10,,,minimal,1513837,2026-11-29
 115160112803222,10769290277,[W7] +1 Volleyball Serve,https://tr.rbxcdn.com/180DAY-73df128b1b2fecc1d2f6ba501d1ee2a6/150/150/Image/Webp/noFilter,2026-10-04T07:40:45Z,2026-11-17,,,minimal,1051741,2026-11-20
@@ -2557,7 +2563,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 115620466946909,9940725596,MONSTER TRUCK WORLD,,,2026-11-20,,2026-11-20,minimal,,2026-11-29
 115632713500585,10772592155,Ragdoll Rampage🩸,https://tr.rbxcdn.com/180DAY-86516ab4a652e0b6fc2ea7603f820dae/150/150/Image/Webp/noFilter,2026-10-23T17:22:59Z,2026-11-19,2026-11-19,,mild,2353162,2026-11-29
 115672909479646,10769043472,Superstellar: Next Generation,https://tr.rbxcdn.com/180DAY-955003d8c8d6c3504d92238adef6fd59/150/150/Image/Webp/noFilter,2026-10-02T21:10:34Z,2026-11-07,,,minimal,5825553,2026-11-29
-115681808123944,10131390815,[⌛12h] Throw a Coin,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+115681808123944,10131390815,[🌎W13] Throw a Coin,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 115682523262261,10771486912,Punch the Butter,https://tr.rbxcdn.com/180DAY-13a44775d2696e5091f450e63e261a7e/150/150/Image/Webp/noFilter,2026-10-17T13:02:11Z,2026-11-13,2026-11-13,,mild,449893,2026-11-29
 115692660598319,10769735991,Be Ninja to Steal Eggs 🥷,https://tr.rbxcdn.com/180DAY-126c7e2451e6d5b553daf88f08b992f8/150/150/Image/Webp/noFilter,2026-10-07T13:00:52Z,2026-11-08,2026-11-08,,minimal,308756,2026-11-15
 115852335239914,10130637063,+1 Skate for Brainrots🧠,https://tr.rbxcdn.com/180DAY-853246b92806dd5ce3ffd8d0e0c5e85a/150/150/Image/Webp/noFilter,2026-05-06T14:10:23Z,2026-11-26,,,minimal,67170803,2026-11-29
@@ -2584,7 +2590,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 116365602177114,10773741519,Fake Sick!,https://tr.rbxcdn.com/180DAY-b32015b62ffb65b707a6212e89af7432/150/150/Image/Webp/noFilter,2026-10-30T01:12:37Z,2026-11-18,2026-11-18,2026-11-27,mild,550707,2026-11-29
 116392523008626,9456333594,Bikelife Baltimore,https://tr.rbxcdn.com/180DAY-cc561662fa39f7d3d7ee9d8b2e4fd986/150/150/Image/Webp/noFilter,2025-12-28T22:05:06Z,2026-11-07,,,minimal,19684710,2026-11-29
 116401445503772,10772222133,[🎲] Roll Your Heroes,https://tr.rbxcdn.com/180DAY-b76ac25d9fe989112a9434b58c35e805/150/150/Image/Webp/noFilter,2026-10-21T11:29:20Z,2026-11-26,2026-11-26,,mild,433426,2026-11-28
-116448925875915,10769464063,[❄️UPD] +1 Venom Evolution,,,2026-11-07,2026-11-07,2026-11-07,mild,,2026-11-29
+116448925875915,10769464063,[❄️] +1 Venom Evolution,,,2026-11-07,2026-11-07,2026-11-07,mild,,2026-11-29
 116463962153167,10770728771,The Hollow,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 116466173719997,10769454450,Lava Rising Tower,https://tr.rbxcdn.com/180DAY-af0d18e6efa1ba64d214735fc9f60d8c/150/150/Image/Webp/noFilter,2026-10-05T06:46:22Z,2026-11-26,,,minimal,6955360,2026-11-27
 116495829188952,7018190066,Dead Rails ,,,2026-11-07,,2026-11-07,moderate,,2026-11-29
@@ -2609,7 +2615,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 116858451380082,10775872848,ملوك اللوحات 👑 Plate Kings 🚗,https://tr.rbxcdn.com/180DAY-e19c9e4790f1dc86b83bad6ad731ce87/150/150/Image/Webp/noFilter,2026-11-11T09:58:48Z,2026-11-24,2026-11-24,,minimal,76726,2026-11-29
 116875033569359,10769854953,Surfboard Of Hell,https://tr.rbxcdn.com/180DAY-f0e744a3035c13fa1fb22da7d56bb917/150/150/Image/Webp/noFilter,2026-10-08T12:01:41Z,2026-11-27,2026-11-27,,minimal,486069,2026-11-27
 116884863643647,10773150670,Realistic Hunting [🏹BOWS],https://tr.rbxcdn.com/180DAY-8fc3c28db8f1ec7c97643b9b270f11b0/150/150/Image/Webp/noFilter,2026-10-26T17:31:54Z,2026-11-10,2026-11-10,,moderate,93382,2026-11-29
-116897693409327,10775543660,Criminal Life 🔪,https://tr.rbxcdn.com/180DAY-7c617b6658b159f687311367d3604384/150/150/Image/Webp/noFilter,2026-11-09T15:02:38Z,2026-11-23,2026-11-23,,mild,564969,2026-11-29
+116897693409327,10775543660,[X2] Criminal Life 🔪,https://tr.rbxcdn.com/180DAY-7c617b6658b159f687311367d3604384/150/150/Image/Webp/noFilter,2026-11-09T15:02:38Z,2026-11-23,2026-11-23,,mild,564969,2026-11-29
 116905776288284,10768881868,Korean Board Game Cafe,https://tr.rbxcdn.com/180DAY-3b4adb68ebf6b655e35056e5cc8fcb33/150/150/Image/Webp/noFilter,2026-10-01T17:28:46Z,2026-11-07,,,mild,1455170,2026-11-13
 116909687349075,10768649808,Steal an Exhibit,https://tr.rbxcdn.com/180DAY-9d78ff4850732c25ad52978a222d2f36/150/150/Image/Webp/noFilter,2026-09-29T22:11:02Z,2026-11-27,,,minimal,1830277,2026-11-29
 116918445997939,10774085907,[UP🌊] +1 Keyboard Tube Slide,https://tr.rbxcdn.com/180DAY-1c1eff9d56be046b2d9ad626ab7d8060/150/150/Image/Webp/noFilter,2026-10-31T23:28:39Z,2026-11-27,2026-11-27,,minimal,187398,2026-11-29
@@ -2692,7 +2698,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 118915268278945,10578076062,Adventure Time RPG,https://tr.rbxcdn.com/180DAY-db78f1af16843ad96364b915386a44b2/150/150/Image/Webp/noFilter,2026-07-27T10:10:52Z,2026-11-07,,2026-11-07,mild,8628164,2026-11-29
 118930051694308,10739283055,+1 Jump Squishy ASMR Escape!,https://tr.rbxcdn.com/180DAY-7fb470b0d4ae44453f96235ba974b825/150/150/Image/Webp/noFilter,2026-08-19T03:33:04Z,2026-11-07,,,minimal,9434390,2026-11-14
 118958476128438,10770351946,Next World 2,https://tr.rbxcdn.com/180DAY-3f85293580ff2e7772d4bd5d3e0eb82c/150/150/Image/Webp/noFilter,2026-10-11T11:47:17Z,2026-11-07,,,mild,75731,2026-11-26
-118973301158777,9759082891,[UPDATE] +1 Aura Climb Tower,,,2026-11-07,,2026-11-07,minimal,,2026-11-25
+118973301158777,9759082891,[UPDATE] +1 Aura Climb Tower,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 118996010824675,10772631316,Property Empire 🗺️,https://tr.rbxcdn.com/180DAY-1e104a35a7fd534964afda3449bbc557/150/150/Image/Webp/noFilter,2026-10-23T22:25:33Z,2026-11-18,2026-11-18,2026-11-20,minimal,305310,2026-11-19
 119011107416066,7444113888,"[ToSJ, ToVF] Tower Game",https://tr.rbxcdn.com/180DAY-f10bf1ae751ed0c66ce28d6766f8a877/150/150/Image/Webp/noFilter,2025-03-27T14:22:32Z,2026-11-11,,,minimal,3722746,2026-11-28
 119048529960596,7094518649,Restaurant Tycoon 3,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
@@ -2707,7 +2713,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 119248750585731,10767903282,Merge Squishy Balls [ASMR],https://tr.rbxcdn.com/180DAY-7949d015caf54ce752add8833b1216d2/150/150/Image/Webp/noFilter,2026-09-24T19:29:47Z,2026-11-07,,,minimal,253906,2026-11-29
 119263815547952,10768458048,Army Commander Tycoon [UPDATE 6],,,2026-11-07,,2026-11-07,mild,,2026-11-10
 119269765124983,10770322252,[🚨UPDATE 5🚨] Run a Police Station,https://tr.rbxcdn.com/180DAY-c3d016186788f684f49a146025992545/150/150/Image/Webp/noFilter,2026-10-11T07:55:26Z,2026-11-08,,,minimal,86382,2026-11-29
-119271610514030,9491545867,[❄️SOON] Break a Brainrot Egg!,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+119271610514030,9491545867,[❄️BOSS] Break a Brainrot Egg!,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 119301692269497,10767389862,Auto Wallhop Hug Tower 🔥,https://tr.rbxcdn.com/180DAY-965fe53b6e2d64bdb14bd4fff250a30c/150/150/Image/Webp/noFilter,2026-09-21T12:46:50Z,2026-11-26,,,mild,1612117,2026-11-29
 119338513416973,10768634654,(NOW)RNG RollAttacks,https://tr.rbxcdn.com/180DAY-53a988f222eea4a432ed138994492e03/150/150/Image/Webp/noFilter,2026-09-29T19:33:00Z,2026-11-09,,,mild,435372,2026-11-29
 119339172690037,7134571356,Mini Drifters [BETA],,,2026-11-07,,,minimal,,
@@ -2753,7 +2759,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 120009540834199,10772237634,[WINTER UPDATE ❄️] Symphony Orchestra Simulator,https://tr.rbxcdn.com/180DAY-f0789b887438836cf5d6fa97d75376cc/150/150/Image/Webp/noFilter,2026-10-21T13:27:03Z,2026-11-15,2026-11-15,2026-11-24,minimal,724167,2026-11-29
 120076752101491,10771950786,[W6] +1 Samurai Adventure,https://tr.rbxcdn.com/180DAY-231706dca13b21efd569b5d0e86cfdef/150/150/Image/Webp/noFilter,2026-10-19T17:33:28Z,2026-11-28,,,minimal,1180762,2026-11-29
 120078531045807,10775291675,MALAM SAMA AYAM,https://tr.rbxcdn.com/180DAY-cf40f708e212ab7650791f331dcad5e1/150/150/Image/Webp/noFilter,2026-11-08T06:01:08Z,2026-11-15,2026-11-15,,minimal,114800,2026-11-29
-120105249098353,10768842791,Glue sea | UPD 4.5 👑,https://tr.rbxcdn.com/180DAY-2f699aebc368c8f56a0f443056e7a324/150/150/Image/Webp/noFilter,2026-10-01T11:38:38Z,2026-11-20,,,mild,63458,2026-11-29
+120105249098353,10768842791,Glue sea | UPD 4.6 ⚔️,https://tr.rbxcdn.com/180DAY-2f699aebc368c8f56a0f443056e7a324/150/150/Image/Webp/noFilter,2026-10-01T11:38:38Z,2026-11-20,,,mild,63458,2026-11-29
 120121152269725,10766787166,Grow As Anomaly,https://tr.rbxcdn.com/180DAY-7985b9f1a2a7c91ce41b67981086fc66/150/150/Image/Webp/noFilter,2026-09-17T13:43:04Z,2026-11-13,2026-11-13,,mild,327461,2026-11-18
 120130810954904,10770431439,7 Days as a Pet [🏡NEIGHBORHOOD PT.1],https://tr.rbxcdn.com/180DAY-ac79d5ee24644d9628f363699bb82eeb/150/150/Image/Webp/noFilter,2026-10-11T20:11:33Z,2026-11-07,2026-11-07,,minimal,5697613,2026-11-13
 120135584963579,8791358380,Don’t Steal the Bobo 🐻,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
@@ -2772,7 +2778,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 120392598553216,10771096069,Steal Monster Eggs! 👹🥚,https://tr.rbxcdn.com/180DAY-4b04c9a1d1ef321a5ac367481b351288/150/150/Image/Webp/noFilter,2026-10-15T18:50:39Z,2026-11-07,2026-11-07,,minimal,15942532,2026-11-20
 120413462077800,10776408857,Steal with Spider Arms🕷️,https://tr.rbxcdn.com/180DAY-d986c4431ce5b5ef445ecf8ba5c72937/150/150/Image/Webp/noFilter,2026-11-13T19:16:20Z,2026-11-25,2026-11-25,,mild,457400,2026-11-29
 120450743769548,10334731049,Clean the Supermarket!,,,2026-11-08,,2026-11-08,minimal,,2026-11-16
-120472670995857,10775685374,Realistic Plane Crashing [UPD 3],https://tr.rbxcdn.com/180DAY-a2cd8bd7bfd332e35b63e5f843f556fd/150/150/Image/Webp/noFilter,2026-11-10T14:42:23Z,2026-11-21,2026-11-21,,mild,788104,2026-11-29
+120472670995857,10775685374,Realistic Plane Crashing [UPD 3.5],https://tr.rbxcdn.com/180DAY-a2cd8bd7bfd332e35b63e5f843f556fd/150/150/Image/Webp/noFilter,2026-11-10T14:42:23Z,2026-11-21,2026-11-21,,mild,788104,2026-11-29
 120511086614436,10768476566,DRIVE: Highway,https://tr.rbxcdn.com/180DAY-a25ea640ccb3008c18bbabc352d4ee2c/150/150/Image/Webp/noFilter,2026-09-28T17:27:37Z,2026-11-07,,,minimal,6193902,2026-11-29
 120511427220580,10766630653,Funky Duels! [FNF],https://tr.rbxcdn.com/180DAY-5a0742dd4e6e2b8ff15922b413638946/150/150/Image/Webp/noFilter,2026-09-16T00:26:51Z,2026-11-07,,,minimal,3195391,2026-11-29
 120564326011184,8572854650,Be a YouTuber! 🔴🎥,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
@@ -2782,13 +2788,13 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 120700541929930,7108384194,Knife VS Gun DUELS,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 120704669141193,9933939850,[V13] Blox Loot,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 120731410233153,10767824942,+1 Assassin Leveling,,,2026-11-07,,2026-11-07,mild,,2026-11-29
-120782980562695,8993769069,[GTA 6] PS5 Menu Simulator,https://tr.rbxcdn.com/180DAY-0a75886c6c4fe5e28cf734edd8a294e5/150/150/Image/Webp/noFilter,2025-10-20T23:51:17Z,2026-11-24,,,minimal,2963533,2026-11-29
+120782980562695,8993769069,[🌴GTA 6] PS5/Xbox Menu Simulator,https://tr.rbxcdn.com/180DAY-0a75886c6c4fe5e28cf734edd8a294e5/150/150/Image/Webp/noFilter,2025-10-20T23:51:17Z,2026-11-24,,,minimal,2963533,2026-11-29
 120793632387415,10775162649,[UPD] Survive Your Drawing,https://tr.rbxcdn.com/180DAY-832e31b11453223dc73801473a0fead7/150/150/Image/Webp/noFilter,2026-11-07T15:08:53Z,2026-11-12,2026-11-12,,minimal,823300,2026-11-18
-120841752776030,9948575164,[🎄] Merge Shop,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+120841752776030,9948575164,[🎄] Merge Shop,,,2026-11-07,,2026-11-07,vng-rating-override,,2026-11-29
 120851538706364,9561553764,Murder Duels,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 120897749953598,10773888165,[🔨] Build With Blocks,https://tr.rbxcdn.com/180DAY-e1b8ed7da637ed011ebeaf580652e749/150/150/Image/Webp/noFilter,2026-10-30T21:53:13Z,2026-11-25,2026-11-25,,minimal,212815,2026-11-29
 120919334665902,9553887523,Caramel,,,2026-11-26,,2026-11-26,minimal,,2026-11-26
-120947316977101,10360708912,[ UPDATE ] Bus Basuri Simulator Indonesia ,https://tr.rbxcdn.com/180DAY-105d2e2415da3cf619626dede9bd4f8d/150/150/Image/Webp/noFilter,2026-06-20T06:20:41Z,2026-11-07,,,minimal,1675772,2026-11-29
+120947316977101,10360708912,Bus Basuri Simulator Indonesia ,https://tr.rbxcdn.com/180DAY-105d2e2415da3cf619626dede9bd4f8d/150/150/Image/Webp/noFilter,2026-06-20T06:20:41Z,2026-11-07,,,minimal,1675772,2026-11-29
 120951586797306,10690942083,🔪 KOI [Testing],,,2026-11-07,,2026-11-07,mild,,2026-11-29
 120999655116902,10770775765,Shore Bros,https://tr.rbxcdn.com/180DAY-0d373b92108b4163d62e8b523db15507/150/150/Image/Webp/noFilter,2026-10-14T03:18:37Z,2026-11-11,2026-11-11,,mild,330184,2026-11-13
 121011978933862,10774160414,Scare Your Favorite Streamer,https://tr.rbxcdn.com/180DAY-08382c1cf6bc98d44619337db5d2a030/150/150/Image/Webp/noFilter,2026-11-01T10:55:04Z,2026-11-13,2026-11-13,2026-11-24,minimal,128983,2026-11-26
@@ -2820,7 +2826,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 121549070029046,9760889718,[ULTRA] Break a Sonic Block,,,2026-11-10,,2026-11-10,minimal,,2026-11-10
 121567535120062,6996253752,🎃 [UPD] Central Streets🔥,,,2026-11-07,,2026-11-07,moderate,,2026-11-29
 121623589465741,8675571874,[👑] Haulin Empire,https://tr.rbxcdn.com/180DAY-121d3defc54687462b22e797264b4163/150/150/Image/Webp/noFilter,2025-09-09T20:07:03Z,2026-11-17,,,minimal,5837495,2026-11-18
-121671165541545,10768866246,[ANOMALY RALLY] WRONG WAY! ,,,2026-11-07,,2026-11-07,minimal,,2026-11-23
+121671165541545,10768866246,[NO SEATBELT RALLY] WRONG WAY! ,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 121687163578261,7791914949,Slayers' Living Space,https://tr.rbxcdn.com/180DAY-bcbe8775b0bb42c434e125c34a0c4941/150/150/Image/Webp/noFilter,2025-05-28T17:57:38Z,2026-11-07,,,mild,45903786,2026-11-18
 121780816998126,10717199977,100 Days on Chunk ,,,2026-11-07,,2026-11-07,mild,,2026-11-09
 121781732399469,10439568447,[UPD] Anomaly Cafe ,,,2026-11-15,,2026-11-15,minimal,,2026-11-17
@@ -2831,7 +2837,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 121864768012064,6701277882,[🎂UPD] Fish It! 🐟,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 121868512253414,10770575733,Ragdoll Physics 🩸,https://tr.rbxcdn.com/180DAY-47d80f678837bb288f9eeaab60d106c9/150/150/Image/Webp/noFilter,2026-10-12T20:09:06Z,2026-11-07,2026-11-07,2026-11-07,mild,9573023,2026-11-16
 121878558222387,10771403972,Thai Quiz Duels [UPDATES],,,2026-11-07,,2026-11-07,minimal,,2026-11-11
-121878647227079,10759534802,[NOW] Roll Army to Fight!,https://tr.rbxcdn.com/180DAY-fc366902bb6ebbbadd335e3c958e6687/150/150/Image/Webp/noFilter,2026-08-24T17:54:19Z,2026-11-26,,,minimal,1514227,2026-11-29
+121878647227079,10759534802,[❄️] Roll Army to Fight!,https://tr.rbxcdn.com/180DAY-fc366902bb6ebbbadd335e3c958e6687/150/150/Image/Webp/noFilter,2026-08-24T17:54:19Z,2026-11-26,,,minimal,1514227,2026-11-29
 121903154323395,10428543942,PURSUITCORE,,,2026-11-25,,2026-11-25,moderate,,2026-11-27
 121909225020263,10123283304,Command Authority: Military Roleplay,https://tr.rbxcdn.com/180DAY-58bbd7b67654dc891be1b85007562842/150/150/Image/Webp/noFilter,2026-05-04T15:45:53Z,2026-11-08,,,mild,2418907,2026-11-17
 121991558081765,10776204578,[🤑WORKS] Donation Central 💸,https://tr.rbxcdn.com/180DAY-7c223e6b1e4d408e127481b67f3d9363/150/150/Image/Webp/noFilter,2026-11-12T19:36:09Z,2026-11-29,,,minimal,146397,2026-11-29
@@ -2841,7 +2847,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 122135100659923,10772699398,Save Eggs and Survive,https://tr.rbxcdn.com/180DAY-a6279fb0397b7adde5af4575efb8fa77/150/150/Image/Webp/noFilter,2026-10-24T08:39:27Z,2026-11-17,2026-11-17,,minimal,209089,2026-11-27
 122158054238364,10769616225,Elf off the Shelf,https://tr.rbxcdn.com/180DAY-c4997f39b2a21896af10d07614944b3e/150/150/Image/Webp/noFilter,2026-10-06T13:32:09Z,2026-11-19,2026-11-19,,minimal,1352540,2026-11-29
 122213771295821,8232894618,[ ♡ ] The Lost Dolls of Lainty,,2025-07-23T03:07:57Z,2026-11-07,,,minimal,872366,2026-11-17
-122245938604556,10681914462,[☁️WORLD 2] +1 Tongue Escape😛,,,2026-11-07,,2026-11-07,minimal,,2026-11-28
+122245938604556,10681914462,[☁️WORLD 2] +1 Tongue Escape😛,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 122247017826475,10423760862,Soccer Squads ,https://tr.rbxcdn.com/180DAY-fcc2caf67dfefb9eb369091a0c7cdc0d/150/150/Image/Webp/noFilter,2026-06-30T23:28:27Z,2026-11-07,,,minimal,3249059,2026-11-29
 122266086263997,7002376067,[🦃 SALE] Eternal Enemies,https://tr.rbxcdn.com/180DAY-dc264a4898d2da435e151fdb6954736c/150/150/Image/Webp/noFilter,2024-12-30T02:33:41Z,2026-11-07,,,mild,13165070,2026-11-29
 122278212262864,10371406677,Race for Eggs,,,2026-11-07,,2026-11-07,minimal,,2026-11-08
@@ -2852,7 +2858,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 122379697375766,10772217708,Tesla Roadster Chase,https://tr.rbxcdn.com/180DAY-5f6c512c5eb4dee828df96c0f75fd6ef/150/150/Image/Webp/noFilter,2026-10-21T10:49:10Z,2026-11-07,2026-11-07,2026-11-16,minimal,14429687,2026-11-22
 122446657157717,9534705677,[🦃BLACKFRIDAY] Sniper Arena,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 122457853396363,10769850160,[❄️] Eat THE Ice Cream ,https://tr.rbxcdn.com/180DAY-89f13f271ed6f3b54224e1bcbf2339d4/150/150/Image/Webp/noFilter,2026-10-08T11:00:40Z,2026-11-07,2026-11-07,2026-11-07,minimal,3571015,2026-11-29
-122485613019196,6774320049,Dubai 🏡 RP,,,2026-11-07,,2026-11-07,vng-rating-override,,2026-11-29
+122485613019196,6774320049,Dubai 🏡 RP,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 122487334613849,10775943149,Escape from Brother,https://tr.rbxcdn.com/180DAY-5ebce9ed52a620a7ecfef27329d56361/150/150/Image/Webp/noFilter,2026-11-11T17:06:21Z,2026-11-20,2026-11-20,,mild,143721,2026-11-29
 122494806393707,9830176316,[UPD!] Super Head Soccer 🎃,https://tr.rbxcdn.com/180DAY-1255667121ed73729bd8c6c8b31acf4d/150/150/Image/Webp/noFilter,2026-03-03T21:07:15Z,2026-11-07,,,minimal,133399562,2026-11-13
 122507029092776,10577682617,Build a +1 Obby,,,2026-11-07,,2026-11-07,minimal,,2026-11-21
@@ -2879,7 +2885,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 123174014188923,7328877831,[🛠️] Zombies vs Security,https://tr.rbxcdn.com/180DAY-77720a2bac746790e8e9de5894f80c81/150/150/Image/Webp/noFilter,2025-03-04T15:17:28Z,2026-11-07,,,mild,60398357,2026-11-29
 123237649250937,9899040447,TDS: Reforged (Pirate Tower),,,2026-11-21,,2026-11-21,minimal,,2026-11-23
 123243055683524,6938969105,Where Am I? 🗺️ [Alpha],,,2026-11-07,,2026-11-07,minimal,,2026-11-27
-123267859217356,10422547363,fearing gorilla [cosmetics],https://tr.rbxcdn.com/180DAY-2d614ade47303f8ea0987b8d4a27f9c8/150/150/Image/Webp/noFilter,2026-06-30T17:20:05Z,2026-11-07,,,minimal,8019767,2026-11-29
+123267859217356,10422547363,fearing gorilla [bloodmoon],https://tr.rbxcdn.com/180DAY-2d614ade47303f8ea0987b8d4a27f9c8/150/150/Image/Webp/noFilter,2026-06-30T17:20:05Z,2026-11-07,,,minimal,8019767,2026-11-29
 123291844239648,10770235379,[UPD] Guess The Price 💸,https://tr.rbxcdn.com/180DAY-c368ff505da44f048ea75a8a4f1d8fff/150/150/Image/Webp/noFilter,2026-10-10T18:50:06Z,2026-11-07,,,mild,1384793,2026-11-25
 123316423799511,10773448788,Kill 'Em All [CHAPTER 2],https://tr.rbxcdn.com/180DAY-4e2cc528b7d028306e2074d05dbbfc11/150/150/Image/Webp/noFilter,2026-10-28T06:43:10Z,2026-11-15,2026-11-15,,mild,511279,2026-11-24
 123414640536127,10131026507,[🛡️CLUBS] Power Lifters 💪,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
@@ -2942,7 +2948,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 124839754585584,10773370522,[🌴GTA 6] GS5 Menu Simulator,https://tr.rbxcdn.com/180DAY-5e8bffd97262c4ad37ea38402e5dc208/150/150/Image/Webp/noFilter,2026-10-27T22:37:22Z,2026-11-11,2026-11-20,2026-11-24,minimal,483062,2026-11-29
 124851578920551,10764525038,Unassisted,,,2026-11-29,,,minimal,,
 124875962374107,10774513630,Forever Riding (TESTING 🛠️),https://tr.rbxcdn.com/180DAY-87e766f2becd57646b71d8c243a354a5/150/150/Image/Webp/noFilter,2026-11-03T14:40:42Z,2026-11-23,2026-11-23,,minimal,497316,2026-11-25
-124908889816616,10772827029,[UPDATE] Cloverlines,https://tr.rbxcdn.com/180DAY-dd6c6cce07730f67899beb7b1d3878bd/150/150/Image/Webp/noFilter,2026-10-24T22:10:28Z,2026-11-07,,,mild,790621,2026-11-27
+124908889816616,10772827029,[UPDATE] Cloverlines,https://tr.rbxcdn.com/180DAY-dd6c6cce07730f67899beb7b1d3878bd/150/150/Image/Webp/noFilter,2026-10-24T22:10:28Z,2026-11-07,,,mild,790621,2026-11-29
 124917616810851,10769460022,🐛 +1 Shrink Worm Escape,https://tr.rbxcdn.com/180DAY-b36f348af86d56fc5bc84a372a247524/150/150/Image/Webp/noFilter,2026-10-05T08:16:17Z,2026-11-07,,,minimal,7953844,2026-11-20
 124941345035782,10771634867,Grab An Egg,https://tr.rbxcdn.com/180DAY-a48471716b72a0b1d23e4c051be97781/150/150/Image/Webp/noFilter,2026-10-18T03:55:32Z,2026-11-11,2026-11-11,,minimal,53876,2026-11-13
 124971001249631,7621500002,BARRA'S GRANNY HOUSE ESCAPE! (SCARY OBBY),https://tr.rbxcdn.com/180DAY-69ef21afd92491c2d474aab39646cd7b/150/150/Image/Webp/noFilter,2025-04-30T13:09:14Z,2026-11-07,,,minimal,62443313,2026-11-18
@@ -3051,7 +3057,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 127707120843339,7091388561,Math Murder,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 127742093697776,8316902627,[🕊️] Plants & Brainrots 🌻,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 127747423423785,10778855512,Pokémon Brick Bronze | Roria Conquest,https://tr.rbxcdn.com/180DAY-c6bab0efead042c597dabf18a02580a0/150/150/Image/Webp/noFilter,2026-11-24T16:23:36Z,2026-11-26,,,minimal,648909,2026-11-27
-127750392812160,10007567876,Last Contract: Tower Defense [ALPHA],,,2026-11-07,,,minimal,,
+127750392812160,10007567876,{FREE WEEK} Last Contract: Tower Defense [ALPHA],,,2026-11-07,,,minimal,,
 127753293230152,8648908145,Trains Of Indonesia 2,https://tr.rbxcdn.com/180DAY-ef99898d88d6d2a8df1bfd79a3085882/150/150/Image/Webp/noFilter,2025-09-06T14:42:50Z,2026-11-07,,,minimal,3318365,2026-11-29
 127758046873351,10770036109,God Simulator 🌋 ,https://tr.rbxcdn.com/180DAY-560da08ecf7989e64c5712cff6bac426/150/150/Image/Webp/noFilter,2026-10-09T18:43:15Z,2026-11-12,,2026-11-24,mild,1698013,2026-11-29
 127768809070884,10650979742,[🥞] Make a Pancake!,https://tr.rbxcdn.com/180DAY-af173aefbebb7bdfab2c071e6d95cfac/150/150/Image/Webp/noFilter,2026-08-07T20:54:49Z,2026-11-07,,,minimal,13525046,2026-11-21
@@ -3074,6 +3080,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 128223803884544,10772459222,[⭐UPD] My KPOP Shop!,https://tr.rbxcdn.com/180DAY-19a8a807b0aff9af15f48a3a5d9fbb2a/150/150/Image/Webp/noFilter,2026-10-22T20:24:11Z,2026-11-21,2026-11-21,,minimal,527410,2026-11-29
 128248561501148,7235130477,Apple iPad Original,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 128263975853774,7434179990,🛠️Build and Survive,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+128305027942532,10778274769,Free Fire Zone (MAX),https://tr.rbxcdn.com/180DAY-f1dbe6d783a30f121611c57a64c39085/150/150/Image/Webp/noFilter,2026-11-21T18:10:10Z,2026-11-29,2026-11-29,,mild,1326880,2026-11-29
 128369064996026,9865604662,VEF,https://tr.rbxcdn.com/180DAY-a58c79d8aadd96e41c0fdf4b0e3e804b/150/150/Image/Webp/noFilter,2026-03-11T03:42:22Z,2026-11-07,,,minimal,3919194,2026-11-29
 128408438948248,6873618609,💖 Sprunki RP ROLEPLAY 2D/3D!,https://tr.rbxcdn.com/180DAY-de949fa88ee67b89c5a8eacf59341972/150/150/Image/Webp/noFilter,2024-12-03T21:11:36Z,2026-11-29,,,minimal,8594767,2026-11-29
 128447145965727,10773282691,🤡 Class Clowns,https://tr.rbxcdn.com/180DAY-8a4da387a38b6cc23739b9a81a735e85/150/150/Image/Webp/noFilter,2026-10-27T13:49:46Z,2026-11-12,2026-11-12,2026-11-16,mild,212891,2026-11-28
@@ -3113,7 +3120,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 129096378231329,10588977897,Build and Defend Your Raft,,,2026-11-10,,2026-11-10,mild,,2026-11-17
 129096713114372,8330245927,[🌴 VICE!] Break a LEGACY!,,,2026-11-24,,2026-11-24,minimal,,2026-11-25
 129117145449630,10482727168,[🔥] Bite By Daylight,https://tr.rbxcdn.com/180DAY-6564889969476e0e91c3fbefa2682c48/150/150/Image/Webp/noFilter,2026-07-11T05:25:01Z,2026-11-12,,,mild,1862776,2026-11-16
-129172085363202,6889096819,Literally SPRUNKI 🎶,https://tr.rbxcdn.com/180DAY-7d643fa84affa9e05fabfa74b1adbd55/150/150/Image/Webp/noFilter,2024-12-07T14:13:03Z,2026-11-07,,2026-11-11,minimal,86175891,2026-11-29
+129172085363202,6889096819,[NOW] Literally SPRUNKI 🎶,https://tr.rbxcdn.com/180DAY-7d643fa84affa9e05fabfa74b1adbd55/150/150/Image/Webp/noFilter,2024-12-07T14:13:03Z,2026-11-07,,2026-11-11,minimal,86175891,2026-11-29
 129172691103247,10772048283,[W5] +1 Drain Water for Treasure,https://tr.rbxcdn.com/180DAY-e913ffd9128b1f6ea48c7e9f1645f89e/150/150/Image/Webp/noFilter,2026-10-20T08:58:41Z,2026-11-10,2026-11-10,,minimal,782474,2026-11-23
 129212992588622,10774435280,DIVINE HATCHERS 0.00001% [NEW],https://tr.rbxcdn.com/180DAY-dce5110dddcf3d4d4146b07595abf21c/150/150/Image/Webp/noFilter,2026-11-03T00:03:23Z,2026-11-11,2026-11-11,,minimal,250187,2026-11-11
 129245229683641,7485177375,FIND THE MIKU [249] [delay!],,2025-04-04T09:27:57Z,2026-11-22,,,minimal,2506006,2026-11-29
@@ -3126,7 +3133,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 129382295065915,10770703729,🎃 KRN: Crosshair,https://tr.rbxcdn.com/180DAY-007f7044ff5b7a317951e689f0b4f0a7/150/150/Image/Webp/noFilter,2026-10-13T18:44:45Z,2026-11-07,2026-11-07,2026-11-24,mild,4906088,2026-11-29
 129383120986892,10773097147,[UPD👹] +1 Ghoul Evolution,https://tr.rbxcdn.com/180DAY-bfe3668062ed90c90a37695ff9a54cde/150/150/Image/Webp/noFilter,2026-10-26T10:55:23Z,2026-11-10,2026-11-10,,mild,749438,2026-11-27
 129408497314827,7868055955,Zombie Troll Tower,https://tr.rbxcdn.com/180DAY-59f18cf7a26c66167e284b43841e4426/150/150/Image/Webp/noFilter,2025-06-08T07:40:10Z,2026-11-07,,,mild,39158267,2026-11-29
-129437813830973,10769947152,☢️DEGRADE [CHRISTMAS UPDATE],https://tr.rbxcdn.com/180DAY-7d96f655abd8e75fe94310ce991079f1/150/150/Image/Webp/noFilter,2026-10-09T03:09:18Z,2026-11-14,,,minimal,687180,2026-11-29
+129437813830973,10769947152,☢️DEGRADE [COMBAT UPDATE],https://tr.rbxcdn.com/180DAY-7d96f655abd8e75fe94310ce991079f1/150/150/Image/Webp/noFilter,2026-10-09T03:09:18Z,2026-11-14,,,minimal,687180,2026-11-29
 129516203408961,10773971368,[💈] Barber Empire ,https://tr.rbxcdn.com/180DAY-0e0d9cbb09e99cddcc1615cac9643ed9/150/150/Image/Webp/noFilter,2026-10-31T10:21:29Z,2026-11-23,2026-11-23,2026-11-27,minimal,365338,2026-11-29
 129575489050393,10766777819,Climb and Steal an Egg,https://tr.rbxcdn.com/180DAY-7e62dddb963b3b8b3809f7e685b124bf/150/150/Image/Webp/noFilter,2026-09-17T11:53:58Z,2026-11-07,,,minimal,3793224,2026-11-29
 129631837832236,10768785226,A Long Flight [BIOMES],,,2026-11-07,,2026-11-07,minimal,,2026-11-29
@@ -3148,7 +3155,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 130006435746885,10775706743,[🌈] RM + AP,https://tr.rbxcdn.com/180DAY-f942f55b1e3a2b43cee186fa6bc013f0/150/150/Image/Webp/noFilter,2026-11-10T17:36:15Z,2026-11-20,2026-11-20,,mild,570512,2026-11-21
 130027983564740,10768598226,Clean The Backrooms! [Anomaly] ,https://tr.rbxcdn.com/180DAY-0cda5d90e5dcad3cec4cdd8d5d082eb2/150/150/Image/Webp/noFilter,2026-09-29T14:04:44Z,2026-11-25,,,minimal,1225771,2026-11-29
 130138893815924,7710315452,[Early 🎄] xx3t Outfit Shop,,,2026-11-25,,,minimal,,
-130172344017004,10008450782,[☠️] Old Multiverse Tower Defense,,,2026-11-08,,2026-11-08,mild,,2026-11-29
+130172344017004,10008450782,[WEEKLY] Old Multiverse Tower Defense,,,2026-11-08,,2026-11-08,mild,,2026-11-29
 130283967709841,9771929732,Every Player Ever,,2026-02-21T17:16:04Z,2026-11-10,,,minimal,6955884,2026-11-13
 130342654546662,9546331833,[RANKED] Sambung Kata,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 130375006246658,10253700254,[WHEELIE PHYSICS!] Project Deep Creek,,,2026-11-07,,,minimal,,
@@ -3189,7 +3196,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 131016067532670,10767704852,[BOARD GAMES] One A Day 🧩 100+ Daily Puzzles,https://tr.rbxcdn.com/180DAY-04caac63a0895c65b0cc33c790d92a56/150/150/Image/Webp/noFilter,2026-09-23T10:28:35Z,2026-11-07,,,minimal,566635,2026-11-29
 131063346096329,10772261334,[🎃👻UPDATE] HALLOWEEN LIMITED EGG HACTH RNG 🎃,https://tr.rbxcdn.com/180DAY-102a68a5d99350a573124b3c8e9606da/150/150/Image/Webp/noFilter,2026-10-21T16:10:53Z,2026-11-10,2026-11-10,,minimal,917684,2026-11-11
 131068932321596,8472682462,[🔥Brainrot BOSS🤢]Hold the Last Line!🔫🧟‍♂️🧟‍♀️,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
-131073412590872,9549133757,[REX] Omini-X Definitivo 9.5,,,2026-11-07,,2026-11-07,mild,,2026-11-29
+131073412590872,9549133757,[REX] Omini-X Definitivo 9.5,,,2026-11-07,,2026-11-07,vng-rating-override,,2026-11-29
 131103239963274,10255788071,[🦃] Cowboy DUELS,,,2026-11-09,,2026-11-09,mild,,2026-11-29
 131117978948830,7155018773,[Testing] DMvsS,,,2026-11-07,,2026-11-07,moderate,,2026-11-21
 131197661751817,10773881289,[UPD] Blood Lab,https://tr.rbxcdn.com/180DAY-e643574486c056d606e496f70fb77651/150/150/Image/Webp/noFilter,2026-10-30T21:02:12Z,2026-11-10,2026-11-10,,moderate,354357,2026-11-15
@@ -3197,7 +3204,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 131312206945521,9995242991,[🍀Luck x500] Mount Rehat 🌅,https://tr.rbxcdn.com/180DAY-27fa92dde920d388406af4b4b9852ff2/150/150/Image/Webp/noFilter,2026-04-05T15:44:23Z,2026-11-17,,,minimal,3658064,2026-11-29
 131320856116838,10352185757,Experience Abstraction,,,2026-11-07,,2026-11-07,mild,,2026-11-10
 131335589418319,10766587505,Duck Escape[Horror],https://tr.rbxcdn.com/180DAY-950394a186a92107b632071ba4786303/150/150/Image/Webp/noFilter,2026-09-15T19:09:42Z,2026-11-14,,,mild,952216,2026-11-29
-131346454575416,9837612476,[2X❄️] Mini War,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+131346454575416,9837612476,[X2❄️] Mini War,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 131367064230486,10463578886, House Tower Defense 2,,,2026-11-17,,2026-11-17,mild,,2026-11-24
 131375003442913,10012615072,[🎒 KIDS & FAMILY] SweetPit City 🏠 RP,https://tr.rbxcdn.com/180DAY-bfc5d5ee8c9fd037a5ee094a99e76d74/150/150/Image/Webp/noFilter,2026-04-09T20:29:05Z,2026-11-24,,,minimal,4990325,2026-11-29
 131378148336503,7089588429,(TOWING x LIMITED UPDATE 🎃) Drag Drive Simulator,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
@@ -3237,8 +3244,9 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 132166401784862,10773740278,[🍀Luck X99] New Mount Cinderella,https://tr.rbxcdn.com/180DAY-5fec5837f121bf907b5167de01093726/150/150/Image/Webp/noFilter,2026-10-30T00:59:50Z,2026-11-23,2026-11-23,,minimal,104113,2026-11-23
 132169393925482,9784883402,Collect Dinos,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 132173349090360,10630800860,Color My Flag,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+132183479688792,10773797495,[UPD] Rojek Simulator 🛵,https://tr.rbxcdn.com/180DAY-cfb205b000970abea7ab425ad656eb02/150/150/Image/Webp/noFilter,2026-10-30T11:23:32Z,2026-11-29,2026-11-29,,minimal,125809,2026-11-29
 132190454395474,10736720073,[🤑]Donation Party,https://tr.rbxcdn.com/180DAY-e45d26ea69560b5feb6906432549c42d/150/150/Image/Webp/noFilter,2026-08-18T14:39:09Z,2026-11-08,,,minimal,2127321,2026-11-23
-132239307080610,10526853622,[⏳] Deep Fishing🎣,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
+132239307080610,10526853622,[NOW] Deep Fishing🎣,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 132242344291615,10772655994,Outside 🔪 [BETA],https://tr.rbxcdn.com/180DAY-96513cea884a7b4adc476c319699f66f/150/150/Image/Webp/noFilter,2026-10-24T02:23:09Z,2026-11-10,2026-11-10,,mild,244741,2026-11-29
 132258949588994,10432260929,[UPDATE 3] Omni Heroes,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 132269871788486,10766699022,[New] Vick Outfits,,,2026-11-07,,,minimal,,
@@ -3335,7 +3343,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 134691994793242,10579801740, شباب القصيم🌴 (العودة🚨),https://tr.rbxcdn.com/180DAY-0b79a2209747abfe0117a2dedf71f93f/150/150/Image/Webp/noFilter,2026-07-27T15:52:52Z,2026-11-17,,,minimal,2151799,2026-11-24
 134697928735986,7264117105,[50% OFF] Final Fire Max🔥 ,,,2026-11-26,,2026-11-26,mild,,2026-11-29
 134720269349402,10031520860,UAV STRIKE [NEW DRONES],https://tr.rbxcdn.com/180DAY-e9a8863849ac5234b6fe19cc88122e12/150/150/Image/Webp/noFilter,2026-04-13T10:37:27Z,2026-11-07,,,mild,14927046,2026-11-13
-134727247207201,10773493909,[🚁] Taxi Getaway 🚖,https://tr.rbxcdn.com/180DAY-5bee8e37b4301dc7a18cdd92c348180b/150/150/Image/Webp/noFilter,2026-10-28T13:42:01Z,2026-11-13,2026-11-13,,minimal,221856,2026-11-29
+134727247207201,10773493909,[🎅] Taxi Getaway 🚖,https://tr.rbxcdn.com/180DAY-5bee8e37b4301dc7a18cdd92c348180b/150/150/Image/Webp/noFilter,2026-10-28T13:42:01Z,2026-11-13,2026-11-13,,minimal,221856,2026-11-29
 134812706485585,10766284126,+1 Monkey Swing Escape,https://tr.rbxcdn.com/180DAY-abb33b20177f5c16197f93e1e24df783/150/150/Image/Webp/noFilter,2026-09-13T10:26:29Z,2026-11-11,,,minimal,616022,2026-11-17
 134813444098365,10771328425,[RANKED] LOADED Duels ,https://tr.rbxcdn.com/180DAY-315cf5c6eeccf4aa56c1b1342e2eb9f0/150/150/Image/Webp/noFilter,2026-10-16T19:36:48Z,2026-11-08,,,mild,1200750,2026-11-13
 134820818906933,10766896060,[UPD] +1 Animal Mog Evolution,https://tr.rbxcdn.com/180DAY-dede4f7470e0752170bff67ef6cdf98c/150/150/Image/Webp/noFilter,2026-09-18T08:51:51Z,2026-11-07,,,minimal,10365583,2026-11-13
@@ -3378,7 +3386,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 135812573971243,10768105284,🌈 BEST FREE TREADMILL GAME?!,https://tr.rbxcdn.com/180DAY-79cdeb21f1a5dc082b506953c5c0105f/150/150/Image/Webp/noFilter,2026-09-26T09:23:35Z,2026-11-07,,,minimal,416822,2026-11-19
 135856908115931,7219654364,[💀DUELS] Murderers VS Sheriffs,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 135864053284092,7709793220,ESCAPE ROOM - Deluxe Edition,https://tr.rbxcdn.com/180DAY-a07c7b17ae8d341bd03371106c58fc83/150/150/Image/Webp/noFilter,2025-05-16T03:07:22Z,2026-11-16,,,mild,15768188,2026-11-19
-135879334363813,10771458134,💎 PRISMATIC DRILL [ADMIN FREE],https://tr.rbxcdn.com/180DAY-53bd065586774b9de75961fa6c7d33f2/150/150/Image/Webp/noFilter,2026-10-17T10:34:53Z,2026-11-26,,,moderate,1363804,2026-11-29
+135879334363813,10771458134,💎 PRISMATIC DRILL [ADMIN FREE],https://tr.rbxcdn.com/180DAY-53bd065586774b9de75961fa6c7d33f2/150/150/Image/Webp/noFilter,2026-10-17T10:34:53Z,2026-11-26,,,mild,1363804,2026-11-29
 135907090739790,10771453986,🌈 RUN PAST INFINITY: MODZ EGG,https://tr.rbxcdn.com/180DAY-bacd40f835ecc90d7a48bb43333afe2c/150/150/Image/Webp/noFilter,2026-10-17T10:12:25Z,2026-11-07,2026-11-07,,moderate,204952,2026-11-08
 135911523189225,10770924827,[🦃]⚽ Car Soccer,https://tr.rbxcdn.com/180DAY-3d88d723b7c33821eff46412ffa26833/150/150/Image/Webp/noFilter,2026-10-14T20:13:55Z,2026-11-13,,,minimal,243644,2026-11-29
 135916357566701,10650410645,Race Camels,https://tr.rbxcdn.com/180DAY-fa05e63eeafccedb677ae4a6c116da1b/150/150/Image/Webp/noFilter,2026-08-07T19:05:14Z,2026-11-07,2026-11-07,,minimal,703361,2026-11-15
@@ -3493,11 +3501,11 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 139190532006923,10741187312,AvatarVaultUGC,https://tr.rbxcdn.com/180DAY-ad31d79b1378a3f42d9f30ead0fcf42a/150/150/Image/Webp/noFilter,2026-08-19T15:02:12Z,2026-11-07,,,minimal,647374,2026-11-17
 139270332077831,9125794995,REALISTIC HOOD SHOOTOUT,https://tr.rbxcdn.com/180DAY-2f5db38674bae98612d1c7423e77ad5b/150/150/Image/Webp/noFilter,2025-11-08T08:15:36Z,2026-11-11,,,moderate,15313278,2026-11-28
 139273627295847,10776603103,Bus Eater Playground,https://tr.rbxcdn.com/180DAY-de689e56337a6027e181e048ec34d346/150/150/Image/Webp/noFilter,2026-11-14T13:26:32Z,2026-11-27,2026-11-27,,mild,477449,2026-11-29
-139317045424759,10773488984,[🦃UPD] Catch A Pet And Ride it!,https://tr.rbxcdn.com/180DAY-7d164062437e18846ea68d1b47c8d2cd/150/150/Image/Webp/noFilter,2026-10-28T13:07:56Z,2026-11-18,2026-11-18,,minimal,116127,2026-11-29
+139317045424759,10773488984,[🦜UPD] Catch A Pet And Ride it!,https://tr.rbxcdn.com/180DAY-7d164062437e18846ea68d1b47c8d2cd/150/150/Image/Webp/noFilter,2026-10-28T13:07:56Z,2026-11-18,2026-11-18,,minimal,116127,2026-11-29
 139368546892382,8823144424,Raceorpush[SUPPORTMOBILE],https://tr.rbxcdn.com/180DAY-f51397ec3926c895536fe69e3e713659/150/150/Image/Webp/noFilter,2025-09-28T11:40:14Z,2026-11-07,,,minimal,8929534,2026-11-14
 139394516128799,7266261686,♟️Chess Club♟️,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
 139407941442458,10763833263,Save an Egg,https://tr.rbxcdn.com/180DAY-ce83f4f50ddc1ac65e53b4bbd1d6bce9/150/150/Image/Webp/noFilter,2026-08-28T01:15:11Z,2026-11-07,2026-11-07,,minimal,2691223,2026-11-18
-139410450104051,10108849185,Chat with AI Emiko! [FREE TEMPORARY],https://tr.rbxcdn.com/180DAY-2f3f3cd06e88e0161e7b9d604f6287bd/150/150/Image/Webp/noFilter,2026-05-01T18:16:35Z,2026-11-07,,,minimal,3024860,2026-11-29
+139410450104051,10108849185,Chat with AI Emiko!,https://tr.rbxcdn.com/180DAY-2f3f3cd06e88e0161e7b9d604f6287bd/150/150/Image/Webp/noFilter,2026-05-01T18:16:35Z,2026-11-07,,,minimal,3024860,2026-11-29
 139439863257440,9950184599,"(💨JDM CARS & ANTI-LAG) Young Street, Ontario RP",https://tr.rbxcdn.com/180DAY-f2b54e31fe3a9c5a322a48a50c1233fe/150/150/Image/Webp/noFilter,2026-03-28T01:56:33Z,2026-11-07,,2026-11-16,minimal,16782511,2026-11-29
 139509156816746,10758735332,Become a Shopkeeper V2,https://tr.rbxcdn.com/180DAY-27fc34c3213ce5b42323baee262760aa/150/150/Image/Webp/noFilter,2026-08-24T10:39:20Z,2026-11-07,,,minimal,4456730,2026-11-29
 139533720386660,10777876402,[🏆UPD] Superhero Ragdoll ,https://tr.rbxcdn.com/180DAY-6bb73e6aa48c0ac9b47fc7f91c841bc5/150/150/Image/Webp/noFilter,2026-11-19T17:31:53Z,2026-11-28,2026-11-28,,mild,599839,2026-11-29
@@ -3526,7 +3534,7 @@ game_id,universe_id,name,icon_url,created,first_chart,first_up_and_coming,listed
 140322231839637,10765763629,ONE TAP PISTOLS,,,2026-11-07,,2026-11-07,mild,,2026-11-29
 140374914197602,7005891584,Speed Clicker ⚡,,,2026-11-07,,2026-11-07,minimal,,2026-11-28
 140393199369331,10517384691,Sequence Tile,https://tr.rbxcdn.com/180DAY-5de203021094a8fafc7ef9b4179fa985/150/150/Image/Webp/noFilter,2026-07-17T10:09:09Z,2026-11-08,,,minimal,1194935,2026-11-29
-140409475718339,9073513091,[NOW!] Anime Apocalypse,,,2026-11-07,,2026-11-07,moderate,,2026-11-29
+140409475718339,9073513091,[UPD!] Anime Apocalypse ,,,2026-11-07,,2026-11-07,moderate,,2026-11-29
 140409667345323,10772611738,AURA X,,,2026-11-07,2026-11-07,2026-11-07,mild,,2026-11-29
 140431845542654,10773926254,Bloody Ragdoll Physics 🩸,https://tr.rbxcdn.com/180DAY-bbb6abc9956610452a32a16473d3b05a/150/150/Image/Webp/noFilter,2026-10-31T03:26:34Z,2026-11-07,2026-11-07,2026-11-11,mild,473339,2026-11-29
 140481779622210,8504461817,Escape The Lava 🔥,,,2026-11-07,,2026-11-07,minimal,,2026-11-29
