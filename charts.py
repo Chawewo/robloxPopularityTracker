@@ -6,36 +6,47 @@ effort and any change on Roblox's side only leaves the columns blank.
 """
 import time
 from pathlib import Path
-from urllib.error import HTTPError, URLError
 from uuid import uuid4
 
 import config
 from collect import atomic_write, csv_text, read_csv, utc_text
+from enrich import OutOfTime, patient
 
 SORTS_URL = "https://apis.roblox.com/explore-api/v1/get-sorts?sessionId={}&device={}&country={}{}"
-CHART_FIELDS = ["chart", "game_id", "universe_id", "best_rank", "last_rank", "samples"]
+CHART_FIELDS = ["chart", "game_id", "universe_id", "best_rank", "last_rank", "samples", "last_seen"]
 CHARTS = ("top-trending", "up-and-coming", "top-revisited", "top-earning", "top-rated", "fun-with-friends")
 DEVICES = ("computer", "high_end_phone")  # Most Roblox play is on phones, and charts differ by device.
 UP_AND_COMING = "up-and-coming"
 
 
-def scan(fetch, pause=time.sleep):
-    """Read Roblox's Explore lists. Returns (chart positions, every game found).
+def scan(fetch, pause=time.sleep, lists=None, clock=time.monotonic):
+    """Read Roblox's Explore lists. Returns (chart positions, every game found, stats).
 
     Positions are {(chart, game_id): (rank, universe_id)} using the best rank across the two
     worldwide device lists, so chart history stays comparable as discovery widens. Every other
-    list only feeds discovery. A failure keeps whatever already arrived.
+    list only feeds discovery. A list that fails is skipped; a rate limit is waited out until
+    the time budget ends, and whatever arrived is kept. Stats count the lists attempted, so a
+    rotation resumes where it stopped, and the lists that answered.
     """
     positions, seen = {}, {}
-    for device, country in config.DISCOVERY_SCANS:
+    stats = dict(attempted=0, succeeded=0)
+    deadline = clock() + config.SCAN_SECONDS
+    for device, country in lists or config.DISCOVERY_SCANS:
         token = ""
         session = uuid4()
-        for _ in range(config.CHART_PAGES):
+        source = "core" if (device, country) in config.DISCOVERY_SCANS else "rotation"
+        for page in range(config.CHART_PAGES):
+            url = SORTS_URL.format(session, device, country, f"&sortsPageToken={token}" if token else "")
             try:
-                payload = fetch(SORTS_URL.format(session, device, country, f"&sortsPageToken={token}" if token else ""))
-            except (HTTPError, URLError, TimeoutError, ValueError):
-                return positions, seen
-            for sort in (payload or {}).get("sorts", []):
+                payload = patient(lambda: fetch(url), pause, deadline, clock)
+            except OutOfTime:
+                return positions, seen, stats
+            if page == 0:
+                stats["attempted"] += 1
+                stats["succeeded"] += payload is not None
+            if payload is None:
+                break  # This list failed; the others may still work.
+            for sort in payload.get("sorts", []):
                 charted = sort.get("sortId") in CHARTS and device in DEVICES and country == "all"
                 rank = 0
                 for game in sort.get("games") or []:
@@ -43,19 +54,23 @@ def scan(fetch, pause=time.sleep):
                         continue  # Paid placement says nothing about organic momentum.
                     rank += 1
                     game_id, universe = str(game["rootPlaceId"]), str(game.get("universeId", ""))
+                    if not universe.isdigit():
+                        continue
                     found = seen.setdefault(game_id, dict(universe_id=universe, name=game.get("name", ""),
                                                           players=0, maturity=game.get("contentMaturity", ""),
-                                                          up_and_coming=False))
+                                                          up_and_coming=False, source=source))
+                    if source == "core":
+                        found["source"] = "core"
                     found["players"] = max(found["players"], game.get("playerCount") or 0)
                     found["up_and_coming"] = found["up_and_coming"] or sort.get("sortId") == UP_AND_COMING
                     key = (sort.get("sortId"), game_id)
                     if charted and (key not in positions or rank < positions[key][0]):
                         positions[key] = (rank, universe)
-            token = (payload or {}).get("nextSortsPageToken")
+            token = payload.get("nextSortsPageToken")
             pause(config.DISCOVERY_DELAY)
             if not token:
                 break
-    return positions, seen
+    return positions, seen, stats
 
 
 def fetch_positions(fetch, pause=time.sleep):
@@ -77,7 +92,7 @@ def write_positions(now, data_dir, positions):
         row = rows.get((chart, game_id))
         rows[(chart, game_id)] = dict(chart=chart, game_id=game_id, universe_id=universe,
             best_rank=min(rank, int(row["best_rank"])) if row else rank, last_rank=rank,
-            samples=int(row["samples"]) + 1 if row else 1)
+            samples=int(row["samples"]) + 1 if row else 1, last_seen=utc_text(now))
     atomic_write(path, csv_text(CHART_FIELDS, sorted(rows.values(), key=lambda row: (row["chart"], int(row["last_rank"])))))
     return {game_id: universe for (_, game_id), (_, universe) in positions.items() if universe}
 

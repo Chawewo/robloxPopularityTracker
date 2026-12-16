@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="Find emerging Roblox games through steady climbs, release dates, and backtested breakout signals.">
   <title>Next Up · Roblox game tracker</title>
-  <link rel="stylesheet" href="style.css?v=12">
-  <script src="app.js?v=12" defer></script>
+  <link rel="stylesheet" href="style.css?v=13">
+  <script src="app.js?v=13" defer></script>
 </head>
 <body>
   <main>
@@ -38,6 +38,8 @@
         <div class="lens-group">
           <span class="group-label" id="early-label">Catch it early</span>
           <div class="lenses" role="group" aria-labelledby="early-label">
+            <button data-lens="fresh">New &amp; trending</button>
+            <button data-lens="trending">Top Trending</button>
             <button data-lens="radar">Breakout radar</button>
             <button data-lens="slow">Slow burners</button>
             <button data-lens="newest">Newest releases</button>
@@ -90,6 +92,7 @@
         <div class="filter-actions">
           <label class="check"><input id="hide-spikes" type="checkbox"> Hide one-day spikes</label>
           <label class="check"><input id="starred" type="checkbox"> Starred only</label>
+          <label class="check"><input id="show-frozen" type="checkbox"> Show frozen counts</label>
           <details class="column-menu">
             <summary>Columns</summary>
             <div id="column-list" class="column-list"></div>

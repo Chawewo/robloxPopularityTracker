@@ -73,7 +73,8 @@ def young_games(data_dir, now):
     """Return (games created within YOUNG_DAYS, every game with a known release date)."""
     cutoff = utc_text(now - timedelta(days=config.YOUNG_DAYS))
     details = read_csv(Path(data_dir) / "details.csv")
-    return {row["game_id"] for row in details if row["created"] >= cutoff}, {row["game_id"] for row in details}
+    return ({row["game_id"] for row in details if row["created"] >= cutoff},
+            {row["game_id"] for row in details if row["created"]})
 
 
 def save_snapshot(payload, now, data_dir=config.DATA_DIR, extra=None):

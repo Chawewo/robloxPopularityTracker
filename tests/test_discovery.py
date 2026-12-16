@@ -69,9 +69,8 @@ class DiscoveryTests(Workspace):
         self.assertNotIn("2", self.run_discovery({}, [sort("top-trending", (3, 700, "mild"))], {20: 800, 30: 700}, now=later))
 
     def test_young_games_keep_a_lower_floor_than_old_ones(self):
-        page = [sort("top-trending", (2, 40, "mild"))]
-        self.assertEqual(self.run_discovery({}, page, {20: 40}, created="2020-01-01T00:00:00.000Z"), {})
-        self.assertIn("2", self.run_discovery({}, page, {20: 40}, created="2026-10-01T00:00:00.000Z"))
+        self.assertEqual(self.run_discovery({}, [sort("top-trending", (2, 40, "mild"))], {20: 40}, created="2020-01-01T00:00:00.000Z"), {})
+        self.assertIn("3", self.run_discovery({}, [sort("top-trending", (3, 40, "mild"))], {30: 40}, created="2026-10-01T00:00:00.000Z"))
 
     def test_first_dates_and_maturity_changes_are_recorded_once(self):
         self.run_discovery({}, [sort("top-trending", (2, 800, "mild"))], {20: 800})

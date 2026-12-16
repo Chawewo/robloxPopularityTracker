@@ -119,12 +119,20 @@ def recent_updates(data_dir, latest):
 
 
 def chart_positions(data_dir):
-    """Current chart ranks, plus how long each game has been on Up-and-Coming."""
+    """Current chart ranks, plus how long each game has been on Up-and-Coming.
+
+    A day's file keeps every game charted at any point that day, so current ranks come only
+    from the newest scan in it, and a game that has left a chart drops off.
+    """
     days = charts.read_recent(data_dir, 8)
     ranks, rising = defaultdict(dict), defaultdict(set)
+    # Per chart, so a scan cut short by a rate limit leaves the charts it missed as they were.
+    newest = defaultdict(str)
+    for row in days[-1][1] if days else []:
+        newest[row["chart"]] = max(newest[row["chart"]], row.get("last_seen") or "")
     for position, (date, rows) in enumerate(days):
         for row in rows:
-            if position == len(days) - 1:
+            if position == len(days) - 1 and (row.get("last_seen") or "") == newest[row["chart"]]:
                 ranks[row["game_id"]][row["chart"]] = int(row["last_rank"])
             if row["chart"] == "up-and-coming":
                 rising[row["game_id"]].add(date)
@@ -143,6 +151,39 @@ def public_window(row, first_seen):
     first_up = row.get("first_up_and_coming")
     earliest = (parse_time(first_up + "T00:00:00Z") - timedelta(days=config.UP_AND_COMING_DAYS)).date().isoformat() if first_up else None
     return earliest, latest
+
+
+def launch_estimate(found, first_seen=None):
+    """The first day on Up-and-Coming, when that is fair evidence of a launch, else None.
+
+    Roblox limits Up-and-Coming to games published in the past 28 days. It counts only when that
+    was the first time the game was seen anywhere: a game the tracker already knew was public
+    before it reached the chart. A game first seen on a list added when scanning widened may
+    have been there for weeks, so its sighting counts only once every list has been read.
+    """
+    first_up = found.get("first_up_and_coming")
+    if not first_up:
+        return None
+    earlier = [value[:10] for value in (found.get("first_chart"), first_seen) if value]
+    if earlier and min(earlier) < first_up:
+        return None
+    settled = config.SCAN_SETTLED if found.get("found_on", "") in ("", "core") else config.WIDE_SCAN_SETTLED
+    return first_up if first_up >= settled else None
+
+
+def launch_days(age_days, found, latest, first_seen=None):
+    """Best estimate of days since a game went public: Created, or a later launch on Up-and-Coming."""
+    estimates = [age_days] if age_days is not None else []
+    launched = launch_estimate(found, first_seen)
+    if launched:
+        estimates.append(max(0, (latest.date() - datetime.fromisoformat(launched).date()).days))
+    return min(estimates) if estimates else None
+
+
+def is_frozen(daily_peaks, current):
+    """True when the count has not moved for FROZEN_DAYS days, which real games never do."""
+    recent = daily_peaks[-config.FROZEN_DAYS:]
+    return len(recent) == config.FROZEN_DAYS and None not in recent and len(set(recent)) == 1 and recent[0] == current
 
 
 def read_model(data_dir):
@@ -233,11 +274,19 @@ def build(data_dir=config.DATA_DIR, now=None):
     family_games = {game["game_id"]: game for game in family_input}
     rows = []
     for game_id, history in points.items():
-        # Missing from the newest complete collection means not currently listed.
-        if latest not in history:
-            continue
-        current = history[latest]
-        previous_players = history.get(previous_snapshot)
+        # Rolimons lists every game, so a listed game missing from a run fell under the floor.
+        # A game only Roblox reports can be missing because its read was rate-limited, so it
+        # stays listed for a day with its last reading, marked as older, instead of vanishing.
+        found = discovered.get(game_id, {})
+        unlisted = bool(found) and not found.get("listed")
+        seen_at = max(history)
+        if seen_at != latest and (not unlisted or seen_at <= latest - timedelta(hours=config.LISTED_HOURS)
+                                  or not found.get("last_read")
+                                  or (found.get("last_excluded") or "") > utc_text(seen_at)):
+            continue  # Gone for a day, never read under the current rules, or a later reading left it out.
+        in_latest = seen_at == latest
+        current = history[seen_at]
+        previous_players = history.get(previous_snapshot) if in_latest else None
         since_last = (dict(delta=current - previous_players,
             pct=round((current - previous_players) / max(previous_players, 1) * 100, 2),
             baseline_players=previous_players, baseline_at=utc_text(previous_snapshot),
@@ -246,7 +295,7 @@ def build(data_dir=config.DATA_DIR, now=None):
         ordered = sorted(history.items())
         windows = {}
         for hours in config.WINDOWS:
-            previous = compare(ordered, latest, hours)
+            previous = compare(ordered, latest, hours) if in_latest else None
             windows[str(hours)] = (dict(delta=current - previous[1],
                 pct=round((current - previous[1]) / max(previous[1], 1) * 100, 2),
                 baseline_players=previous[1], baseline_at=utc_text(previous[0]),
@@ -263,7 +312,7 @@ def build(data_dir=config.DATA_DIR, now=None):
         cutoff = latest - timedelta(hours=24)
         first_seen = parse_time(meta["first_seen"])
         # A real crossing, not a game dipping under the floor overnight: it spent the prior week below it.
-        crossed = (current >= config.MIN_PLAYERS
+        crossed = (in_latest and current >= config.MIN_PLAYERS
                    and any(cutoff <= stamp < latest and value < config.MIN_PLAYERS for stamp, value in ordered)
                    and all(value < config.MIN_PLAYERS for stamp, value in ordered if stamp < cutoff))
         observed_new = (cutoff <= first_seen <= latest and current >= current_floor
@@ -276,8 +325,8 @@ def build(data_dir=config.DATA_DIR, now=None):
         described = describe(details.get(game_id), latest)
         creator_id = details.get(game_id, {}).get("creator_id")
         week = [count for stamp, count in ordered if stamp > latest - timedelta(days=7)]
-        found = discovered.get(game_id, {})
         public_from, public_by = public_window(found, meta["first_seen"])
+        described_age = described["age_days"]
         chance = model.get(game_id)
         # Little's law: average concurrent players = arrivals per minute x minutes per visit.
         minutes = round(sum(week) / len(week) * 1440 / rate["visits_per_day"], 1) if rate and rate["visits_per_day"] > 0 else None
@@ -296,11 +345,14 @@ def build(data_dir=config.DATA_DIR, now=None):
             updates_30d=update_counts.get(game_id, 0), since_update_pct=since_update(peaks, dates, described["updated"], floors),
             charts=chart_ranks.get(game_id, {}), up_and_coming_days=len(up_and_coming.get(game_id, ())),
             family=family_of.get(game_id), family_role=clones.role(family_games[game_id], families[family_of[game_id]]) if game_id in family_of else None,
-            unlisted=bool(found) and not found.get("listed"), first_chart=found.get("first_chart") or None,
+            unlisted=unlisted, first_chart=found.get("first_chart") or None,
             known_from=meta["first_seen"][:10] if game_id in late_games else None,
             first_up_and_coming=found.get("first_up_and_coming") or None, maturity=found.get("maturity") or None,
             visits_at_first=int(found["visits_at_first"]) if found.get("visits_at_first") else None,
             public_from=public_from, public_by=public_by, step_up=step_up(peaks, len(peaks) - 1),
+            launch_days=launch_days(described_age, found, latest, meta["first_seen"]),
+            launch_estimated=launch_estimate(found, meta["first_seen"]) is not None and (described_age is None or launch_days(described_age, found, latest, meta["first_seen"]) < described_age),
+            in_latest=in_latest, last_seen_at=utc_text(seen_at), frozen=is_frozen(series[game_id][:-1], current),
             chance_double=number(chance, "double"), chance_triple=number(chance, "triple"),
             **score(peaks, len(peaks) - 1, market, floors)))
     rows.sort(key=lambda row: (-row["players"], row["game_id"]))

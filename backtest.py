@@ -83,7 +83,8 @@ def forward_flags(data_dir, dates):
     first_scan = min((row["first_chart"] for row in discovered), default="")
     for row in discovered:
         day = index.get(row["first_chart"])
-        if day is not None and row["first_chart"] != first_scan:  # The first scan found everything at once.
+        # The first scan found everything at once, and so did widening to every country and search.
+        if day is not None and row["first_chart"] != first_scan and row.get("found_on", "") in ("", "core"):
             for offset in range(3):
                 flags["New to Roblox lists in past 3 days"].add((row["game_id"], day + offset))
     for row in read_csv(Path(data_dir) / "maturity_changes.csv"):

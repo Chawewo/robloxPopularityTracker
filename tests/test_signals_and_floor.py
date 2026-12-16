@@ -165,6 +165,11 @@ class ScoreBonusTests(unittest.TestCase):
 
 
 class ChartTests(Workspace):
+    def setUp(self):
+        super().setUp()
+        delay, config.DISCOVERY_DELAY = config.DISCOVERY_DELAY, 0  # Scans pause between requests.
+        self.addCleanup(setattr, config, "DISCOVERY_DELAY", delay)
+
     def fake(self, url):
         phone = "high_end_phone" in url
         games = [dict(rootPlaceId=9, universeId=90, isSponsored=True), dict(rootPlaceId=1, universeId=10), dict(rootPlaceId=2, universeId=20)]

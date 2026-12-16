@@ -43,7 +43,9 @@ ENRICH_BATCH = 50  # Roblox rejects larger universeIds lists on /v1/games.
 ENRICH_REQUEST_DELAY = 0.15  # Seconds between /v1/games requests.
 ENRICH_RESOLVE_DELAY = 1.1  # The place-to-universe endpoint allows 60 requests a minute.
 ENRICH_RESOLVE_BUDGET = 45  # New lookups per run; cached forever, so this only slows a backlog.
-ENRICH_REFRESH_HOURS = 6
+ENRICH_REFRESH_HOURS = 6  # Per game: a game's details are refreshed once they are this old.
+ENRICH_REFRESH_PER_RUN = 600  # Oldest first; new games without details always come before refreshes.
+ENRICH_SECONDS = 150
 ENRICH_BADGE_BUDGET = 60  # Badge lookups per run, at most once a day per game.
 ENRICH_BADGE_DELAY = 0.65  # The badge endpoint allows 100 requests a minute.
 ENRICH_GROUP_BUDGET = 6  # The group endpoint allows only 7 requests a minute.
@@ -52,9 +54,44 @@ CHART_PAGES = 6
 # Regional hits matter: one of the biggest breakouts this autumn was an Arabic-language game.
 DISCOVERY_SCANS = (("computer", "all"), ("high_end_phone", "all"), ("low_end_phone", "all"), ("console", "all"),
                    ("high_end_phone", "br"), ("high_end_phone", "id"), ("high_end_phone", "sa"))
-DISCOVERY_DELAY = 0.25  # Seconds between Explore requests.
-WATCH_DELAY = 0.4  # Seconds between player-count requests for games Rolimons does not list.
-WATCH_DAYS = 30  # Stop reading an unlisted game after this long without activity.
-WATCH_MAX = 2_000  # 40 requests a run at most.
+# Every other device and country list is scanned in rotation, DISCOVERY_ROTATE lists a run.
+# A Dec 2026 audit found young hits that appeared only on tablet, console or VR lists, or in
+# Thailand, Korea, Turkey and elsewhere.
+DISCOVERY_DEVICES = ("computer", "high_end_phone", "low_end_phone", "high_end_tablet", "low_end_tablet", "console", "vr")
+DISCOVERY_COUNTRIES = ("all", "us", "gb", "br", "mx", "id", "ph", "th", "sa", "de", "fr", "es", "tr", "vn", "jp", "kr")
+DISCOVERY_ROTATE = 18
+DISCOVERY_DELAY = 0.6  # Seconds between Explore requests.
+SCAN_SECONDS = 180  # Time budget for the list scan in one run.
+# Search finds the newest games, which are often on no list yet. A few terms a run, in rotation.
+SEARCH_TERMS = ("new", "release", "beta", "update", "simulator", "tycoon", "obby", "tower defense", "steal",
+                "brainrot", "grow a", "horror", "survive", "escape", "ragdoll", "anime", "fighting", "battlegrounds",
+                "rng", "clicker", "idle", "build", "dig", "fishing", "farm", "pets", "egg", "race", "car",
+                "roleplay", "story", "hide and seek", "parkour", "sword", "gun", "zombie", "monster", "christmas",
+                "winter", "snow", "merge", "drop", "throw", "break", "collect", "upgrade", "mining", "cooking")
+SEARCH_PER_RUN = 6
+SEARCH_DELAY = 2.0
+SEARCH_SECONDS = 40
+WATCH_DELAY = 1.0  # Seconds between player-count requests for games Rolimons does not list.
+WATCH_SECONDS = 200  # Time budget for reading them; whatever is left is read first next run.
+WATCH_DAYS = 14  # Stop reading an unlisted game after this long under the young floor.
+WATCH_MAX = 6_000
 ICON_BUDGET = 200
+# Roblox answers a burst with HTTP 429. Wait this long and try again, up to RATE_LIMIT_TRIES times
+# in a row, before ending that step for this run.
+RATE_LIMIT_WAIT = 30
+RATE_LIMIT_TRIES = 4
+FAILURE_STREAK = 5  # Other failures in a row (timeouts, 5xx) that end a step for this run.
+FETCH_TIMEOUT = 20  # Seconds for one request.
+RESOLVE_SECONDS = 60  # Time budgets for the smaller enrichment steps.
+BADGE_SECONDS = 60
+GROUP_SECONDS = 20
+PLACEHOLDER_RETRY_HOURS = 24  # A game Roblox reported as unavailable is asked about again after this.
 UP_AND_COMING_DAYS = 28  # Roblox describes this chart as experiences published in the past 28 days.
+# From this date list scanning was wide enough that a first sighting on Up-and-Coming is a fair
+# launch estimate. Before it, a first sighting only says when scanning began.
+SCAN_SETTLED = "2026-11-10"
+# Scanning widened to every device and country on Dec 16, 2026, which found many established games
+# for the first time. A first sighting on a newly added list counts as a launch only from here.
+WIDE_SCAN_SETTLED = "2026-12-19"
+LISTED_HOURS = 24  # An unlisted game missing from a run stays on the dashboard this long, marked as older.
+FROZEN_DAYS = 4  # Identical daily peaks this many days running means a stale count, usually a game taken down.

@@ -95,13 +95,25 @@ Rolimons adds games late and in bursts, about every three days in late October. 
 
 `discover.py` runs during collection and closes most of that gap:
 
-- **Scanning:** it reads Roblox's Explore lists on four device types plus Brazil, Indonesia and Saudi Arabia, because lists differ by device and country. That found 1,809 games on the first full scan.
-- **Watching:** every game found is remembered in `data/discovered.csv`. Games Rolimons has not listed are read directly from Roblox, up to 2,000 at a time, and keep being read after they leave every list. They are dropped after 30 days below the floor.
-- **Coverage:** `data/coverage.csv` records how much of Roblox's lists Rolimons is missing each day, and the dashboard shows it.
+- **Scanning:** it reads Roblox's Explore lists, because they differ by device and country. Seven lists are read every run: four device types worldwide, plus phones in Brazil, Indonesia and Saudi Arabia. The other 105 combinations of 7 devices and 16 countries are read in rotation, 18 a run, so each is read every 6 runs. A Dec 2026 audit found young hits that were only on tablet, console or VR lists, or only in Thailand, Korea or Turkey.
+- **Searching:** 6 searches a run, rotating through about 50 common words, because the newest games are often on no list yet. In that audit, half of the games under a week old with 1,000+ players were found only by search.
+- **Watching:** every game found is remembered in `data/discovered.csv`. Games Rolimons has not listed are read directly from Roblox and keep being read after they leave every list, longest-unread first, so none is skipped for good. A game on a list this run already has a fresh count and is not read again. They are dropped after 14 days below the young floor.
+- **Rate limits:** Roblox answers bursts with HTTP 429. Each step waits 30 seconds and tries again, up to 4 times in a row, inside its own time budget, instead of giving up at the first limit. Before this, reads stopped after the first limit, at about 500 to 800 of 2,000 games every run.
+- **Coverage:** `data/coverage.csv` records each day how much of the seven core lists Rolimons is missing, how many lists answered and how many games searches found, and how many games were due a read against how many were read. Only the core lists count towards the missing figures, so the series stays comparable whichever rotating lists a run used. The dashboard shows it.
 
-Only games on these lists can be found, so a game no list shows stays invisible until Rolimons adds it. This step is best effort: if Roblox's endpoints change or rate-limit, collection continues from Rolimons alone.
+A game no list or search shows stays invisible until Rolimons adds it. This step is best effort: if Roblox's endpoints change, collection continues from Rolimons alone.
 
-A game found late has no past data, so its earlier days count as unknown rather than below the floor. It shows no change figures until readings exist, and its score starts at 0 and builds from what is actually observed.
+Rolimons lists every game, so a listed game missing from a run has dropped below the floor. A game only Roblox reports can be missing because its read was rate-limited, so it stays on the dashboard for a day with its last reading, marked **Not in last run**, instead of vanishing.
+
+Games whose count has not moved for 4 days are marked **Frozen count** and hidden unless you tick Show frozen counts. They are almost always games that were taken down.
+
+A game found late has no past data, so its earlier days count as unknown rather than below the floor. Its change is measured from its first reading and labelled "since found", and its score starts at 0 and builds from what is actually observed.
+
+## Finding new games on the dashboard
+
+The dashboard opens on **New & trending**: games released in the past 30 days with at least 500 players, biggest first. Released is Roblox's created date, or, for a game created earlier, the day it first appeared on Up-and-Coming. Roblox limits that chart to games published in the past 28 days, so its first appearance on a list that was already being read is a fair launch date. A game first found on a list added when scanning widened on Dec 16, 2026 may have been there for weeks, so its sighting only counts from Dec 19, once every list has been read. The Released chips use the same date, and games released this week carry a **New** badge.
+
+Search looks through every tracked game, whichever view is open. **Top Trending** lists Roblox's own Top Trending chart.
 
 ## Roblox's release rules
 
