@@ -17,6 +17,14 @@ CHART_FIELDS = ["chart", "game_id", "universe_id", "best_rank", "last_rank", "sa
 CHARTS = ("top-trending", "up-and-coming", "top-revisited", "top-earning", "top-rated", "fun-with-friends")
 DEVICES = ("computer", "high_end_phone")  # Most Roblox play is on phones, and charts differ by device.
 UP_AND_COMING = "up-and-coming"
+# Roblox's genre lists ("trending-in-rpg" and so on) show which kinds of game are rising,
+# so their ranks are kept too. New genres appear without notice, hence a prefix.
+GENRE_PREFIX = "trending-in-"
+
+
+def is_chart(sort_id):
+    """A sort whose ranks are kept: a named chart or any genre list."""
+    return sort_id in CHARTS or str(sort_id or "").startswith(GENRE_PREFIX)
 
 
 def scan(fetch, pause=time.sleep, lists=None, clock=time.monotonic):
@@ -47,7 +55,7 @@ def scan(fetch, pause=time.sleep, lists=None, clock=time.monotonic):
             if payload is None:
                 break  # This list failed; the others may still work.
             for sort in payload.get("sorts", []):
-                charted = sort.get("sortId") in CHARTS and device in DEVICES and country == "all"
+                charted = is_chart(sort.get("sortId")) and device in DEVICES and country == "all"
                 rank = 0
                 for game in sort.get("games") or []:
                     if game.get("isSponsored") or not game.get("rootPlaceId"):

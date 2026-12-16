@@ -11,8 +11,10 @@ const demo = query.get('demo') === '1';
 if (demo) document.body.dataset.demo = 'true';
 
 const PERIODS = [1, 2, 3, 5, 6, 7, 10, 14, 21, 30, 45, 60];
-const RELEASED = [['any', 'Any time'], ['7', '7 days'], ['14', '14 days'], ['30', '1 month'], ['60', '2 months'],
-  ['90', '3 months'], ['180', '6 months'], ['365', '1 year'], ['older', 'Over 1 year']];
+/* 'Today' is under a day old; each other chip includes everything newer than it. */
+const RELEASED = [['any', 'Any time'], ['0', 'Today'], ['1', '1 day'], ['2', '2 days'], ['3', '3 days'], ['7', '7 days'],
+  ['14', '14 days'], ['30', '1 month'], ['60', '2 months'], ['90', '3 months'], ['180', '6 months'], ['365', '1 year'],
+  ['older', 'Over 1 year']];
 const CHARTS = [['up-and-coming', 'Up-and-Coming'], ['top-trending', 'Top Trending'], ['top-revisited', 'Top Revisited'],
   ['top-earning', 'Top Earning'], ['top-rated', 'Top Rated'], ['fun-with-friends', 'Fun with Friends']];
 const PLAYER_STEPS = [50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
@@ -25,11 +27,16 @@ const SELECTS = {
   growth: ['#min-growth', [[-Infinity, 'Any'], [0, 'Rising'], [25, '+25%'], [50, '+50%'], [100, '2× (+100%)'], [200, '3× (+200%)'], [400, '5× (+400%)']]],
   limit: ['#limit', [[50, 'Top 50'], [100, 'Top 100'], [250, 'Top 250'], [100000, 'All']]],
 };
-const DEFAULTS = {lens: 'fresh', period: 7, released: 'any', updated: 'any', min: 0, max: 0, genre: '', family: '', chart: '',
+const DEFAULTS = {view: 'watchlist', lens: 'fresh', period: 7, released: 'any', updated: 'any', min: 0, max: 0, genre: '', family: '', chart: '',
   score: 0, streak: 0, growth: -Infinity, limit: 100, q: '', spikes: true, starred: false, frozen: false};
+const VIEWS = ['watchlist', 'trends'];
+const TREND_STATUS = {rising: 'Rising', saturating: 'Saturating', fading: 'Fading', dead: 'Dead for new games', stable: 'Stable', too_few: 'Too few to call'};
+const TREND_FILTERS = [['all', 'All'], ['rising', 'Rising'], ['saturating', 'Saturating'], ['fading', 'Fading'], ['dead', 'Avoid']];
 const FRESH_DAYS = 30, FRESH_PLAYERS = 500, GAP_DAYS = 2;
 const state = {...DEFAULTS};
 let data, peakHistory, backtest, modelReport, sortKey = null, direction = -1, expanded = null;
+// undefined until the first fetch finishes, null if trends.json is missing.
+let trends, trendFilter = 'all';
 let dateIndex = new Map();
 
 const lenses = {
@@ -266,14 +273,18 @@ function sparkCell(td, game) {
   const peaks = (peakHistory?.games?.[game.game_id] ?? []).slice(-31);
   const known = peaks.filter(v => v != null);
   if (known.length < 2) return td.append(element('span', 'muted', '—'));
-  const low = Math.min(...known), high = Math.max(...known);
-  const width = 104, height = 30, pad = 3;
-  const x = i => (peaks.length > 1 ? i / (peaks.length - 1) : 0) * (width - pad * 2) + pad;
+  td.title = `Daily peak, past ${peaks.length - 1} days: low ${format.format(Math.min(...known))}, high ${format.format(Math.max(...known))}`;
+  td.append(sparkLine(peaks, 104, 30));
+}
+/* A small unlabelled line, green when the last value is at least the first. A null breaks the line. */
+function sparkLine(values, width, height) {
+  const known = values.filter(v => v != null);
+  const low = Math.min(...known), high = Math.max(...known), pad = 3;
+  const x = i => (values.length > 1 ? i / (values.length - 1) : 0) * (width - pad * 2) + pad;
   const y = v => height - pad - (high === low ? .5 : (v - low) / (high - low)) * (height - pad * 2);
   let path = '', open = false;
-  peaks.forEach((v, i) => { if (v == null) { open = false; return; } path += `${open ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; open = true; });
+  values.forEach((v, i) => { if (v == null) { open = false; return; } path += `${open ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; open = true; });
   const rising = known[known.length - 1] >= known[0];
-  td.title = `Daily peak, past ${peaks.length - 1} days: low ${format.format(low)}, high ${format.format(high)}`;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   svg.setAttribute('class', `spark ${rising ? 'up' : 'down'}`);
@@ -281,7 +292,7 @@ function sparkCell(td, game) {
   const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   line.setAttribute('d', path);
   svg.append(line);
-  td.append(svg);
+  return svg;
 }
 function periodCell(td, game) {
   const p = game.period;
@@ -698,6 +709,240 @@ function renderModel() {
   });
 }
 
+function showView() {
+  $$('[data-view]').forEach(button => { const on = button.dataset.view === state.view; button.classList.toggle('active', on); button.setAttribute('aria-pressed', String(on)); });
+  $('#view-watchlist').hidden = state.view !== 'watchlist';
+  $('#view-trends').hidden = state.view !== 'trends';
+}
+function setView(view) {
+  state.view = view;
+  showView();
+  if (view === 'trends') renderTrends();
+  saveUrl();
+}
+/* Trend dates are whole UTC days, so they are read as UTC midnight and shown in UTC. */
+const dayDate = text => new Date(`${text}T00:00:00Z`);
+const dayText = text => text ? shortDate.format(dayDate(text)) : '—';
+const daysBefore = (text, days) => new Date(dayDate(text).getTime() - days * DAY).toISOString().slice(0, 10);
+function listText(items) {
+  return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+function gameLink(id, name) {
+  if (!id) return element('span', '', name);
+  const link = element('a', '', name);
+  link.href = `https://www.roblox.com/games/${encodeURIComponent(id)}`;
+  link.target = '_blank'; link.rel = 'noopener noreferrer';
+  return link;
+}
+/* trends.json names the phrase that finds a keyword's games, since a label such as "Verb a/an ___"
+   cannot be turned into one; null means no single phrase does, so the keyword is not clickable. */
+const searchPhrase = item => typeof item?.search === 'string' && item.search.trim() ? item.search.trim() : null;
+function searchKeyword(phrase) {
+  state.q = phrase;
+  $('#name-search').value = state.q;
+  setView('watchlist');
+  render();
+  $('.board').scrollIntoView({block: 'start'});
+  $('#name-search').focus({preventScroll: true});
+}
+async function loadTrends() {
+  try { trends = await fetchJson(demo ? 'demo-trends.json' : 'trends.json'); } catch { trends = trends ?? null; }
+  renderTrends();
+}
+function renderTrends() {
+  const lists = [trends?.alerts, trends?.keywords, trends?.search?.new_young, trends?.search?.gaps];
+  const ready = lists.some(list => Array.isArray(list) && list.length);
+  $('#trends-body').hidden = !ready;
+  $('#trends-empty').hidden = ready;
+  if (!ready) {
+    $('#trends-empty').textContent = trends === undefined ? 'Loading trends…' : 'Trends start after the next collection run.';
+    return;
+  }
+  const keywords = trends.keywords ?? [];
+  const summary = trends.summary ?? {};
+  const generated = trends.generated_at ? ` · updated ${new Date(trends.generated_at).toLocaleString()}` : '';
+  $('#trends-subtitle').textContent = demo ? 'Design preview · fictional keywords and games.' : `Keywords from game titles, counted when a game is first seen. Through ${dayText(trends.through)}${generated}.`;
+  [['#tile-alerts', 'alerts_7d'], ['#tile-rising', 'rising'], ['#tile-saturating', 'saturating'], ['#tile-gaps', 'search_gaps']].forEach(([selector, key]) => {
+    $(selector).textContent = summary[key] == null ? '—' : format.format(summary[key]);
+  });
+  trendAlerts(keywords);
+  keywordBoard(keywords);
+  searchLists();
+  const growers = keywords.filter(k => k.keeps_growing === true).map(k => k.label);
+  const growth = !growers.length ? 'Most keywords help a game start big rather than keep it growing.'
+    : growers.length <= 5 ? `Most keywords help a game start big; only ${listText(growers)} also went with faster growth.`
+    : `Most keywords help a game start big; the ${growers.length} marked Yes under Keeps growing also went with faster growth.`;
+  $('#trend-note').textContent = `An alert marks a strong keyword, not a timing edge: launching right after one did no better than launching the same keyword at other times. ${growth}`;
+}
+const TREND_ROWS = {alerts: 12, keywords: 25};
+let showAllAlerts = false, showAllKeywords = false;
+function trendAlerts(keywords) {
+  const labels = new Map(keywords.map(k => [k.keyword, k.label]));
+  // An alert's players field is the leader's peak on the last complete day; the live count is
+  // fresher, so it is shown whenever the leader is in the current snapshot.
+  const live = new Map((data?.games ?? []).map(g => [String(g.game_id), g.players]));
+  const peakDay = trends.through ? ` (${dayText(trends.through)})` : '';
+  const body = $('#alert-rows');
+  body.replaceChildren();
+  const alerts = trends.alerts ?? [];
+  if (!alerts.length) {
+    const tr = element('tr'), td = element('td', 'empty', 'No trend alerts in the past 14 days.');
+    td.colSpan = 6; tr.append(td); body.append(tr);
+    return;
+  }
+  // The two newest days are marked, since an alert matters most while it is fresh.
+  const fresh = trends.through ? daysBefore(trends.through, 1) : null;
+  const shownAlerts = showAllAlerts ? alerts : alerts.slice(0, TREND_ROWS.alerts);
+  shownAlerts.forEach(alert => {
+    const tr = element('tr');
+    tr.append(element('td', 'muted', dayText(alert.date)));
+    const game = element('td');
+    game.append(gameLink(alert.leader_game_id, alert.leader_name || 'Unnamed game'));
+    tr.append(game);
+    const keyword = element('td');
+    const phrase = searchPhrase(alert), label = labels.get(alert.keyword) ?? alert.label ?? alert.keyword;
+    const tips = [];
+    if (phrase) {
+      const chip = element('button', 'kw-chip link', label);
+      chip.addEventListener('click', () => searchKeyword(phrase));
+      keyword.append(chip);
+      tips.push(`Search the watchlist for "${phrase}"`);
+    } else keyword.append(element('span', 'kw-chip', label));
+    if (alert.also?.length) tips.push(`Also matches: ${alert.also.join(', ')}`);
+    if (tips.length) keyword.title = tips.join('. ');
+    tr.append(keyword);
+    const now = live.get(String(alert.leader_game_id));
+    const players = element('td', 'num');
+    if (now != null) {
+      players.append(format.format(now), element('small', 'interval', 'now'));
+      players.title = `Playing now in the latest snapshot.${alert.players == null ? '' : ` Peak on the last complete day${peakDay}: ${format.format(alert.players)}.`}`;
+    } else if (alert.players != null) {
+      players.append(format.format(alert.players), element('small', 'interval', 'peak'));
+      players.title = `Peak on the last complete day${peakDay}; the game is not in the latest snapshot.`;
+    } else players.append('—');
+    tr.append(players);
+    tr.append(element('td', 'num', alert.creators_7d == null ? '—' : format.format(alert.creators_7d)));
+    const status = element('td');
+    const text = element('span', `trend-status ${alert.status}`, TREND_STATUS[alert.status] ?? alert.status ?? '—');
+    if (fresh && alert.date >= fresh) text.append(element('span', 'badge rising', 'NEW'));
+    status.append(text);
+    tr.append(status);
+    body.append(tr);
+  });
+  moreRow(body, 6, alerts.length, TREND_ROWS.alerts, showAllAlerts, () => { showAllAlerts = !showAllAlerts; trendAlerts(keywords); }, 'alerts');
+}
+/* A table starts short; one button shows the rest, and the same button folds it again.
+   A list that fits within the limit gets no button, whichever way it was left. */
+function moreRow(body, span, total, limit, open, toggle, noun) {
+  if (total <= limit) return;
+  const tr = element('tr'), td = element('td', 'more-cell');
+  td.colSpan = span;
+  const button = element('button', 'quiet small', open ? `Show fewer ${noun}` : `Show ${format.format(total - limit)} more ${noun}`);
+  button.addEventListener('click', toggle);
+  td.append(button); tr.append(td); body.append(tr);
+}
+/* Hits need a week to prove themselves, so they cover an earlier window than the 14 days of new games. */
+function hitsWindowText() {
+  const range = trends.hits_window;
+  return range?.from && range?.to ? `games first seen ${dayText(range.from)} – ${dayText(range.to)}` : 'recent new games';
+}
+function keywordBoard(keywords) {
+  const hitText = `Hits: ${hitsWindowText()} that held 5,000+ players within a week, against what games launched the same weeks got.`;
+  $('#scoreboard-note').textContent = `${hitText} New games counts the past 14 days. Select a keyword to search the watchlist for it.`;
+  $$('#trend-filter button').forEach(button => {
+    const id = button.dataset.value;
+    const count = id === 'all' ? keywords.filter(k => k.status !== 'too_few').length : keywords.filter(k => k.status === id).length;
+    button.replaceChildren(button.dataset.label, element('small', '', format.format(count)));
+    button.classList.toggle('active', id === trendFilter);
+    button.setAttribute('aria-pressed', String(id === trendFilter));
+  });
+  const body = $('#keyword-rows');
+  body.replaceChildren();
+  // Keywords with too few new games to judge are left out of All, which would otherwise run to
+  // nearly 200 rows; the filter chips still count every keyword.
+  const matching = keywords.filter(k => trendFilter === 'all' ? k.status !== 'too_few' : k.status === trendFilter);
+  const shown = showAllKeywords ? matching : matching.slice(0, TREND_ROWS.keywords);
+  if (!shown.length) {
+    const label = TREND_FILTERS.find(f => f[0] === trendFilter)?.[1] ?? trendFilter;
+    const tr = element('tr'), td = element('td', 'empty', keywords.length ? `No keywords marked ${label} right now.` : 'No keywords to score yet.');
+    td.colSpan = 7; tr.append(td); body.append(tr);
+    return;
+  }
+  shown.forEach(item => {
+    const tr = element('tr');
+    const name = element('td');
+    const phrase = searchPhrase(item);
+    if (phrase) {
+      const button = element('button', 'kw-button', item.label || item.keyword);
+      button.title = `Search the watchlist for "${phrase}"`;
+      button.addEventListener('click', () => searchKeyword(phrase));
+      name.append(button);
+    } else {
+      const text = element('span', 'kw-name', item.label || item.keyword);
+      text.title = 'No single search phrase finds this keyword\'s games.';
+      name.append(text);
+    }
+    if (item.alltime_games != null) name.append(element('small', 'interval', `${format.format(item.alltime_games)} games all time${item.alltime_hit_pct == null ? '' : ` · ${item.alltime_hit_pct.toFixed(1)}% hits`}`));
+    tr.append(name);
+    const fresh = element('td', 'num');
+    fresh.append(element('span', 'delta', format.format(item.new_games_14d ?? 0)));
+    if (item.new_games_prev_14d != null) fresh.append(element('small', 'interval', `from ${format.format(item.new_games_prev_14d)}`));
+    if (item.share_new_pct != null) fresh.title = `${item.share_new_pct.toFixed(1)}% of all new games in the past 14 days. "From" is the 14 days before.`;
+    tr.append(fresh);
+    tr.append(weeklyCell(item.weekly ?? []));
+    const hits = element('td', 'num', `${format.format(item.hits_14d ?? 0)} vs ${item.expected_14d == null ? '—' : item.expected_14d.toFixed(1)}`);
+    hits.title = `Hits: ${hitsWindowText()} that held 5,000+ players within a week. Expected: what games launched the same weeks got.`;
+    tr.append(hits);
+    tr.append(element('td', item.starts_big ? 'positive' : 'muted', item.starts_big == null ? '—' : item.starts_big ? 'Yes' : 'No'));
+    tr.append(element('td', item.keeps_growing ? 'positive' : 'muted', item.keeps_growing == null ? '—' : item.keeps_growing ? 'Yes' : 'No edge'));
+    const status = element('td');
+    status.append(element('span', `status-chip ${item.status}`, (TREND_STATUS[item.status] ?? item.status ?? '—').toUpperCase()));
+    tr.append(status);
+    body.append(tr);
+  });
+  moreRow(body, 7, matching.length, TREND_ROWS.keywords, showAllKeywords, () => { showAllKeywords = !showAllKeywords; keywordBoard(keywords); }, 'keywords');
+}
+function weeklyCell(weeks) {
+  const td = element('td');
+  const counts = weeks.map(w => w.new_games);
+  if (counts.filter(v => v != null).length < 2) { td.append(element('span', 'muted', '—')); return td; }
+  const text = `New games per week from ${dayText(weeks[0].week)}: ${counts.map(v => v ?? '—').join(', ')}`;
+  td.title = text;
+  td.append(sparkLine(counts, 84, 24), element('span', 'sr-only', text));
+  return td;
+}
+function searchLists() {
+  const search = trends.search ?? {};
+  const checked = search.date ? ` Checked ${dayText(search.date)}.` : '';
+  $('#search-new-note').textContent = `Young games showing up in Roblox's own search suggestions.${checked}`;
+  const empty = search.date ? 'Nothing found on the last check.' : 'Search suggestions have not been checked yet.';
+  const young = $('#search-new');
+  young.replaceChildren();
+  (search.new_young ?? []).forEach(item => {
+    const li = element('li'), text = element('div');
+    text.append(element('strong', '', item.query));
+    const detail = element('small');
+    const sameName = (item.name ?? '').toLocaleLowerCase() === item.query.toLocaleLowerCase();
+    if (item.name && !sameName) detail.append(gameLink(item.game_id, item.name), ' · ');
+    detail.append(item.created ? `created ${dayText(item.created)}` : 'creation date unknown');
+    text.append(detail);
+    const tracked = item.peak != null && item.peak > 0;
+    li.append(text, element('span', `side${tracked ? '' : ' new'}`, tracked ? `${format.format(item.peak)} peak` : 'Not tracked yet'));
+    young.append(li);
+  });
+  if (!young.children.length) young.append(element('li', 'empty-item', empty));
+  const gaps = $('#search-gaps');
+  gaps.replaceChildren();
+  (search.gaps ?? []).forEach(item => {
+    const li = element('li'), text = element('div');
+    text.append(element('strong', '', item.query));
+    if (item.best_name) text.append(element('small', '', `Best: ${item.best_name}`));
+    li.append(text, element('span', 'side gap', item.best_name ? `best match ${format.format(item.best_players ?? 0)} ${plural(item.best_players, 'player')}` : 'No matching game'));
+    gaps.append(li);
+  });
+  if (!gaps.children.length) gaps.append(element('li', 'empty-item', empty));
+}
+
 function saveUrl() {
   const next = new URLSearchParams();
   if (demo) next.set('demo', '1');
@@ -706,7 +951,8 @@ function saveUrl() {
   }
   if (sortKey) { next.set('sort', sortKey); next.set('dir', direction); }
   // Always name the lens alongside other settings, so readUrl can tell these links from old ones.
-  if ([...next.keys()].some(key => key !== 'demo') && !next.has('lens')) next.set('lens', state.lens);
+  // The view is not a watchlist setting, so it alone does not need the lens.
+  if ([...next.keys()].some(key => key !== 'demo' && key !== 'view') && !next.has('lens')) next.set('lens', state.lens);
   const text = next.toString();
   try { window.history.replaceState(null, '', text ? `?${text}` : location.pathname); } catch {}
 }
@@ -719,8 +965,9 @@ function readUrl() {
     else state[key] = raw;
   }
   // Links saved while Breakout radar was the default carry filters but no lens.
-  if (!query.has('lens') && [...query.keys()].some(key => key in DEFAULTS || key === 'sort')) state.lens = 'radar';
+  if (!query.has('lens') && [...query.keys()].some(key => (key in DEFAULTS && key !== 'view') || key === 'sort')) state.lens = 'radar';
   if (!lenses[state.lens]) state.lens = DEFAULTS.lens;
+  if (!VIEWS.includes(state.view)) state.view = DEFAULTS.view;
   state.period = Math.max(1, Math.round(state.period));
   if (query.has('sort')) { sortKey = query.get('sort'); direction = query.get('dir') === '1' ? 1 : -1; }
 }
@@ -758,7 +1005,7 @@ function controls() {
   });
   $$('[data-lens]').forEach(button => button.addEventListener('click', () => { state.lens = button.dataset.lens; sortKey = null; render(); }));
   $('#reset').addEventListener('click', () => {
-    Object.assign(state, DEFAULTS, {lens: state.lens});
+    Object.assign(state, DEFAULTS, {lens: state.lens, view: state.view});
     sortKey = null;
     for (const [key, [selector]] of Object.entries(SELECTS)) $(selector).value = state[key];
     $('#genre').value = ''; $('#family').value = ''; $('#chart').value = ''; $('#min-players').value = ''; $('#max-players').value = ''; $('#name-search').value = ''; $('#hide-spikes').checked = false; $('#starred').checked = false; $('#show-frozen').checked = false;
@@ -770,6 +1017,15 @@ function controls() {
     setTimeout(() => { button.textContent = 'Copy link to this view'; }, 2000);
   });
   $('#export').addEventListener('click', exportCsv);
+  $$('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
+  TREND_FILTERS.forEach(([id, label]) => {
+    const button = element('button', 'chip', label);
+    button.dataset.value = id;
+    button.dataset.label = label;
+    // A new filter starts folded, so an expanded list does not carry over to it.
+    button.addEventListener('click', () => { trendFilter = id; showAllKeywords = false; renderTrends(); });
+    $('#trend-filter').append(button);
+  });
   columns.forEach(column => {
     const label = element('label', 'check');
     const box = element('input'); box.type = 'checkbox'; box.checked = visible.has(column.id);
@@ -827,6 +1083,9 @@ async function load() {
     const next = await fetchJson(demo ? 'demo.json' : 'data.json');
     if (!Array.isArray(next.games)) throw new Error('Invalid leaderboard response');
     const needsHistory = !peakHistory || peakHistory.latest_snapshot !== next.latest_snapshot;
+    // The first trends fetch starts with the page; later ones follow each new collection.
+    if (data) loadTrends();
+    const firstData = !data;
     data = next;
     if (needsHistory) {
       try {
@@ -843,6 +1102,8 @@ async function load() {
     renderBlindSpot();
     renderModel();
     render();
+    // Trends can arrive before the first snapshot; alerts then switch from day peaks to live players.
+    if (firstData && trends) renderTrends();
   } catch (error) {
     if (data) render();
     $('#notice').hidden = false;
@@ -856,5 +1117,7 @@ async function load() {
 theme();
 readUrl();
 controls();
+showView();
 load();
+loadTrends();
 setInterval(load, 180000);

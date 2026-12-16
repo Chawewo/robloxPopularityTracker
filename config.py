@@ -8,6 +8,7 @@ OUTPUT = ROOT / "dashboard" / "data.json"
 HISTORY_OUTPUT = ROOT / "dashboard" / "history.json"
 BACKTEST_OUTPUT = ROOT / "dashboard" / "backtest.json"
 MODEL_OUTPUT = ROOT / "dashboard" / "model.json"
+TRENDS_OUTPUT = ROOT / "dashboard" / "trends.json"
 STATUS_OUTPUT = ROOT / "dashboard" / "status.json"
 ENDPOINT = "https://api.rolimons.com/games/v1/gamelist"
 MIN_PLAYERS = 1_000  # "Traction" floor; the dashboard's player filter can go down to COLLECT_FLOOR.
@@ -71,6 +72,28 @@ SEARCH_TERMS = ("new", "release", "beta", "update", "simulator", "tycoon", "obby
 SEARCH_PER_RUN = 6
 SEARCH_DELAY = 2.0
 SEARCH_SECONDS = 40
+# Search demand (search_demand.py): once a UTC day, Roblox's search suggestions for every letter,
+# digit and these game-name templates, then the best game for each new suggestion. A suggestion
+# whose best game is small is a gap: players are typing it and nothing big answers.
+SEARCH_DEMAND_TEMPLATES = ("throw", "snipe", "grow a", "steal a", "build a", "ride", "survive", "escape",
+                           "+1", "99 days", "99 nights", "7 days", "ragdoll", "raise a", "fake a", "fish", "dig",
+                           "cook", "be a", "become", "realistic", "obby but", "for animals", "for brainrots",
+                           "tycoon", "simulator", "evolution", "tower defense", "rng", "battlegrounds", "hide",
+                           "run a", "find the", "don't", "pet", "egg", "anime", "brainrot", "car", "prison",
+                           "christmas", "winter", "snow", "gift")
+SEARCH_DEMAND_DELAY = 0.8  # The suggestion endpoint allows about 100 requests a minute.
+SEARCH_DEMAND_SECONDS = 120
+# Search lookups a day, failed ones included, so a broken endpoint cannot spend the day's quota
+# on every run. New suggestions come first; what is left re-checks matches older than
+# SEARCH_REFRESH_DAYS, gaps first, because a gap closes when a big game arrives.
+SEARCH_RESOLVE_PER_DAY = 40
+SEARCH_RESOLVE_DELAY = 1.5
+SEARCH_RESOLVE_SECONDS = 90
+SEARCH_REFRESH_DAYS = 7
+SEARCH_PREFIX_TRIES = 3  # A suggestion prefix failing this often in a UTC day is left until the next day.
+SEARCH_BACKOFF_MINUTES = 60  # After suggestions stop on the time budget or a failure streak, wait this long.
+SEARCH_GAP_PLAYERS = 500  # A suggestion whose best game has fewer players than this is a gap.
+SEARCH_YOUNG_DAYS = 60  # A suggested game created within this many days counts as new.
 WATCH_DELAY = 1.0  # Seconds between player-count requests for games Rolimons does not list.
 WATCH_SECONDS = 200  # Time budget for reading them; whatever is left is read first next run.
 WATCH_DAYS = 14  # Stop reading an unlisted game after this long under the young floor.

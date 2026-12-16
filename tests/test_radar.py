@@ -232,8 +232,10 @@ class EnrichTests(Workspace):
     def test_a_roblox_failure_never_fails_collection(self):
         with patch.object(enrich, "enrich", side_effect=OSError("offline")), \
              patch.object(enrich, "sample_badges", side_effect=OSError("offline")) as badges, \
-             patch.object(enrich, "sample_groups", return_value=0) as groups:
+             patch.object(enrich, "sample_groups", return_value=0) as groups, \
+             patch("search_demand.run", return_value={}) as search:
             enrich.main()
+        search.assert_called_once()
         badges.assert_called_once()
         groups.assert_called_once()
 

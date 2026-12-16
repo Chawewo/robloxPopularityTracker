@@ -10,6 +10,8 @@ import backtest
 import charts
 import clones
 import config
+import search_demand
+import trends
 from collect import atomic_write, read_csv, utc_text
 from rollup import LEGACY_FLOOR, read_daily, read_floors, read_late_games
 from signals import fill_unseen, level, market_index, score, step_up
@@ -172,12 +174,18 @@ def launch_estimate(found, first_seen=None):
 
 
 def launch_days(age_days, found, latest, first_seen=None):
-    """Best estimate of days since a game went public: Created, or a later launch on Up-and-Coming."""
-    estimates = [age_days] if age_days is not None else []
+    """Best estimate of days since a game went public: Created, or a later launch on Up-and-Coming.
+
+    Up-and-Coming only says a game went public at most 28 days before it appeared there. A game
+    created inside that span may have gone public any day since, so its created date is the
+    better guess; the sighting only replaces Created for a game made well before it.
+    """
     launched = launch_estimate(found, first_seen)
     if launched:
-        estimates.append(max(0, (latest.date() - datetime.fromisoformat(launched).date()).days))
-    return min(estimates) if estimates else None
+        since = max(0, (latest.date() - datetime.fromisoformat(launched).date()).days)
+        if age_days is None or age_days > since + config.UP_AND_COMING_DAYS:
+            return since
+    return age_days
 
 
 def is_frozen(daily_peaks, current):
@@ -399,6 +407,19 @@ def refresh_backtest():
         atomic_write(config.BACKTEST_OUTPUT, json.dumps(backtest.run(), separators=(",", ":")) + "\n")
 
 
+def trend_report(now=None):
+    """The Trends tab: keyword scoreboard, trend alerts and search demand.
+
+    Best effort: a fault here must never stop the watchlist from publishing.
+    """
+    now = now or datetime.now(timezone.utc)
+    report = trends.build(config.DATA_DIR, now)
+    details = {row["game_id"]: row for row in read_csv(config.DATA_DIR / "details.csv")}
+    search = search_demand.summary(config.DATA_DIR, utc_text(now)[:10], details)
+    report["summary"]["search_gaps"] = search.pop("gap_count")
+    return dict(generated_at=utc_text(now), **report, search=search)
+
+
 def main():
     result, history = build()
     atomic_write(config.OUTPUT, json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n")
@@ -406,6 +427,10 @@ def main():
     # Open dashboards poll this tiny file and download the large ones only when it changes.
     atomic_write(config.STATUS_OUTPUT, json.dumps(dict(latest_snapshot=result["latest_snapshot"])) + "\n")
     refresh_backtest()
+    try:
+        atomic_write(config.TRENDS_OUTPUT, json.dumps(trend_report(), ensure_ascii=False, separators=(",", ":")) + "\n")
+    except Exception as error:  # Deliberately broad, as in enrich.py.
+        print(f"trends skipped: {type(error).__name__}: {error}")
     print(f"Analyzed {result['eligible_count']} eligible games; {result['history_hours']}h history")
 
 

@@ -317,7 +317,9 @@ def append_engagement(rows, stamp, data_dir):
 def main():
     now = datetime.now(timezone.utc)
     # Separate steps: losing one source should not cost the others.
-    for name, step in (("enrich", enrich), ("badges", sample_badges), ("groups", sample_groups)):
+    import search_demand  # It uses this module's request helpers, so it is imported here.
+    for name, step in (("enrich", enrich), ("badges", sample_badges), ("groups", sample_groups),
+                       ("search", search_demand.run)):
         try:
             print(f"{name}: {step(now)}")
         except Exception as error:  # Deliberately broad: enrichment must not fail the collection run.

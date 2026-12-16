@@ -266,6 +266,9 @@ class LaunchTests(unittest.TestCase):
         self.assertEqual(launch_days(400, dict(first_up_and_coming="2026-12-16", found_on="rotation"), self.now), 400)
         self.assertEqual(launch_days(400, dict(first_up_and_coming="2026-12-21", found_on="search"), self.now), 4)
 
+    def test_a_game_made_within_the_chart_window_keeps_its_created_date(self):
+        self.assertEqual(launch_days(12, dict(first_up_and_coming="2026-12-25", found_on="core"), self.now), 12)
+
     def test_no_evidence_gives_no_estimate(self):
         self.assertIsNone(launch_days(None, {}, self.now))
 
