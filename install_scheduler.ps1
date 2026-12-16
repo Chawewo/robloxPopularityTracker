@@ -1,7 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $trackerRoot = $PSScriptRoot
-$trackerPython = 'C:\Users\Chawewo\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\pythonw.exe'
-if (-not (Test-Path -LiteralPath $trackerPython)) { throw 'Python runtime not found' }
+# The installed Python, not a tool's private copy that can move. The task stops running if this folder or Python moves.
+$trackerPython = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python311\pythonw.exe'
+if (-not (Test-Path -LiteralPath $trackerPython)) { $trackerPython = (Get-Command pythonw.exe -ErrorAction Stop).Source }
 $trackerUser = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 $trackerAction = New-ScheduledTaskAction -Execute $trackerPython -Argument ('"' + (Join-Path $trackerRoot 'dispatch_workflow.py') + '"') -WorkingDirectory $trackerRoot
 $trackerTimer = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 15)
