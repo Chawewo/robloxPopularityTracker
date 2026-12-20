@@ -1,4 +1,4 @@
-name: Track Roblox risers
+name: Track risers
 
 on:
   schedule:
@@ -18,14 +18,14 @@ permissions:
   id-token: write
 
 concurrency:
-  group: roblox-tracker
+  group: tracker
   cancel-in-progress: false
 
 jobs:
   collect:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    # Collection waits out Roblox's rate limits inside fixed budgets that add up to about 13
+    # Collection waits out the platform's rate limits inside fixed budgets that add up to about 13
     # minutes at worst; the daily model step can add up to 6.
     timeout-minutes: 30
     steps:
@@ -68,7 +68,7 @@ jobs:
               summary.write(f"Trigger: {os.environ['RUN_TRIGGER']}\n\n")
               summary.write(f"Snapshot: {data['latest_snapshot']}\n\n")
               summary.write(f"Floor: {data['collect_floor']}, games: {len(data['games'])}, clone waves: {len(data['families'])}\n\n")
-              summary.write(f"Not on Rolimons: {data['unlisted_count']}, coverage: {data['coverage']}\n\n")
+              summary.write(f"Not in the index: {data['unlisted_count']}, coverage: {data['coverage']}\n\n")
               summary.write(f"Minutes since previous collection: {data['last_interval_minutes']}\n\n")
               for key in ['since_last', '1', '6', '24']:
                   count = sum((g.get('since_last') if key == 'since_last' else g['windows'].get(key)) is not None for g in data['games'])

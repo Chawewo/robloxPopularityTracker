@@ -1,8 +1,6 @@
-# Next Up — Roblox “Next Big Game” Tracker
+# Discovery Tracker
 
-A Python collector and GitHub Pages dashboard for catching Roblox games before they blow up. It tracks every game above a floor you can change (100 concurrent players by default, 25 for games under 4 months old), finds games the source list has missed by scanning Roblox's own lists, adds release dates, engagement and chart positions, detects clone waves, and ranks games by the signals that came before past blow-ups.
-
-**Dashboard:** https://chawewo.github.io/robloxPopularityTracker/ (available after the first successful Pages deployment).
+A Python collector and GitHub Pages dashboard for catching platform games before they blow up. It tracks every game above a floor you can change (100 concurrent players by default, 25 for games under 4 months old), finds games the source list has missed by scanning the platform's own lists, adds release dates, engagement and chart positions, detects clone waves, and ranks games by the signals that came before past blow-ups.
 
 ## Run locally
 
@@ -23,11 +21,11 @@ Avoid repeatedly running the live collector: one run per ~15 minutes is sufficie
 
 ## GitHub Actions and Pages
 
-The repository is `Chawewo/robloxPopularityTracker`. The workflow runs on pushes to `main` that change code, manual dispatch, and every 15 minutes at minutes 4, 19, 34, and 49 UTC. The offset avoids the busiest top-of-hour period. Collection and deployment are serialized; an active collection is never cancelled by another trigger.
+The workflow runs on pushes to `main` that change code, manual dispatch, and every 15 minutes at minutes 4, 19, 34, and 49 UTC. The offset avoids the busiest top-of-hour period. Collection and deployment are serialized; an active collection is never cancelled by another trigger.
 
 1. Settings → Actions → General → Workflow permissions → Read and write permissions.
 2. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-3. Push the files to the default branch (`main`), or use Actions → **Track Roblox risers** → **Run workflow**.
+3. Push the files to the default branch (`main`), or use Actions → **Track the platform risers** → **Run workflow**.
 4. Check both `collect` and `deploy` jobs succeed. The workflow commits `data/` and the backtest with `[skip ci]`, then deploys `dashboard/`. `dashboard/data.json` and `dashboard/history.json` are rebuilt every run and are not committed; run `python analyze.py` to create them locally.
 
 If branch protection prevents the bot from pushing, allow this workflow to write to the collection branch before enabling the schedule. Manual workflow runs must target the default branch. If your default branch is renamed, update the push trigger too.
@@ -38,7 +36,7 @@ GitHub scheduling is **best effort**, not gap-free: jobs can be delayed or dropp
 
 ## Data and signals
 
-- **Source:** one GET to https://api.rolimons.com/games/v1/gamelist with browser-style User-Agent and Rolimons Referer. Request timeout: 45 seconds, no retries. Counts reflect Rolimons’ cached observation, not exact real-time Roblox counts. Games Rolimons has not listed are read directly from Roblox; see [Finding games Rolimons misses](#finding-games-rolimons-misses).
+- **Source:** one GET to the index's game list (`config.ENDPOINT`) with browser-style User-Agent and the index's Referer. Request timeout: 45 seconds, no retries. Counts reflect the index's cached observation, not exact real-time platform counts. Games the index has not listed are read directly from the platform; see [Finding games the index misses](#finding-games-rolimons-misses).
 - **Storage:** `data/snapshots/YYYY-MM.csv` contains `timestamp,game_id,players`; only games at or above the collection floor are retained. At 40 MiB, a month rolls over into `YYYY-MM-002.csv`, etc., to stay below GitHub's file limit. Analysis streams only relevant months and retains observations for the last 24h plus tolerance in memory. `data/games.csv` tracks names, icons, and first observation. Metadata is rewritten only when changed. `data/collections.csv` marks completed snapshots, including zero-qualifier runs; orphan rows from interrupted writes are ignored and incomplete recent committed snapshots fail analysis.
 - **Current:** every game in the newest complete snapshot is listed. Those with at least 1,000 players count as having traction. A missing game is unknown, never a stale current count or a zero baseline.
 - **Growth:** nearest observed count to 1h, 6h, and 24h before the latest collection, within ±20 minutes. Ties use the earlier observation. `delta = current − baseline`; `pct = delta / max(baseline, 1) × 100`. JSON includes the actual matched baseline timestamp. No interpolation or missing-value imputation.
@@ -48,7 +46,7 @@ GitHub scheduling is **best effort**, not gap-free: jobs can be delayed or dropp
 - **Cold start:** comparisons stay blank until a matching baseline exists. Before a lens has history, it shows current traction with an explicit “awaiting history” notice and no rank numbers. Around 1h/6h/24h of collection unlocks the respective comparisons (subject to tolerance and schedule delays).
 - **Retention:** at least 30 days of raw snapshots in the working tree. Partitions are deleted whole once every row has expired, because trimming rows would add a full copy of a 40 MB file to Git history on every run. Daily rollups are kept permanently. Metadata first-seen dates persist. Old Git commits still retain prior data, so pruning does not shrink repository history; archive/rotate the repository if long-term Git size becomes an issue.
 
-Edit `config.py` to tune floors, comparison windows, tolerance, retention, display limit, and stale threshold. The dashboard fetches every three minutes; this does not poll Rolimons.
+Edit `config.py` to tune floors, comparison windows, tolerance, retention, display limit, and stale threshold. The dashboard fetches every three minutes; this does not poll the index.
 
 The public Pages artifact contains leaderboard, history and demo data, not snapshot CSVs. A public repository exposes committed history. Use this for personal discovery and respect the upstream service’s terms; avoid bulk redistribution.
 
@@ -60,7 +58,7 @@ On September 10, scheduled triggers had not appeared despite successful push and
 
 ## Windows collection timer
 
-`Roblox Tracker - GitHub Collection` runs `dispatch_workflow.py` with hidden Python every 15 minutes and at sign-in. It runs as the current Windows user without elevation, while signed in (locking is fine). It cannot run during sleep, shutdown, or sign-out; missed starts are handled when available. Your GitHub credentials stay in the existing Git credential helper; no token is saved in the repository. The script skips active workflows and snapshots under 12 minutes old. GitHub cron remains a fallback when the PC is unavailable. Dispatch only requests a run; network or GitHub service failures can still delay collection. Inspect `.scheduler.log` and Task Scheduler for status. Reinstall with `powershell -File install_scheduler.ps1` under your normal account. Disable or remove the named task in Task Scheduler to stop it.
+`The platform Tracker - GitHub Collection` runs `dispatch_workflow.py` with hidden Python every 15 minutes and at sign-in. It runs as the current Windows user without elevation, while signed in (locking is fine). It cannot run during sleep, shutdown, or sign-out; missed starts are handled when available. Your GitHub credentials stay in the existing Git credential helper; no token is saved in the repository. The script skips active workflows and snapshots under 12 minutes old. GitHub cron remains a fallback when the PC is unavailable. Dispatch only requests a run; network or GitHub service failures can still delay collection. Inspect `.scheduler.log` and Task Scheduler for status. Reinstall with `powershell -File install_scheduler.ps1` under your normal account. Disable or remove the named task in Task Scheduler to stop it.
 
 ## Sparse historical comparisons
 
@@ -68,7 +66,7 @@ Window tolerances are now 1h ±20 minutes, 6h ±90 minutes, and 24h ±3 hours. E
 
 ## Changing the collection floor
 
-The floor decides which games are stored. Rolimons lists about 7,800 games, so lower floors really do reveal more:
+The floor decides which games are stored. The index lists about 7,800 games, so lower floors really do reveal more:
 
 | Floor | Games (Nov 2026) |
 |---|---|
@@ -89,21 +87,21 @@ The minimum is 10, and an invalid value falls back to the default rather than st
 
 The floor only controls what is stored. Min players on the dashboard controls what you see.
 
-## Finding games Rolimons misses
+## Finding games the index misses
 
-Rolimons adds games late and in bursts, about every three days in late October. On Nov 7, 2026, 96 of the 349 games with 5,000 or more players on Roblox's own lists were not on it, and neither were 450 of the 984 with 500 to 4,999. Those missing games were mostly young, with a median age of 39 days. One had over 45,000 players. Of 290 games that reached 5,000 players after tracking began, only 24 were ever seen under 2,000, and no score can catch a game it cannot see.
+The index adds games late and in bursts, about every three days in late October. On Nov 7, 2026, 96 of the 349 games with 5,000 or more players on the platform's own lists were not on it, and neither were 450 of the 984 with 500 to 4,999. Those missing games were mostly young, with a median age of 39 days. One had over 45,000 players. Of 290 games that reached 5,000 players after tracking began, only 24 were ever seen under 2,000, and no score can catch a game it cannot see.
 
 `discover.py` runs during collection and closes most of that gap:
 
-- **Scanning:** it reads Roblox's Explore lists, because they differ by device and country. Seven lists are read every run: four device types worldwide, plus phones in Brazil, Indonesia and Saudi Arabia. The other 105 combinations of 7 devices and 16 countries are read in rotation, 18 a run, so each is read every 6 runs. A Dec 2026 audit found young hits that were only on tablet, console or VR lists, or only in Thailand, Korea or Turkey.
+- **Scanning:** it reads the platform's Explore lists, because they differ by device and country. Seven lists are read every run: four device types worldwide, plus phones in Brazil, Indonesia and Saudi Arabia. The other 105 combinations of 7 devices and 16 countries are read in rotation, 18 a run, so each is read every 6 runs. A Dec 2026 audit found young hits that were only on tablet, console or VR lists, or only in Thailand, Korea or Turkey.
 - **Searching:** 6 searches a run, rotating through about 50 common words, because the newest games are often on no list yet. In that audit, half of the games under a week old with 1,000+ players were found only by search.
-- **Watching:** every game found is remembered in `data/discovered.csv`. Games Rolimons has not listed are read directly from Roblox and keep being read after they leave every list, longest-unread first, so none is skipped for good. A game on a list this run already has a fresh count and is not read again. They are dropped after 14 days below the young floor.
-- **Rate limits:** Roblox answers bursts with HTTP 429. Each step waits 30 seconds and tries again, up to 4 times in a row, inside its own time budget, instead of giving up at the first limit. Before this, reads stopped after the first limit, at about 500 to 800 of 2,000 games every run.
-- **Coverage:** `data/coverage.csv` records each day how much of the seven core lists Rolimons is missing, how many lists answered and how many games searches found, and how many games were due a read against how many were read. Only the core lists count towards the missing figures, so the series stays comparable whichever rotating lists a run used. The dashboard shows it.
+- **Watching:** every game found is remembered in `data/discovered.csv`. Games the index has not listed are read directly from the platform and keep being read after they leave every list, longest-unread first, so none is skipped for good. A game on a list this run already has a fresh count and is not read again. They are dropped after 14 days below the young floor.
+- **Rate limits:** the platform answers bursts with HTTP 429. Each step waits 30 seconds and tries again, up to 4 times in a row, inside its own time budget, instead of giving up at the first limit. Before this, reads stopped after the first limit, at about 500 to 800 of 2,000 games every run.
+- **Coverage:** `data/coverage.csv` records each day how much of the seven core lists the index is missing, how many lists answered and how many games searches found, and how many games were due a read against how many were read. Only the core lists count towards the missing figures, so the series stays comparable whichever rotating lists a run used. The dashboard shows it.
 
-A game no list or search shows stays invisible until Rolimons adds it. This step is best effort: if Roblox's endpoints change, collection continues from Rolimons alone.
+A game no list or search shows stays invisible until the index adds it. This step is best effort: if the platform's endpoints change, collection continues from the index alone.
 
-Rolimons lists every game, so a listed game missing from a run has dropped below the floor. A game only Roblox reports can be missing because its read was rate-limited, so it stays on the dashboard for a day with its last reading, marked **Not in last run**, instead of vanishing.
+The index lists every game, so a listed game missing from a run has dropped below the floor. A game only the platform reports can be missing because its read was rate-limited, so it stays on the dashboard for a day with its last reading, marked **Not in last run**, instead of vanishing.
 
 Games whose count has not moved for 4 days are marked **Frozen count** and hidden unless you tick Show frozen counts. They are almost always games that were taken down.
 
@@ -111,41 +109,41 @@ A game found late has no past data, so its earlier days count as unknown rather 
 
 ## Finding new games on the dashboard
 
-The dashboard opens on **New & trending**: games released in the past 30 days with at least 500 players, biggest first. Released is Roblox's created date, or, for a game created earlier, the day it first appeared on Up-and-Coming. Roblox limits that chart to games published in the past 28 days, so its first appearance on a list that was already being read is a fair launch date. A game first found on a list added when scanning widened on Dec 16, 2026 may have been there for weeks, so its sighting only counts from Dec 19, once every list has been read. The Released chips use the same date, and games released this week carry a **New** badge.
+The dashboard opens on **New & trending**: games released in the past 30 days with at least 500 players, biggest first. Released is the platform's created date, or, for a game created earlier, the day it first appeared on Up-and-Coming. The platform limits that chart to games published in the past 28 days, so its first appearance on a list that was already being read is a fair launch date. A game first found on a list added when scanning widened on Dec 16, 2026 may have been there for weeks, so its sighting only counts from Dec 19, once every list has been read. The Released chips use the same date, and games released this week carry a **New** badge.
 
-Search looks through every tracked game, whichever view is open. **Top Trending** lists Roblox's own Top Trending chart.
+Search looks through every tracked game, whichever view is open. **Top Trending** lists the platform's own Top Trending chart.
 
 ## Trends tab
 
 The dashboard has two tabs. **Watchlist** is the game list. **Trends** shows which title keywords are catching on, built by `trends.py` and `search_demand.py` into `dashboard/trends.json` on every run.
 
 - **Keywords come from each game's title as it was when first seen.** Winners add tags such as [UPD 2] after they succeed, which made tags look like a cause in earlier analysis. Words and title templates such as "Build a ___", "___ For Animals" and "Verb a/an ___" both count. A word is shown as most of its titles spelled it ("Zombies", not the stem "zomby"), and each keyword and alert carries the text to type into the Watchlist search to find its games, except "Verb a/an ___", which no single phrase finds.
-- **Only launches count.** A game counts as new when it was first seen outside a bulk event (tracking starting, the floor dropping, Roblox's lists or the wider scan being read for the first time) and, when its release date is known, within 60 days of it. An old game that merely crossed the floor or turned up on a list is not a launch.
+- **Only launches count.** A game counts as new when it was first seen outside a bulk event (tracking starting, the floor dropping, the platform's lists or the wider scan being read for the first time) and, when its release date is known, within 60 days of it. An old game that merely crossed the floor or turned up on a list is not a launch.
 - **Keyword scoreboard:** new games in the last 14 days, how many held 5,000+ players within a week (hits) against what games launched the same weeks got (expected). Hits are counted for games first seen in the 14 days ending a week before the latest day, so every one has had its full week; `hits_window` in `trends.json` gives those dates. The scoreboard also shows whether the keyword's games start bigger or keep growing faster than same-week games, and a status. Rising needs at least 3 hits and less than a 10% chance of that many by luck. Saturating means more copies while results fall short. Fading means results fell, or stay far below expected. Avoid means no hit ever although several were due.
 - **Trend alerts:** a game under 4 months old (by its release date when known, else since its launch) reaching 10,000+ players, up 1.5x on the week, while 3 or more creators launch games with the same keyword. In a replay of the autumn's data about half of these were followed by the trend growing further, about 11 days before its peak. Launching right after an alert did no better than launching the same keyword at other times, so an alert marks a strong keyword, not a timing edge. Alerts are kept in `data/trend_alerts.csv`.
-- **Search demand:** once a day the tracker saves Roblox's search suggestions for a-z, 0-9 and about 40 template words (`data/search/`), and looks up the best game for up to 40 queries a day (`data/search_matches.csv`): new queries first, then matches over a week old for queries still suggested, gaps first. Failed lookups count toward the 40, and the day's progress is kept in `data/search_state.json`, so a prefix with no suggestions is asked once a day and a rate-limited or broken endpoint is tried about once an hour, not on every run. "Searched, but no big game" lists queries whose best match has under 500 players. That is a possible opening, not a proven one.
-- **Genre charts:** Roblox's "trending in <genre>" lists are now kept in the chart history alongside Top Trending and Up-and-Coming.
+- **Search demand:** once a day the tracker saves the platform's search suggestions for a-z, 0-9 and about 40 template words (`data/search/`), and looks up the best game for up to 40 queries a day (`data/search_matches.csv`): new queries first, then matches over a week old for queries still suggested, gaps first. Failed lookups count toward the 40, and the day's progress is kept in `data/search_state.json`, so a prefix with no suggestions is asked once a day and a rate-limited or broken endpoint is tried about once an hour, not on every run. "Searched, but no big game" lists queries whose best match has under 500 players. That is a possible opening, not a proven one.
+- **Genre charts:** the platform's "trending in <genre>" lists are now kept in the chart history alongside Top Trending and Up-and-Coming.
 
 Most keywords help a game start big rather than keep growing: in the autumn data only Throw, Ragdoll and For Animals clearly did both. A keyword's value also fades as copies flood in: Egg went from 2.5 times the expected hits in September and October to below expected in November.
 
-## Roblox's release rules
+## The platform's release rules
 
-Since May 19, 2026, a new game reaches only age-checked players aged 16 and over at first. Reaching younger players needs a refundable publishing fee or a Plus subscription, verification, and passing an evaluation, which includes 250 highly engaged 16+ players within 60 days. Roblox said on Oct 12 that this would drop to 100 in November, and it changed the rules several times over the summer, so older patterns may stop applying. Expedited Review costs a refundable 50,000 Robux and takes up to 48 hours, but the same standards apply.
+Since May 19, 2026, a new game reaches only age-checked players aged 16 and over at first. Reaching younger players needs a refundable publishing fee or a Plus subscription, verification, and passing an evaluation, which includes 250 highly engaged 16+ players within 60 days. The platform said on Oct 12 that this would drop to 100 in November, and it changed the rules several times over the summer, so older patterns may stop applying. Expedited Review costs a refundable 50,000 Robux and takes up to 48 hours, but the same standards apply.
 
 **No public field shows whether a game has passed.** Maturity labels, `minimumAge` and `isContentRestricted` did not separate games in a sample of about 100. So the tracker collects indirect evidence, all of it logged for the signal lab:
 
 - **Step-ups:** a game holding at least 3 times last week's level for two days. In a young game this can mean it just reached a wider audience, but updates and events do the same, so it is a guess.
-- **First appearance on a Roblox list**, in `data/discovered.csv`.
+- **First appearance on a the platform list**, in `data/discovered.csv`.
 - **Maturity label changes**, in `data/maturity_changes.csv`. A creator filling in the full questionnaire may be heading for under-16 audiences, which is untested.
 
 ## When a game really launched
 
-Roblox publishes only Created and Updated. Created is when the experience was made, not when it went public, so the dashboard adds what can be inferred:
+The platform publishes only Created and Updated. Created is when the experience was made, not when it went public, so the dashboard adds what can be inferred:
 
 - **Public by:** the first sighting anywhere, which is the latest it can have gone public. Tracking began Sep 10, 2026 and list scanning Nov 7, 2026, so earlier launches show those dates.
-- **Public since:** Roblox describes Up-and-Coming as experiences published in the past 28 days, so appearing there suggests a launch no more than 28 days earlier. On Nov 7, 47 of 234 Up-and-Coming games had a Created date over 30 days old, and one was 177 days old, which shows how far Created can drift from launch. Roblox does not define "published", so treat this as a strong hint.
+- **Public since:** the platform describes Up-and-Coming as experiences published in the past 28 days, so appearing there suggests a launch no more than 28 days earlier. On Nov 7, 47 of 234 Up-and-Coming games had a Created date over 30 days old, and one was 177 days old, which shows how far Created can drift from launch. The platform does not define "published", so treat this as a strong hint.
 
-Rolimons' late listing also means the age at which a game was first seen does not prove how long it took to blow up. Discovery will give a cleaner answer as history builds.
+The index' late listing also means the age at which a game was first seen does not prove how long it took to blow up. Discovery will give a cleaner answer as history builds.
 
 ## Long-range change
 
@@ -158,24 +156,24 @@ The dashboard compares the peak of the last 24 hours with the peak on the matchi
 
 ## Release dates and engagement
 
-`enrich.py` reads Roblox's public APIs for release date, last update, genre, creator, visits, favorites and votes. Place-to-universe lookups are limited to 60 a minute, so they run in small batches, newest place ids first, and are cached permanently in `data/universes.csv`. `data/details.csv` is refreshed every 6 hours and one engagement sample per day goes to `data/engagement/YYYY-MM.csv`. The step is best effort: an outage or rate limit prints a message and collection continues.
+`enrich.py` reads the platform's public APIs for release date, last update, genre, creator, visits, favorites and votes. Place-to-universe lookups are limited to 60 a minute, so they run in small batches, newest place ids first, and are cached permanently in `data/universes.csv`. `data/details.csv` is refreshed every 6 hours and one engagement sample per day goes to `data/engagement/YYYY-MM.csv`. The step is best effort: an outage or rate limit prints a message and collection continues.
 
-- **Released is the date the Roblox experience was created.** Some games sit private for months or reuse an old experience, so a game titled `[NEW]` can show a date years ago. A game also appears here only after reaching the collection floor.
+- **Released is the date the the platform experience was created.** Some games sit private for months or reuse an old experience, so a game titled `[NEW]` can show a date years ago. A game also appears here only after reaching the collection floor.
 - **Visits per day** needs two daily samples, so it stays blank for the first day or two.
 - **Minutes per visit** is an estimate from average sampled players and visits per day (Little's law). Sampling leans towards the hours the collector runs, so use it to compare games rather than as an exact figure.
 
-## Roblox charts and community signals
+## Platform charts and community signals
 
 `enrich.py` runs these as separate best-effort steps, and all of them keep working if one source fails.
 
 - **Charts:** position on Top Trending, Up-and-Coming, Top Revisited, Top Earning, Top Rated and Fun with Friends, by UTC day, on computer and phone (`data/charts/`). Sponsored slots are skipped.
 - **New players per day:** daily awards of a game's most-earned badge (`data/badges/`). Many games award one on first join, so this roughly tracks arrivals, but it is a proxy.
-- **Group members:** community size behind group-owned games (`data/groups/`). Roblox allows 7 lookups a minute, so these fill in slowly.
+- **Group members:** community size behind group-owned games (`data/groups/`). The platform allows 7 lookups a minute, so these fill in slowly.
 - **Update cadence:** each change to a game's published date (`data/updates.csv`), giving updates per 30 days and change since the latest update.
 - **Engagement:** visits acceleration, favorites per 1,000 visits and like-rate change.
 - **Title and icon changes:** logged to `data/changes.csv`, including history rebuilt from Git.
 
-These endpoints are public but undocumented, so Roblox can change them without notice. Discord, YouTube and TikTok are not included: Roblox's social links need a login, and the others need accounts or API keys.
+These endpoints are public but undocumented, so the platform can change them without notice. Discord, YouTube and TikTok are not included: the platform's social links need a login, and the others need accounts or API keys.
 
 ## Clone waves
 
@@ -220,5 +218,5 @@ The model needs scikit-learn, which is installed only when a new day is ready, a
 
 - **GitHub's terms:** Actions is meant for developing, testing and publishing software, and GitHub may restrict misuse. A data collector running every 15 minutes is a grey area even though this workflow also publishes the site. Moving collection to a small always-on server would remove this risk and fix the next one.
 - **Gaps:** GitHub says scheduled runs can be delayed or dropped, and in practice the cron fires every 6 to 8 hours. Regular collection depends on the Windows timer, so it pauses while the PC sleeps. Daily peaks mostly survive this; 1-hour and 6-hour comparisons do not.
-- **Upstream changes:** Rolimons and the Roblox endpoints can change or block automated requests at any time. Rolimons remains the main source of player counts. Discovery depends on undocumented Roblox endpoints, and if they fail, tracking falls back to Rolimons alone.
+- **Upstream changes:** the index and the platform endpoints can change or block automated requests at any time. The index remains the main source of player counts. Discovery depends on undocumented platform endpoints, and if they fail, tracking falls back to the index alone.
 - **Private repositories:** this repository is public, so Actions minutes are free. About 96 runs a day would exceed a private plan's free allowance.

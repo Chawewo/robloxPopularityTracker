@@ -41,9 +41,9 @@ let dateIndex = new Map();
 
 const lenses = {
   fresh: {sort: 'players', test: g => g.released_days != null && g.released_days <= FRESH_DAYS && g.players >= FRESH_PLAYERS,
-    text: () => `Games released in the past ${FRESH_DAYS} days with at least ${format.format(FRESH_PLAYERS)} players, biggest first. Released uses Roblox's created date, or the first sighting on Up-and-Coming for a game created earlier. Use the Released chips to narrow it to a week.`},
+    text: () => `Games released in the past ${FRESH_DAYS} days with at least ${format.format(FRESH_PLAYERS)} players, biggest first. Released uses the platform's created date, or the first sighting on Up-and-Coming for a game created earlier. Use the Released chips to narrow it to a week.`},
   trending: {sort: 'charts.top-trending', dir: 1, test: g => g.charts?.['top-trending'] != null,
-    text: () => 'Games on Roblox\'s Top Trending chart, by best rank on computer or phone. A rank can be shared, because each device has its own list.'},
+    text: () => 'Games on the platform\'s Top Trending chart, by best rank on computer or phone. A rank can be shared, because each device has its own list.'},
   radar: {sort: 'score', test: g => g.score > 0,
     text: () => 'Games with the signals that came before past blow-ups: several straight days of rising peaks, plus 3-day growth ahead of the market. One-day spikes are marked down.'},
   slow: {sort: 'streak', test: g => g.streak >= 3,
@@ -59,11 +59,11 @@ const lenses = {
   clones: {sort: 'score', test: g => g.family != null,
     text: () => 'Games in a clone wave: an idea spreading across several creators right now. A wave shows what is popular, not which game will win: being in one has shown no edge so far, so read the score.'},
   charts: {sort: 'charts.up-and-coming', dir: 1, test: g => g.charts?.['up-and-coming'] != null,
-    text: () => 'Games Roblox is placing on Up-and-Coming, ranked by chart position. Whether this predicts blow-ups is still being tested in the signal lab.'},
+    text: () => 'Games the platform is placing on Up-and-Coming, ranked by chart position. Whether this predicts blow-ups is still being tested in the signal lab.'},
   unlisted: {sort: 'players', test: g => g.unlisted,
-    text: () => 'Games found on Roblox\'s own lists that Rolimons has not listed yet. Their counts come straight from Roblox, and these are often the newest games.'},
+    text: () => 'Games found on the platform\'s own lists that the index has not listed yet. Their counts come straight from the platform, and these are often the newest games.'},
   stepups: {sort: 'step_up', test: g => g.step_up != null,
-    text: () => 'Games holding at least 3 times last week\'s level for two days. In a young game this can mark clearing Roblox\'s under-16 evaluation, but Roblox does not publish that, so it is a guess. Updates and events cause jumps too.'},
+    text: () => 'Games holding at least 3 times last week\'s level for two days. In a young game this can mark clearing the platform\'s under-16 evaluation, but the platform does not publish that, so it is a guess. Updates and events cause jumps too.'},
   model: {sort: 'chance_double', test: g => g.chance_double != null,
     text: () => 'Experimental. A trained model\'s chance of a game doubling to a new record within 14 days. It has not clearly beaten the score yet, so it runs alongside it and is graded below.'},
   sustained: {sort: '6.pct', window: '6', test: g => g.sustained && g.windows['6'] != null,
@@ -122,11 +122,11 @@ const percentCell = key => ({render(td, game) { const n = game[key]; if (n == nu
 const textCell = fn => ({render(td, game) { const text = fn(game); td.append(element('span', text === '—' ? 'muted' : '', text)); }});
 const columns = [
   {id: 'score', label: 'SCORE', sort: 'score', on: true, render: scoreCell},
-  {id: 'released', label: 'RELEASED', sort: 'released_days', first: 1, on: true, title: 'Roblox\'s created date, or the first sighting on Up-and-Coming for a game created earlier, since some games launch long after they are created.',
+  {id: 'released', label: 'RELEASED', sort: 'released_days', first: 1, on: true, title: 'The platform\'s created date, or the first sighting on Up-and-Coming for a game created earlier, since some games launch long after they are created.',
     render(td, g) {
       const days = g.released_days;
       td.append(element('span', days == null ? 'muted' : '', `${g.launch_estimated ? '~' : ''}${ageText(days)}`));
-      td.title = days == null ? 'Release date not fetched yet' : [g.created && `Created ${utcDate(g.created)}`, g.launch_estimated && `First seen on Up-and-Coming ${utcDate(g.first_up_and_coming)}. Roblox limits that chart to games published in the past 28 days, so it launched no earlier than ${utcDate(new Date(Date.parse(g.first_up_and_coming) - 28 * DAY))}`].filter(Boolean).join(' · ');
+      td.title = days == null ? 'Release date not fetched yet' : [g.created && `Created ${utcDate(g.created)}`, g.launch_estimated && `First seen on Up-and-Coming ${utcDate(g.first_up_and_coming)}. The platform limits that chart to games published in the past 28 days, so it launched no earlier than ${utcDate(new Date(Date.parse(g.first_up_and_coming) - 28 * DAY))}`].filter(Boolean).join(' · ');
     }},
   {id: 'players', label: 'PLAYING NOW', sort: 'players', on: true, render(td, g) { td.classList.add('number'); td.append(format.format(g.players)); }},
   {id: 'spark', label: '30-DAY PEAKS', on: true, render: sparkCell},
@@ -138,9 +138,9 @@ const columns = [
   {id: 'chance', label: 'MODEL CHANCE', sort: 'chance_double', title: 'Experimental. Chance of doubling to a new record within 14 days, from the trained model. Updated daily.', ...textCell(g => g.chance_double == null ? '—' : `${g.chance_double.toFixed(0)}%`)},
   {id: 'chance3', label: 'MODEL 3×', sort: 'chance_triple', title: 'Experimental. Chance of tripling to a new record within 14 days.', ...textCell(g => g.chance_triple == null ? '—' : `${g.chance_triple.toFixed(0)}%`)},
   {id: 'stepup', label: 'STEP-UP', sort: 'step_up', title: 'How many times higher the last two days sit than the week before. Blank under 3×.', ...textCell(g => g.step_up == null ? '—' : `${g.step_up}×`)},
-  {id: 'source', label: 'COUNT FROM', sort: 'unlisted', title: 'Roblox means Rolimons has not listed this game yet, so its count is read directly from Roblox.', ...textCell(g => g.unlisted ? 'Roblox' : 'Rolimons')},
-  {id: 'publicby', label: 'PUBLIC BY', sort: 'public_by', title: 'The latest date the game can have gone public, from its first sighting. Roblox does not publish a launch date. Tracking began Sep 10, 2026 and list scanning Nov 7, 2026, so earlier launches show those dates.', ...textCell(g => g.public_by ? shortDate.format(new Date(g.public_by)) : '—')},
-  {id: 'maturity', label: 'MATURITY', sort: 'maturity', first: 1, title: 'Roblox\'s content label, logged when it changes. It does not show whether a game has cleared the under-16 evaluation.', ...textCell(g => g.maturity ?? '—')},
+  {id: 'source', label: 'COUNT FROM', sort: 'unlisted', title: 'Direct means the index has not listed this game yet, so its count is read straight from the platform.', ...textCell(g => g.unlisted ? 'Direct' : 'Index')},
+  {id: 'publicby', label: 'PUBLIC BY', sort: 'public_by', title: 'The latest date the game can have gone public, from its first sighting. The platform does not publish a launch date. Tracking began Sep 10, 2026 and list scanning Nov 7, 2026, so earlier launches show those dates.', ...textCell(g => g.public_by ? shortDate.format(new Date(g.public_by)) : '—')},
+  {id: 'maturity', label: 'MATURITY', sort: 'maturity', first: 1, title: 'The platform\'s content label, logged when it changes. It does not show whether a game has cleared the under-16 evaluation.', ...textCell(g => g.maturity ?? '—')},
   {id: 'last', label: 'LAST RUN', sort: 'last.delta', sub: 'last.pct', ...metricCell('last')},
   {id: 'h1', label: '1H', sort: '1.delta', sub: '1.pct', ...metricCell('1')},
   {id: 'h6', label: '6H', sort: '6.delta', sub: '6.pct', ...metricCell('6')},
@@ -150,7 +150,7 @@ const columns = [
   {id: 'upcoming', label: 'UP-AND-COMING', sort: 'charts.up-and-coming', first: 1, ...textCell(g => chartRank(g, 'up-and-coming'))},
   {id: 'upcomingdays', label: 'DAYS ON CHART', sort: 'up_and_coming_days', title: 'Days on Up-and-Coming in the past 8 days.', ...textCell(g => g.up_and_coming_days ? String(g.up_and_coming_days) : '—')},
   {id: 'trending', label: 'TOP TRENDING', sort: 'charts.top-trending', first: 1, ...textCell(g => chartRank(g, 'top-trending'))},
-  {id: 'revisited', label: 'TOP REVISITED', sort: 'charts.top-revisited', first: 1, title: 'Roblox\'s own chart of games players return to, which is a retention signal.', ...textCell(g => chartRank(g, 'top-revisited'))},
+  {id: 'revisited', label: 'TOP REVISITED', sort: 'charts.top-revisited', first: 1, title: 'The platform\'s own chart of games players return to, which is a retention signal.', ...textCell(g => chartRank(g, 'top-revisited'))},
   {id: 'earning', label: 'TOP EARNING', sort: 'charts.top-earning', first: 1, ...textCell(g => chartRank(g, 'top-earning'))},
   {id: 'newplayers', label: 'NEW PLAYERS/DAY ≈', sort: 'new_players', title: 'Daily awards of the game\'s most-earned badge. Many games award one on first join, so this roughly tracks new players.', ...textCell(g => g.new_players == null ? '—' : compact.format(g.new_players))},
   {id: 'newchange', label: 'NEW PLAYERS Δ', sort: 'new_players_change_pct', title: 'Change in that badge count over the past week.', ...percentCell('new_players_change_pct')},
@@ -199,7 +199,7 @@ function periodChange(game, days) {
     if (first < 0 || first >= peaks.length - 1) return null;
     return change(peaks, first, now, false, peakHistory.dates[first] ?? target, true);
   }
-  // A game only Roblox reports can miss a day because a read was rate-limited, so a gap after
+  // A game only the platform reports can miss a day because a read was rate-limited, so a gap after
   // its first reading means unknown: use the nearest earlier reading, not the floor.
   // Only a short gap: a longer one means it really was under the young floor or not watched.
   if (peaks[index] == null && game.unlisted) {
@@ -313,7 +313,7 @@ function reasons(game) {
   else if (game.streak >= 3) list.push({text: `Peaks up ${game.streak} days straight`, good: true});
   if (game.vs_market_3 != null && game.vs_market_3 > 0.1) list.push({text: `${signed((Math.exp(game.vs_market_3) - 1) * 100, true)} against the market over 3 days`, good: true});
   if (game.spike) list.push({text: 'Single-day spike: recent peak is far above its usual level, and these often fade', good: false});
-  if (game.unlisted) list.push({text: 'Not on Rolimons yet, so found through Roblox\'s own lists', good: true});
+  if (game.unlisted) list.push({text: 'Not in the index yet, so found through the platform\'s own lists', good: true});
   if (game.step_up != null) list.push({text: `Holding ${game.step_up}× last week's level for two days${game.age_days != null && game.age_days <= 120 ? ', which in a young game can mean it just reached a wider audience' : ''}`, good: true});
   if (game.chance_double != null && game.chance_double >= 15) list.push({text: `The experimental model gives ${game.chance_double.toFixed(0)}% to double to a new record within 14 days`, good: true});
   if (game.age_days != null && game.age_days >= 14 && game.age_days <= 30) list.push({text: `In the launch window: created ${game.age_days} days ago, the age that doubled most often`, good: true});
@@ -388,14 +388,14 @@ function gameRow(game, index, pending, span) {
   info.append(link);
   const badges = element('div', 'badges');
   if (game.genre) badges.append(element('span', 'tag', game.genre));
-  if (game.unlisted) { const badge = element('span', 'badge chart', 'NOT ON ROLIMONS'); badge.title = 'Found on Roblox\'s own lists. Its count comes directly from Roblox.'; badges.append(badge); }
+  if (game.unlisted) { const badge = element('span', 'badge chart', 'NOT IN INDEX'); badge.title = 'Found on the platform\'s own lists. Its count comes directly from the platform.'; badges.append(badge); }
   if (game.step_up != null) { const badge = element('span', 'badge rising', `STEP-UP ${game.step_up}×`); badge.title = 'Holding well above last week\'s level for two days'; badges.append(badge); }
   if (game.charts?.['up-and-coming'] != null) { const badge = element('span', 'badge chart', `UP-AND-COMING #${game.charts['up-and-coming']}`); badges.append(badge); }
   if (game.family) { const badge = element('span', 'badge', game.family_role === 'leader' ? 'WAVE LEADER' : 'CLONE WAVE'); badge.title = `"${game.family}" wave`; badges.append(badge); }
   if (game.sustained) { const badge = element('span', 'badge rising', '↗ SUSTAINED'); badge.title = `Positive across ${game.available_windows} available comparison windows`; badges.append(badge); }
   if (game.released_days != null && game.released_days <= 7) { const badge = element('span', 'badge rising', `NEW · ${game.launch_estimated ? '~' : ''}${game.released_days}D`); badge.title = game.launch_estimated ? 'First seen on Up-and-Coming in the past week, which suggests a recent launch' : 'Created in the past week'; badges.append(badge); }
   if (game.charts?.['top-trending'] != null) { const badge = element('span', 'badge chart', `TOP TRENDING #${game.charts['top-trending']}`); badges.append(badge); }
-  if (game.in_latest === false) { const badge = element('span', 'badge warn', 'NOT IN LAST RUN'); badge.title = `Roblox did not report this game in the newest run, often because of a rate limit. Showing its reading from ${new Date(game.last_seen_at).toLocaleString()}.`; badges.append(badge); }
+  if (game.in_latest === false) { const badge = element('span', 'badge warn', 'NOT IN LAST RUN'); badge.title = `The platform did not report this game in the newest run, often because of a rate limit. Showing its reading from ${new Date(game.last_seen_at).toLocaleString()}.`; badges.append(badge); }
   if (game.frozen) { const badge = element('span', 'badge warn', 'FROZEN COUNT'); badge.title = 'The same count for days, which usually means the game was taken down.'; badges.append(badge); }
   if (game.new_entrant && !(game.released_days != null && game.released_days <= 7)) { const badge = element('span', 'badge', 'NEW'); badge.title = game.crossed_floor ? 'Observed below 1,000 players in the last 24 hours' : 'First observed by this tracker within 24 hours'; badges.append(badge); }
   if (game.spike) { const badge = element('span', 'badge warn', 'SPIKE'); badge.title = 'A recent peak is far above its usual level'; badges.append(badge); }
@@ -451,7 +451,7 @@ function detailPanel(game) {
   fact('Public by', game.public_by && utcDate(game.public_by));
   fact('Public since', game.public_from && `Not before ${utcDate(game.public_from)}, from Up-and-Coming`);
   fact('First tracked', game.first_seen && utcDate(game.first_seen));
-  fact('First on Roblox lists', game.first_chart && utcDate(game.first_chart));
+  fact('First on platform lists', game.first_chart && utcDate(game.first_chart));
   fact('Visits when found', game.visits_at_first != null ? format.format(game.visits_at_first) : null);
   fact('Maturity', game.maturity);
   fact('Model chance', game.chance_double != null ? `${game.chance_double.toFixed(0)}% to double, ${(game.chance_triple ?? 0).toFixed(0)}% to triple` : null);
@@ -527,7 +527,7 @@ function render() {
   $$('[data-lens]').forEach(button => { const on = button.dataset.lens === state.lens; button.classList.toggle('active', on); button.setAttribute('aria-pressed', String(on)); });
   chips();
   $('#eligible').textContent = format.format(games.length);
-  $('#floor').textContent = `Floor ${format.format(data.collect_floor)} · ${format.format(data.unlisted_count ?? 0)} not on Rolimons`;
+  $('#floor').textContent = `Floor ${format.format(data.collect_floor)} · ${format.format(data.unlisted_count ?? 0)} not in the index`;
   floorControls();
   $('#watch').textContent = format.format(games.filter(g => (g.score ?? 0) >= 40).length);
   $('#fresh').textContent = format.format(games.filter(g => g.age_days != null && g.age_days <= 90).length);
@@ -571,7 +571,7 @@ function notices(pending) {
   if (!peakHistory && !demo) list.push('Daily peakHistory is unavailable, so period changes and trend charts are blank.');
   const missing = data.games.filter(g => g.age_days == null).length;
   if (missing && (state.released !== 'any' || state.lens === 'newest')) list.push(`${format.format(missing)} tracked ${plural(missing, 'game')} have no release date yet and are left out here.`);
-  if (state.released !== 'any') list.push('Released is Roblox\'s created date, or the first sighting on Up-and-Coming for a game created earlier. Some games sit private for months before launch.');
+  if (state.released !== 'any') list.push('Released is the platform\'s created date, or the first sighting on Up-and-Coming for a game created earlier. Some games sit private for months before launch.');
   if (state.min && state.min < data.collect_floor) list.push(`Below ${format.format(data.collect_floor)} players, only games from the past 4 months are stored, down to ${format.format(data.young_floor ?? data.collect_floor)} players. See the README to change this.`);
   if (state.lens === 'charts' && !data.chart_days) list.push('Chart tracking starts with the next collection.');
   if (peakHistory && state.period > peakHistory.dates.length) list.push(`History reaches ${peakHistory.dates.length} days, so a ${state.period}-day comparison has no starting point yet.`);
@@ -674,9 +674,9 @@ function renderTrust() {
 function renderBlindSpot() {
   const late = backtest?.late_arrivals, caught = backtest?.five_x_caught, today = data?.coverage;
   const parts = [];
-  if (late?.games) parts.push(`${format.format(late.games)} games reached 5,000 players after tracking began, and only ${format.format(late.seen_early)} were seen under 2,000 first. A score cannot catch a game the source lists late, which is why the tracker now scans Roblox directly.`);
+  if (late?.games) parts.push(`${format.format(late.games)} games reached 5,000 players after tracking began, and only ${format.format(late.seen_early)} were seen under 2,000 first. A score cannot catch a game the source lists late, which is why the tracker now scans the platform directly.`);
   if (caught?.games) parts.push(`Of ${format.format(caught.games)} games that could be replayed as a 5× win, the daily top ${backtest.top_k} caught ${format.format(caught.caught)}.`);
-  $('#blind-summary').textContent = parts.join(' ') || 'Waiting for the first scan of Roblox\'s lists.';
+  $('#blind-summary').textContent = parts.join(' ') || 'Waiting for the first scan of the platform\'s lists.';
   const body = $('#blind-rows');
   body.replaceChildren();
   if (!today) return;
@@ -687,7 +687,7 @@ function renderBlindSpot() {
     body.append(tr);
   });
   const tr = element('tr');
-  tr.append(element('td', '', 'Now read directly from Roblox'), element('td', '', format.format(today.watching)), element('td', 'muted', '—'));
+  tr.append(element('td', '', 'Now read directly from the platform'), element('td', '', format.format(today.watching)), element('td', 'muted', '—'));
   body.append(tr);
 }
 function renderModel() {
@@ -914,7 +914,7 @@ function weeklyCell(weeks) {
 function searchLists() {
   const search = trends.search ?? {};
   const checked = search.date ? ` Checked ${dayText(search.date)}.` : '';
-  $('#search-new-note').textContent = `Young games showing up in Roblox's own search suggestions.${checked}`;
+  $('#search-new-note').textContent = `Young games showing up in the platform's own search suggestions.${checked}`;
   const empty = search.date ? 'Nothing found on the last check.' : 'Search suggestions have not been checked yet.';
   const young = $('#search-new');
   young.replaceChildren();
@@ -1054,7 +1054,7 @@ function exportCsv() {
     ['players', g => g.players], ['peak_24h', g => g.peak_24h], [`change_${state.period}d_pct`, g => g.period?.pct?.toFixed(1)], [`change_${state.period}d_players`, g => g.period?.delta],
     ['baseline_under_floor', g => g.period?.bound], ['change_since_found', g => g.period?.sinceFound], ['change_baseline_date', g => g.period?.date], ['vs_market_pct', g => g.period?.vsMarket?.toFixed(1)], ['created', g => g.created], ['updated', g => g.updated], ['genre', g => g.genre],
     ['subgenre', g => g.subgenre], ['creator', g => g.creator], ['visits_per_day', g => g.visits_per_day], ['like_pct', g => g.like_pct], ['one_day_spike', g => g.spike],
-    ['model_chance_double', g => g.chance_double], ['step_up', g => g.step_up], ['not_on_rolimons', g => g.unlisted], ['public_by', g => g.public_by]];
+    ['model_chance_double', g => g.chance_double], ['step_up', g => g.step_up], ['not_in_index', g => g.unlisted], ['public_by', g => g.public_by]];
   const cell = value => {
     let text = value == null ? '' : String(value);
     if (/^[=+\-@\t\r]/.test(text) && typeof value === 'string') text = `'${text}`; // Stops spreadsheets running a title as a formula.
@@ -1063,7 +1063,7 @@ function exportCsv() {
   const rows = [fields.map(f => f[0]).join(','), ...selection().rows.map(game => fields.map(f => cell(f[1](game))).join(','))];
   const link = element('a');
   link.href = URL.createObjectURL(new Blob([rows.join('\n')], {type: 'text/csv'}));
-  link.download = `next-up-${state.lens}-${state.period}d.csv`;
+  link.download = `discovery-${state.lens}-${state.period}d.csv`;
   link.click();
   URL.revokeObjectURL(link.href);
 }
