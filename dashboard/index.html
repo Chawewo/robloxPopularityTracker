@@ -7,8 +7,8 @@
   <meta name="description" content="Find emerging games through steady climbs, release dates, and backtested breakout signals.">
   <meta name="robots" content="noindex, nofollow">
   <title>Discovery Tracker</title>
-  <link rel="stylesheet" href="style.css?v=18">
-  <script src="app.js?v=18" defer></script>
+  <link rel="stylesheet" href="style.css?v=19">
+  <script src="app.js?v=19" defer></script>
 </head>
 <body>
   <main>
@@ -18,6 +18,7 @@
         <nav class="views" aria-label="Sections">
           <button data-view="watchlist" aria-pressed="true" class="active">Watchlist</button>
           <button data-view="trends" aria-pressed="false">Trends</button>
+          <button data-view="picks" aria-pressed="false">Early picks</button>
         </nav>
         <button id="theme" class="quiet" aria-label="Switch color theme">◐ Theme</button>
       </div>
@@ -38,6 +39,7 @@
         <h2>The watchlist <span>↗</span></h2>
         <div class="board-actions">
           <span id="result-count">Loading games…</span>
+          <span class="hidden-controls" hidden><span class="hidden-count">0 hidden</span><span aria-hidden="true">·</span><label class="check" title="Show games you hid, dimmed. Untick a game's box to show it again."><input class="show-hidden" type="checkbox"> Show hidden</label><button class="quiet small unhide-all" type="button">Unhide all</button></span>
           <button id="copy-link" class="quiet small">Copy link to this view</button>
           <button id="export" class="quiet small">Export CSV</button>
         </div>
@@ -109,7 +111,7 @@
         </div>
       </div>
       <p id="notice" class="notice" role="status" hidden></p>
-      <div class="table-scroll">
+      <div class="table-scroll" data-hide-scope>
         <table>
           <thead><tr id="headers"></tr></thead>
           <tbody id="rows"><tr><td class="empty">Loading the watchlist…</td></tr></tbody>
@@ -203,6 +205,48 @@
           </article>
         </section>
         <p id="trend-note" class="trend-note"></p>
+      </div>
+    </div>
+    <div id="view-picks" class="view trends" hidden>
+      <section class="intro">
+        <div><p class="eyebrow">EARLY PICKS</p><h1>New games worth bringing to Fortnite</h1><p id="picks-subtitle" class="subtitle">A hand-checked list, plus young games judged on their second day.</p></div>
+      </section>
+      <p id="picks-empty" class="notice" role="status">Loading early picks…</p>
+      <div id="picks-body" class="trends" hidden>
+        <section class="trend-tiles" aria-label="Early picks summary">
+          <div class="tile"><span>PORT THIS WEEK</span><strong id="tile-port" class="rise">—</strong><small>Checked and worth building now</small></div>
+          <div class="tile"><span>DECIDE TOMORROW</span><strong id="tile-decide" class="amber">—</strong><small>Checked, waiting on one more day</small></div>
+          <div class="tile"><span>NEW EARLY GAMES</span><strong id="tile-new">—</strong><small id="tile-new-note">Not checked yet</small></div>
+          <div class="tile"><span>PASSED DAY TWO</span><strong id="tile-passed" class="rise">—</strong><small id="tile-passed-note">New games that grew on day 2</small></div>
+        </section>
+        <div class="picks-bar"><span class="hidden-controls" hidden><span class="hidden-count">0 hidden</span><span aria-hidden="true">·</span><label class="check" title="Show games you hid, dimmed. Untick a game's box to show it again."><input class="show-hidden" type="checkbox"> Show hidden</label><button class="quiet small unhide-all" type="button">Unhide all</button></span></div>
+        <section class="panel" aria-labelledby="checked-title">
+          <div class="trend-head">
+            <h2 id="checked-title">Checked games</h2>
+            <p id="checked-note">Each game was checked by hand.</p>
+          </div>
+          <p id="checked-stale" class="notice stale-note" role="status" hidden></p>
+          <div class="table-scroll" data-hide-scope>
+            <table class="trend-table picks-table">
+              <thead><tr><th scope="col" class="hide-col" title="Tick a game to hide it from the game tables. Saved in this browser only.">HIDE</th><th scope="col">GAME</th><th scope="col" class="num">PLAYERS NOW</th><th scope="col" class="num" title="Best players on the first UTC day the tracker saw the game, then on the next full day.">DAY 1 → DAY 2</th><th scope="col">RELEASED</th><th scope="col" class="num" title="How strong the title is, scored by hand from 1 to 10.">TITLE SCORE</th><th scope="col">FORTNITE</th><th scope="col">WHY</th></tr></thead>
+              <tbody id="checked-rows"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="candidates-title">
+          <div class="trend-head">
+            <h2 id="candidates-title">New early games (not checked yet)</h2>
+            <p id="candidates-note"></p>
+          </div>
+          <div class="table-scroll" data-hide-scope>
+            <table class="trend-table picks-table">
+              <thead><tr><th scope="col" class="hide-col" title="Tick a game to hide it from the game tables. Saved in this browser only.">HIDE</th><th scope="col">GAME</th><th scope="col" class="num">PLAYERS NOW</th><th scope="col">FIRST SEEN</th><th scope="col" class="num" title="Best players on the first UTC day the tracker saw the game.">DAY 1</th><th scope="col" class="num" title="Best players on the next full UTC day, or so far while that day is still going.">DAY 2</th><th scope="col">GATE</th><th scope="col">RELEASED</th><th scope="col" title="Fortnite islands whose title has every main word of this title. A title match only: it does not check how the island plays or how many people play it.">FORTNITE TITLE MATCHES</th></tr></thead>
+              <tbody id="candidate-rows"></tbody>
+            </table>
+          </div>
+          <p id="candidates-cut" class="panel-note picks-cut" hidden></p>
+        </section>
+        <p id="picks-note" class="trend-note"></p>
       </div>
     </div>
     <footer><span>DISCOVERY TRACKER <span class="muted">/ Independent game discovery</span></span><span>Times shown locally</span></footer>

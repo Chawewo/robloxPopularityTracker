@@ -29,7 +29,16 @@ const SELECTS = {
 };
 const DEFAULTS = {view: 'watchlist', lens: 'fresh', period: 7, released: 'any', updated: 'any', min: 0, max: 0, genre: '', family: '', chart: '',
   score: 0, streak: 0, growth: -Infinity, limit: 100, q: '', spikes: true, starred: false, frozen: false};
-const VIEWS = ['watchlist', 'trends'];
+const VIEWS = ['watchlist', 'trends', 'picks'];
+/* Early picks: the hand-checked calls in display order, the day-two gates in plain words, and the
+   Fortnite status the checker gave each idea. */
+const CALL_GROUPS = [['port', 'Port this week'], ['port_if_cheap', 'Port if cheap'], ['decide', 'Decide tomorrow'], ['watch', 'Watch'], ['rejected', 'Rejected']];
+const GATES = {passed: 'Passed', waiting: 'Waiting for day 2', small_doubled: 'Small, doubled', small: 'Small', thin: 'Too few readings', unknown: 'No day 2 reading'};
+/* The checker's Fortnite status: a short label for the chip and the longer meaning. */
+const FORTNITE_STATUS = {OPEN: ['No copy yet', 'No Fortnite copy with players found'], WEAK: ['Weak copies', 'Fortnite copies exist, but few people play them'],
+  CONTESTED: ['Copies have players', 'Fortnite copies already hold real players'], TAKEN: ['Already taken', 'A Fortnite copy already owns this idea']};
+const STALE_DAYS = 2;
+const PICK_ROWS = 50;
 const TREND_STATUS = {rising: 'Rising', saturating: 'Saturating', fading: 'Fading', dead: 'Dead for new games', stable: 'Stable', too_few: 'Too few to call'};
 const TREND_FILTERS = [['all', 'All'], ['rising', 'Rising'], ['saturating', 'Saturating'], ['fading', 'Fading'], ['dead', 'Avoid']];
 const FRESH_DAYS = 30, FRESH_PLAYERS = 500, GAP_DAYS = 2;
@@ -37,6 +46,8 @@ const state = {...DEFAULTS};
 let data, peakHistory, backtest, modelReport, sortKey = null, direction = -1, expanded = null;
 // undefined until the first fetch finishes, null if trends.json is missing.
 let trends, trendFilter = 'all';
+// The same: undefined while loading, null if picks.json is missing.
+let picks, showRejected = false, showAllCandidates = false;
 let dateIndex = new Map();
 
 const lenses = {
@@ -101,7 +112,71 @@ function storageSet(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
 }
 
-const stars = new Set(storageGet('stars', []));
+/* A saved list is read back as a list only: anything else (a hand edit, an old format) counts as
+   empty rather than stopping the page. */
+const storedList = key => { const saved = storageGet(key, []); return Array.isArray(saved) ? saved : []; };
+const stars = new Set(storedList('stars'));
+/* Games the reader ticked to hide. They leave the game tables (the Watchlist and both Early picks
+   tables) until Show hidden is on. Kept in this browser only, like stars; the demo keeps its own
+   list so its fictional ids never count on the real site. */
+const HIDDEN_KEY = demo ? 'hidden-games-demo' : 'hidden-games';
+const hidden = new Set(storedList(HIDDEN_KEY).map(String));
+let showHidden = false;
+const isHidden = id => hidden.has(String(id));
+const HIDE_TIP = 'Hide this game from the game tables. Saved in this browser only.';
+function hideCell(id, name) {
+  const td = element('td', 'hide-col');
+  const label = element('label', 'hide-label');
+  const box = element('input');
+  box.type = 'checkbox';
+  box.checked = isHidden(id);
+  box.dataset.hideId = String(id);
+  box.setAttribute('aria-label', `Hide ${name || 'this game'}`);
+  label.title = box.checked ? 'Hidden. Untick to show this game again. Saved in this browser only.' : HIDE_TIP;
+  box.addEventListener('change', () => setHidden(id, box.checked, td.closest('[data-hide-scope]')));
+  label.append(box);
+  td.append(label);
+  // The box sits inside clickable rows: a click on it must not open the row's details.
+  td.addEventListener('click', event => event.stopPropagation());
+  return td;
+}
+function setHidden(id, on, scope) {
+  // Keyboard focus stays on this box if its row stays, else moves to the next row's box (or the
+  // one before), else to Show hidden, so keyboard users are not sent back to the top.
+  const boxes = scope ? [...scope.querySelectorAll('[data-hide-id]')] : [];
+  const at = boxes.findIndex(input => input.dataset.hideId === String(id));
+  const near = [boxes[at], boxes[at + 1], boxes[at - 1]].filter(Boolean).map(input => input.dataset.hideId);
+  if (on) hidden.add(String(id)); else hidden.delete(String(id));
+  storageSet(HIDDEN_KEY, [...hidden]);
+  refreshAll();
+  if (!scope) return;
+  const after = [...scope.querySelectorAll('[data-hide-id]')];
+  const target = near.map(hideId => after.find(input => input.dataset.hideId === hideId)).find(Boolean)
+    ?? scope.closest('.view')?.querySelector('.hidden-controls:not([hidden]) .show-hidden');
+  target?.focus();
+}
+function refreshAll() {
+  if (data) render();
+  renderPicks();
+  renderHiddenControls();
+}
+/* Hidden games the site still lists. An id saved for a game no longer tracked is kept, in case it
+   returns, but not counted. */
+function hiddenCount() {
+  const ids = new Set([...(data?.games ?? []), ...(Array.isArray(picks?.checked) ? picks.checked : []),
+    ...(Array.isArray(picks?.candidates) ? picks.candidates : [])].map(game => String(game.game_id)));
+  return [...hidden].filter(id => ids.has(id)).length;
+}
+function renderHiddenControls() {
+  const count = hiddenCount();
+  $$('.hidden-controls').forEach(box => {
+    box.hidden = !count && !showHidden;
+    box.querySelector('.hidden-count').textContent = `${format.format(count)} hidden`;
+    const toggle = box.querySelector('.show-hidden');
+    toggle.checked = showHidden;
+    box.querySelector('.unhide-all').disabled = !hidden.size;
+  });
+}
 const metricCell = key => ({
   render(td, game) {
     const metric = key === 'last' ? game.since_last : game.windows[key];
@@ -234,7 +309,8 @@ function compare(a, b) {
 }
 const sortDirection = () => sortKey ? direction : lenses[state.lens].dir ?? -1;
 
-function matches(game) {
+function matches(game, withHidden = showHidden) {
+  if (!withHidden && isHidden(game.game_id)) return false;
   if (game.frozen && !state.frozen) return false;
   const age = game.released_days;
   if (state.released === 'older' && !(age != null && age > 365)) return false;
@@ -258,8 +334,11 @@ function selection() {
   const pending = Boolean(lens.window) && !data.games.some(g => g.windows[lens.window] != null);
   // A name search looks through every game, so a game outside this view is still found.
   const searching = Boolean(state.q.trim());
-  const rows = (pending || searching ? data.games : data.games.filter(lens.test)).filter(matches).sort(compare);
-  return {rows, pending};
+  const pool = pending || searching ? data.games : data.games.filter(lens.test);
+  const rows = pool.filter(game => matches(game)).sort(compare);
+  // Hidden games that would be shown with Show hidden on, so an empty table can say why.
+  const hiddenMatches = showHidden ? 0 : pool.filter(game => isHidden(game.game_id) && matches(game, true)).length;
+  return {rows, pending, hiddenMatches};
 }
 
 function scoreCell(td, game) {
@@ -332,6 +411,7 @@ function reasons(game) {
 function headers() {
   const row = $('#headers');
   row.replaceChildren();
+  row.append(hideHeader());
   const rank = element('th', 'rank', '#'); rank.scope = 'col'; row.append(rank);
   const title = element('th', 'title-col'); title.scope = 'col'; title.append(sortButton('GAME', 'name', 1)); row.append(title);
   columns.filter(c => visible.has(c.id)).forEach(column => {
@@ -361,8 +441,15 @@ function sortButton(label, key, first) {
   });
   return button;
 }
+function hideHeader() {
+  const th = element('th', 'hide-col', 'HIDE');
+  th.scope = 'col';
+  th.title = 'Tick a game to hide it from the game tables. Saved in this browser only.';
+  return th;
+}
 function gameRow(game, index, pending, span) {
-  const tr = element('tr', 'game-row');
+  const tr = element('tr', `game-row${isHidden(game.game_id) ? ' is-hidden' : ''}`);
+  tr.append(hideCell(game.game_id, game.name));
   const rankCell = element('td', 'rank');
   const star = element('button', `star${stars.has(game.game_id) ? ' on' : ''}`, stars.has(game.game_id) ? '★' : '☆');
   star.setAttribute('aria-label', `Star ${game.name}`);
@@ -541,17 +628,19 @@ function render() {
   $('#status-dot').classList.toggle('stale', stale);
   $('#freshness').textContent = demo ? 'Design preview · sample games' : !data.latest_snapshot ? 'Awaiting first collection' : stale ? 'Collection is overdue' : 'Tracking player counts';
   $('#updated').textContent = data.latest_snapshot ? `Last snapshot ${new Date(data.latest_snapshot).toLocaleString()}` : 'Snapshots every ~15 minutes';
-  const {rows, pending} = selection();
+  const {rows, pending, hiddenMatches} = selection();
   const shown = rows.slice(0, state.limit);
   $('#result-count').textContent = `${format.format(shown.length)} of ${format.format(rows.length)} games${pending ? ' · awaiting peakHistory' : ''}`;
   notices(pending);
+  renderHiddenControls();
   headers();
-  const span = 2 + columns.filter(c => visible.has(c.id)).length;
+  // The hide box, rank and game columns, then the chosen columns.
+  const span = 3 + columns.filter(c => visible.has(c.id)).length;
   const tbody = $('#rows');
   tbody.replaceChildren();
   if (!shown.length) {
     const tr = element('tr');
-    const td = element('td', 'empty', state.starred && !stars.size ? 'Nothing starred yet. Star a game to keep it here.' : state.q.trim() ? `No tracked game matches "${state.q.trim()}" with these filters. If it is new, it may not have been found yet; Reset filters to check.` : 'No games match these filters. Try a wider period or fewer filters.');
+    const td = element('td', 'empty', hiddenMatches ? `Every match is hidden. Tick "Show hidden" to see ${hiddenMatches === 1 ? 'it' : 'them'}.` : state.starred && !stars.size ? 'Nothing starred yet. Star a game to keep it here.' : state.q.trim() ? `No tracked game matches "${state.q.trim()}" with these filters. If it is new, it may not have been found yet; Reset filters to check.` : 'No games match these filters. Try a wider period or fewer filters.');
     td.colSpan = span; tr.append(td); tbody.append(tr);
   }
   shown.forEach((game, index) => tbody.append(...gameRow(game, index, pending, span)));
@@ -566,6 +655,11 @@ function notices(pending) {
   const stale = data.latest_snapshot && (Date.now() - Date.parse(data.latest_snapshot)) / 60000 > data.stale_minutes;
   if (stale && !demo) list.push(`The newest snapshot is ${Math.round((Date.now() - Date.parse(data.latest_snapshot)) / 3600000)} hours old, so counts may be outdated. Collection runs on a schedule that GitHub does not always keep.`);
   if (state.q.trim()) list.push('Searching every tracked game, not just this view.');
+  if (state.q.trim() && !showHidden) {
+    const term = state.q.trim().toLocaleLowerCase();
+    const left = data.games.filter(g => isHidden(g.game_id) && (g.name.toLocaleLowerCase().includes(term) || (g.creator ?? '').toLocaleLowerCase().includes(term))).length;
+    if (left) list.push(`${format.format(left)} hidden ${plural(left, 'game')} ${left === 1 ? 'matches' : 'match'} but ${left === 1 ? 'is' : 'are'} left out. Tick "Show hidden" to see ${left === 1 ? 'it' : 'them'}.`);
+  }
   const frozen = data.games.filter(g => g.frozen).length;
   if (frozen && !state.frozen) list.push(`${format.format(frozen)} ${plural(frozen, 'game')} with a frozen count, usually taken down, are hidden. Tick "Show frozen counts" to see them.`);
   if (!peakHistory && !demo) list.push('Daily peakHistory is unavailable, so period changes and trend charts are blank.');
@@ -713,11 +807,13 @@ function showView() {
   $$('[data-view]').forEach(button => { const on = button.dataset.view === state.view; button.classList.toggle('active', on); button.setAttribute('aria-pressed', String(on)); });
   $('#view-watchlist').hidden = state.view !== 'watchlist';
   $('#view-trends').hidden = state.view !== 'trends';
+  $('#view-picks').hidden = state.view !== 'picks';
 }
 function setView(view) {
   state.view = view;
   showView();
   if (view === 'trends') renderTrends();
+  if (view === 'picks') renderPicks();
   saveUrl();
 }
 /* Trend dates are whole UTC days, so they are read as UTC midnight and shown in UTC. */
@@ -838,7 +934,8 @@ function moreRow(body, span, total, limit, open, toggle, noun) {
   const tr = element('tr'), td = element('td', 'more-cell');
   td.colSpan = span;
   const button = element('button', 'quiet small', open ? `Show fewer ${noun}` : `Show ${format.format(total - limit)} more ${noun}`);
-  button.addEventListener('click', toggle);
+  // The toggle rebuilds the table, so focus moves to the new button rather than the page top.
+  button.addEventListener('click', () => { toggle(); body.querySelector('.more-cell button')?.focus(); });
   td.append(button); tr.append(td); body.append(tr);
 }
 /* Hits need a week to prove themselves, so they cover an earlier window than the 14 days of new games. */
@@ -943,6 +1040,240 @@ function searchLists() {
   if (!gaps.children.length) gaps.append(element('li', 'empty-item', empty));
 }
 
+/* Early picks: a hand-checked list and the young games it has not checked, judged on day two. */
+async function loadPicks() {
+  try { picks = await fetchJson(demo ? 'demo-picks.json' : 'picks.json'); } catch { picks = picks ?? null; }
+  renderPicks();
+}
+const pickNumber = n => n == null ? '—' : format.format(n);
+function agoText(days) {
+  if (days < 1 / 24) return 'just now';
+  if (days < 1) { const hours = Math.round(days * 24); return `${hours} ${plural(hours, 'hour')} ago`; }
+  const whole = Math.floor(days);
+  return `${format.format(whole)} ${plural(whole, 'day')} ago`;
+}
+const ratioText = ratio => `${ratio.toFixed(2).replace(/0$/, '')}×`;
+function gateLabel(row) {
+  if (row.gate === 'passed_strong') return `Passed (${picks?.rule?.strong_ratio ?? 2}×)`;
+  if (row.gate === 'failed') return row.day_two_missing ? 'Dropped on day 2' : 'Grew too little';
+  return GATES[row.gate] ?? '—';
+}
+function renderPicks() {
+  renderHiddenControls();
+  const checked = Array.isArray(picks?.checked) ? picks.checked : [];
+  const candidates = Array.isArray(picks?.candidates) ? picks.candidates : [];
+  const ready = Boolean(checked.length || candidates.length);
+  $('#picks-body').hidden = !ready;
+  $('#picks-empty').hidden = ready;
+  if (!ready) {
+    $('#picks-empty').textContent = picks === undefined ? 'Loading early picks…' : 'Early picks start after the next collection run.';
+    return;
+  }
+  const checkedAt = picks.checked_at ? new Date(picks.checked_at) : null;
+  const known = checkedAt && !Number.isNaN(checkedAt.getTime());
+  const age = known ? Math.max(0, (Date.now() - checkedAt.getTime()) / DAY) : null;
+  const stale = checked.length > 0 && (age == null || age > STALE_DAYS);
+  $('#picks-subtitle').textContent = demo ? 'Design preview · fictional games.'
+    : !checked.length ? 'No hand-checked list yet. The new early games below update on every run.'
+    : known ? `Checked by hand ${agoText(age)} (${checkedAt.toLocaleString()}). The new early games update on every run.`
+    : 'Checked by hand, but the list has no check date. The new early games update on every run.';
+  const staleNote = $('#checked-stale');
+  staleNote.hidden = !stale || demo;
+  staleNote.textContent = age == null ? 'This list has no check date, so its calls may be out of date. Check each game again before acting on it.'
+    : `This list is ${format.format(Math.floor(age))} ${plural(Math.floor(age), 'day')} old. Its calls are out of date: check each game again before acting on it.`;
+  const counts = picks.counts ?? {};
+  [['#tile-port', counts.port], ['#tile-decide', counts.decide], ['#tile-new', counts.candidates], ['#tile-passed', counts.candidates_passed]].forEach(([selector, value]) => {
+    $(selector).textContent = value == null ? '—' : format.format(value);
+  });
+  // The checked tiles fade, and say so, once the list is out of date.
+  [['#tile-port', 'Checked and worth building now'], ['#tile-decide', 'Checked, waiting on one more day']].forEach(([selector, note]) => {
+    const tile = $(selector).closest('.tile');
+    tile.classList.toggle('stale-tile', stale && !demo);
+    tile.querySelector('small').textContent = stale && !demo ? (age == null ? 'From a list with no check date' : `From a list ${format.format(Math.floor(age))} ${plural(Math.floor(age), 'day')} old`) : note;
+  });
+  const rule = picks.rule ?? {};
+  $('#tile-new-note').textContent = `Not checked yet, ${pickNumber(rule.min_players ?? 150)} to ${pickNumber(rule.max_players ?? 6000)} players`;
+  $('#tile-passed-note').textContent = `New games at ${pickNumber(rule.shortlist_players ?? 1000)}+ that grew at least ${rule.pass_ratio ?? 1.25}× on day 2`;
+  // Said once: the hand-written note usually says it already.
+  $('#checked-note').textContent = picks.note || 'Each game was checked by hand. Calls go stale within days, so check a game again before acting on it.';
+  checkedTable(checked);
+  candidateTable(candidates);
+  const shortlist = pickNumber(rule.shortlist_players ?? 1000);
+  $('#candidates-note').textContent = `Young games the list above has not checked: released in the past ${rule.early_released_days ?? 14} days, or tracked ${rule.early_tracked_days ?? 7} days or less and released in the past ${rule.early_max_released_days ?? 60} days (or with no known release date). The rule: take a game's best player count on the first UTC day it is seen (day 1). With ${shortlist} or more, it passes when the next full day (day 2) reaches at least ${rule.pass_ratio ?? 1.25}× day 1, and ${rule.strong_ratio ?? 2}× is a strong pass. Games under ${shortlist} on day 1 were not part of the test. A day with fewer than ${rule.min_readings ?? 12} readings gives no verdict, since a best of a few readings is not fair against a best of many. Games found in a bulk scan come after real launches with the same result. Title scores are added by hand when a game is checked.`;
+  $('#picks-note').textContent = `Fortnite title matches count islands whose title has every main word of the game's title. A match only says the idea's words are taken. It does not check how the island plays or how many people play it.${picks.generated_at ? ` Updated ${new Date(picks.generated_at).toLocaleString()}.` : ''}`;
+}
+function pickGame(row, badges) {
+  const td = element('td');
+  const box = element('div', 'pick-game');
+  const link = gameLink(row.game_id, row.name || row.title || 'Unnamed game');
+  if (link.tagName === 'A') link.title = row.title && row.name && row.title !== row.name ? `Checked as "${row.title}"` : row.name || '';
+  box.append(link);
+  const tags = element('div', 'badges');
+  badges.forEach(([text, kind, tip]) => { const badge = element('span', `badge ${kind}`, text); if (tip) badge.title = tip; tags.append(badge); });
+  if (row.bulk) { const badge = element('span', 'badge', 'FOUND IN A BULK SCAN'); badge.title = 'First seen during a wide scan of the platform\'s lists, so its first day here may not be its real first day.'; tags.append(badge); }
+  if (tags.children.length) box.append(tags);
+  td.append(box);
+  return td;
+}
+function gateText(row) {
+  const label = gateLabel(row);
+  if (row.ratio != null) return `${label} · ${ratioText(row.ratio)}`;
+  if (row.ratio_so_far != null) return `${label} · ${ratioText(row.ratio_so_far)} so far`;
+  return label;
+}
+const readingsText = count => count == null ? '' : ` from ${format.format(count)} ${plural(count, 'reading')}`;
+function dayTitle(row) {
+  if (!row.first_day) return 'No first sighting on record.';
+  const second = daysBefore(row.first_day, -1);
+  const one = row.day_one == null ? 'no reading' : `best ${format.format(row.day_one)}${row.day_one_so_far ? ' so far' : ''}${readingsText(row.day_one_readings)}`;
+  const missing = row.unlisted ? 'no reading. The game is not in the index, so the tracker may have missed its reads; no verdict' : 'no reading, so it fell under the collection floor';
+  const two = row.day_two != null ? `best ${format.format(row.day_two)}${readingsText(row.day_two_readings)}` : row.day_two_missing ? missing : row.day_two_so_far != null ? `best ${format.format(row.day_two_so_far)} so far` : 'not started yet';
+  const thin = row.gate === 'thin' ? ` Each day needs at least ${picks?.rule?.min_readings ?? 12} readings before the two are compared.` : '';
+  return `Day 1 (${dayText(row.first_day)}, UTC): ${one}. Day 2 (${dayText(second)}): ${two}.${thin}`;
+}
+function dayTwoText(row) {
+  if (row.day_two != null) return format.format(row.day_two);
+  if (row.day_two_missing) return 'No reading';
+  if (row.day_two_so_far != null) return `${format.format(row.day_two_so_far)} so far`;
+  return 'Not yet';
+}
+function gateChip(row) {
+  const chip = element('span', `gate-chip ${row.gate ?? 'none'}`, gateLabel(row));
+  chip.title = dayTitle(row);
+  return chip;
+}
+function groupRow(body, span, label, count, extra) {
+  const tr = element('tr', 'group-row');
+  const td = element('td');
+  td.colSpan = span;
+  td.append(element('strong', '', label), element('span', 'muted', `· ${format.format(count)} ${plural(count, 'game')}`));
+  if (extra) td.append(extra);
+  tr.append(td);
+  body.append(tr);
+}
+function emptyRow(body, span, text) {
+  const tr = element('tr'), td = element('td', 'empty', text);
+  td.colSpan = span; tr.append(td); body.append(tr);
+}
+function checkedTable(rows) {
+  const span = 8;
+  const body = $('#checked-rows');
+  body.replaceChildren();
+  const visibleRows = rows.filter(row => showHidden || !isHidden(row.game_id));
+  if (!visibleRows.length) { emptyRow(body, span, rows.length ? 'Every checked game is hidden. Tick "Show hidden" to see them.' : 'No hand-checked games yet.'); return; }
+  const known = new Set(CALL_GROUPS.map(([call]) => call));
+  const groups = [...CALL_GROUPS, ...[...new Set(visibleRows.map(row => row.call).filter(call => !known.has(call)))].map(call => [call, call ? String(call) : 'Other'])];
+  groups.forEach(([call, label]) => {
+    const members = visibleRows.filter(row => row.call === call);
+    if (!members.length) return;
+    let extra = null;
+    if (call === 'rejected') {
+      extra = element('button', 'quiet small', showRejected ? 'Hide rejected' : `Show ${format.format(members.length)} rejected`);
+      extra.dataset.toggleRejected = '';
+      extra.setAttribute('aria-expanded', String(showRejected));
+      extra.addEventListener('click', () => {
+        showRejected = !showRejected;
+        checkedTable(picks?.checked ?? []);
+        body.querySelector('[data-toggle-rejected]')?.focus();  // The rebuild replaced the button.
+      });
+    }
+    groupRow(body, span, label, members.length, extra);
+    if (call === 'rejected' && !showRejected) return;
+    members.forEach(row => body.append(checkedRow(row)));
+  });
+}
+function checkedRow(row) {
+  const tr = element('tr', isHidden(row.game_id) ? 'is-hidden' : '');
+  tr.append(hideCell(row.game_id, row.name || row.title));
+  const badges = [];
+  if (row.not_tracked) badges.push(['NOT TRACKED NOW', 'warn', 'The tracker no longer sees this game, often because it fell under the collection floor or was taken down.']);
+  if (row.frozen) badges.push(['FROZEN COUNT', 'warn', 'The same count for days, which usually means the game was taken down.']);
+  tr.append(pickGame(row, badges));
+  const players = element('td', 'num');
+  if (row.players == null) {
+    players.append(element('span', 'muted', '—'));
+    if (row.checked_players != null) players.append(element('small', 'interval', `was ${format.format(row.checked_players)}`));
+  } else {
+    players.append(element('span', 'delta', format.format(row.players)));
+    if (row.change_pct != null) players.append(element('small', `interval ${tone(row.change_pct)}`, `${signed(row.change_pct, true)} since checked`));
+  }
+  if (row.checked_players != null) players.title = `${format.format(row.checked_players)} players when checked`;
+  tr.append(players);
+  const days = element('td', 'num');
+  if (row.day_one == null) days.append(element('span', 'muted', '—'));
+  else days.append(element('span', 'delta', `${format.format(row.day_one)} → ${dayTwoText(row)}`), element('small', `interval gate-text ${row.gate ?? ''}`, gateText(row)));
+  days.title = dayTitle(row);
+  tr.append(days);
+  tr.append(element('td', row.released_days == null ? 'muted' : '', ageText(row.released_days)));
+  tr.append(element('td', 'num', row.title_score == null ? '—' : `${row.title_score}/10`));
+  const fortnite = element('td');
+  const status = String(row.fortnite_status ?? '').toUpperCase();
+  if (status) {
+    const [label, meaning] = FORTNITE_STATUS[status] ?? [status, ''];
+    const chip = element('span', `status-chip fn-${status.toLowerCase().replace(/[^a-z_-]/g, '')}`, label);
+    if (meaning) chip.title = meaning;
+    fortnite.append(chip);
+  }
+  if (row.fortnite_best) { const text = element('p', 'pick-text', row.fortnite_best); text.title = row.fortnite_best; fortnite.append(text); }
+  if (!fortnite.children.length) fortnite.append(element('span', 'muted', '—'));
+  tr.append(fortnite);
+  const why = element('td');
+  if (row.reason) { const text = element('p', 'pick-text wide', row.reason); text.title = row.reason; why.append(text); } else why.append(element('span', 'muted', '—'));
+  tr.append(why);
+  return tr;
+}
+function candidateTable(rows) {
+  const span = 9;
+  const body = $('#candidate-rows');
+  body.replaceChildren();
+  const visibleRows = rows.filter(row => showHidden || !isHidden(row.game_id));
+  if (!visibleRows.length) emptyRow(body, span, rows.length ? 'Every new early game here is hidden. Tick "Show hidden" to see them.' : 'No new early games right now.');
+  const shown = showAllCandidates ? visibleRows : visibleRows.slice(0, PICK_ROWS);
+  shown.forEach(row => body.append(candidateRow(row)));
+  moreRow(body, span, visibleRows.length, PICK_ROWS, showAllCandidates, () => { showAllCandidates = !showAllCandidates; candidateTable(picks?.candidates ?? []); }, 'games');
+  const cut = picks?.candidates_cut ?? 0;
+  $('#candidates-cut').hidden = !cut;
+  $('#candidates-cut').textContent = cut ? `${format.format(cut)} more early ${plural(cut, 'game')} are not listed. The list keeps the ${format.format(rows.length)} that rank best by the rule, then by players.` : '';
+}
+function candidateRow(row) {
+  const tr = element('tr', isHidden(row.game_id) ? 'is-hidden' : '');
+  tr.append(hideCell(row.game_id, row.name));
+  tr.append(pickGame(row, row.genre ? [[row.genre, 'tag-badge']] : []));
+  tr.append(element('td', 'num', pickNumber(row.players)));
+  const seen = element('td');
+  seen.append(element('span', '', dayText(row.first_day)));
+  if (row.days_tracked != null) seen.append(element('small', 'interval', row.days_tracked < 1 ? 'today' : `${row.days_tracked} ${plural(row.days_tracked, 'day')} ago`));
+  if (row.first_seen) seen.title = `First seen ${new Date(row.first_seen).toLocaleString()}`;
+  tr.append(seen);
+  const one = element('td', 'num');
+  one.append(element('span', row.day_one == null ? 'muted' : '', pickNumber(row.day_one)));
+  if (row.day_one_so_far) one.append(element('small', 'interval', 'so far'));
+  one.title = dayTitle(row);
+  tr.append(one);
+  const two = element('td', 'num');
+  two.append(element('span', row.day_two == null && row.day_two_so_far == null ? 'muted' : '', dayTwoText(row)));
+  const ratio = row.ratio ?? row.ratio_so_far;
+  if (ratio != null) two.append(element('small', `interval ${ratio >= 1 ? 'positive' : 'negative'}`, `${ratioText(ratio)} day 1${row.ratio == null ? ' so far' : ''}`));
+  two.title = dayTitle(row);
+  tr.append(two);
+  const gateCell = element('td');
+  gateCell.append(gateChip(row));
+  tr.append(gateCell);
+  tr.append(element('td', row.released_days == null ? 'muted' : '', ageText(row.released_days)));
+  const fortnite = element('td');
+  const found = row.fortnite;
+  if (!found) fortnite.append(element('span', 'muted', 'not checked yet'));
+  else if (found.count == null) { fortnite.append(element('span', 'muted', 'No title words')); fortnite.title = 'The title has no words left to match once tags and small words are removed.'; }
+  else {
+    fortnite.append(element('span', found.count ? 'delta' : 'muted', `${format.format(found.count)} ${plural(found.count, 'island')}`));
+    const words = (found.words ?? []).join(' + ');
+    fortnite.title = [`Fortnite islands whose title has all of: ${words}.`, found.examples?.length ? `For example: ${found.examples.join(' · ')}` : '', 'A title match only, not a check of how they play or how many people play them.'].filter(Boolean).join(' ');
+    if (found.examples?.length) fortnite.append(element('small', 'interval pick-example', found.examples[0]));
+  }
+  tr.append(fortnite);
+  return tr;
+}
+
 function saveUrl() {
   const next = new URLSearchParams();
   if (demo) next.set('demo', '1');
@@ -1017,6 +1348,14 @@ function controls() {
     setTimeout(() => { button.textContent = 'Copy link to this view'; }, 2000);
   });
   $('#export').addEventListener('click', exportCsv);
+  $$('.show-hidden').forEach(box => box.addEventListener('change', () => { showHidden = box.checked; refreshAll(); }));
+  $$('.unhide-all').forEach(button => button.addEventListener('click', () => {
+    const count = hiddenCount();
+    if (!hidden.size || !confirm(count ? `Show all ${format.format(count)} hidden ${plural(count, 'game')} again?` : 'Clear the list of hidden games?')) return;
+    hidden.clear();
+    storageSet(HIDDEN_KEY, []);
+    refreshAll();
+  }));
   $$('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
   TREND_FILTERS.forEach(([id, label]) => {
     const button = element('button', 'chip', label);
@@ -1084,7 +1423,7 @@ async function load() {
     if (!Array.isArray(next.games)) throw new Error('Invalid leaderboard response');
     const needsHistory = !peakHistory || peakHistory.latest_snapshot !== next.latest_snapshot;
     // The first trends fetch starts with the page; later ones follow each new collection.
-    if (data) loadTrends();
+    if (data) { loadTrends(); loadPicks(); }
     const firstData = !data;
     data = next;
     if (needsHistory) {
@@ -1120,4 +1459,5 @@ controls();
 showView();
 load();
 loadTrends();
+loadPicks();
 setInterval(load, 180000);

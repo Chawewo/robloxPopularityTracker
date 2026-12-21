@@ -36,7 +36,7 @@ GitHub scheduling is **best effort**, not gap-free: jobs can be delayed or dropp
 
 ## Data and signals
 
-- **Source:** one GET to the index's game list (`config.ENDPOINT`) with browser-style User-Agent and the index's Referer. Request timeout: 45 seconds, no retries. Counts reflect the index's cached observation, not exact real-time platform counts. Games the index has not listed are read directly from the platform; see [Finding games the index misses](#finding-games-rolimons-misses).
+- **Source:** one GET to the index's game list (`config.ENDPOINT`) with browser-style User-Agent and the index's Referer. Request timeout: 45 seconds, no retries. Counts reflect the index's cached observation, not exact real-time platform counts. Games the index has not listed are read directly from the platform; see [Finding games the index misses](#finding-games-the-index-misses).
 - **Storage:** `data/snapshots/YYYY-MM.csv` contains `timestamp,game_id,players`; only games at or above the collection floor are retained. At 40 MiB, a month rolls over into `YYYY-MM-002.csv`, etc., to stay below GitHub's file limit. Analysis streams only relevant months and retains observations for the last 24h plus tolerance in memory. `data/games.csv` tracks names, icons, and first observation. Metadata is rewritten only when changed. `data/collections.csv` marks completed snapshots, including zero-qualifier runs; orphan rows from interrupted writes are ignored and incomplete recent committed snapshots fail analysis.
 - **Current:** every game in the newest complete snapshot is listed. Those with at least 1,000 players count as having traction. A missing game is unknown, never a stale current count or a zero baseline.
 - **Growth:** nearest observed count to 1h, 6h, and 24h before the latest collection, within ±20 minutes. Ties use the earlier observation. `delta = current − baseline`; `pct = delta / max(baseline, 1) × 100`. JSON includes the actual matched baseline timestamp. No interpolation or missing-value imputation.
@@ -115,7 +115,7 @@ Search looks through every tracked game, whichever view is open. **Top Trending*
 
 ## Trends tab
 
-The dashboard has two tabs. **Watchlist** is the game list. **Trends** shows which title keywords are catching on, built by `trends.py` and `search_demand.py` into `dashboard/trends.json` on every run.
+The dashboard has three tabs. **Watchlist** is the game list. **Early picks** is described below. **Trends** shows which title keywords are catching on, built by `trends.py` and `search_demand.py` into `dashboard/trends.json` on every run.
 
 - **Keywords come from each game's title as it was when first seen.** Winners add tags such as [UPD 2] after they succeed, which made tags look like a cause in earlier analysis. Words and title templates such as "Build a ___", "___ For Animals" and "Verb a/an ___" both count. A word is shown as most of its titles spelled it ("Zombies", not the stem "zomby"), and each keyword and alert carries the text to type into the Watchlist search to find its games, except "Verb a/an ___", which no single phrase finds.
 - **Only launches count.** A game counts as new when it was first seen outside a bulk event (tracking starting, the floor dropping, the platform's lists or the wider scan being read for the first time) and, when its release date is known, within 60 days of it. An old game that merely crossed the floor or turned up on a list is not a launch.
@@ -125,6 +125,17 @@ The dashboard has two tabs. **Watchlist** is the game list. **Trends** shows whi
 - **Genre charts:** the platform's "trending in <genre>" lists are now kept in the chart history alongside Top Trending and Up-and-Coming.
 
 Most keywords help a game start big rather than keep growing: in the autumn data only Throw, Ragdoll and For Animals clearly did both. A keyword's value also fades as copies flood in: Egg went from 2.5 times the expected hits in September and October to below expected in November.
+
+## Early picks tab
+
+**Early picks** lists young games worth bringing to Fortnite. `picks.py` builds it into `dashboard/picks.json` on every run; a fault there never stops the watchlist.
+
+- **Checked games** come from `data/picks/curated.json`, a list written by hand after checking each game: a call (port this week, port if cheap, decide tomorrow, watch or rejected), a title score out of 10, the reason, and the best Fortnite copy found. Replace the file when a new check is done. Each entry shows players now and the change since it was checked. A game the tracker no longer sees stays, marked as not tracked. Calls go stale within days.
+- **New early games** are games not in that list with 150 to 6,000 players now, released in the past 14 days, or tracked 7 days or less and released in the past 60 days (or with no known release date). An older game first seen this week only crossed the floor or turned up in a scan, so it is left out. At most 150 are listed.
+- **The day-two rule**, from a study of past games: take a game's best player count on the first UTC day the tracker sees it (day 1). With 1,000 or more, it passes when the next full day (day 2) reaches 1.25 times day 1, and doubling is a strong pass. Games under 1,000 on day 1 were outside the test; those that doubled are marked "Small, doubled". Until day 2 is over the table shows its best so far. A day with fewer than 12 completed collections gives no verdict ("Too few readings"), since a best of one reading is not fair against a best of a hundred; collection ran only 1-4 times a day from Nov 23 to Dec 15. A missing day 2 means a game in the index fell under the floor ("Dropped on day 2"), but a game only the platform's lists report may just have had its read missed, so it gets no verdict ("No day 2 reading"). A first sighting during a known bulk scan is marked and listed after real launches with the same result, since its first day here may not be its real first day.
+- **Fortnite title matches** count Fortnite islands whose title has every main word of the game's title (tags, emoji, small words and words such as UPD or NEW removed). This is a title match only, not a check of how the island plays or how many people play it. The island list is downloaded at most once every 6 hours, and only when a game has no result yet; that download also redoes results more than a day old. Results are kept in `data/picks/fortnite_matches.json` and the last download time in `data/picks/fortnite_state.json`.
+
+The Watchlist and both Early picks tables have a tick box on the left of each game. Ticking it hides that game in all three tables at once (Trends and search suggestions still show it). Hidden games are saved in the browser, not on the site, so they stay hidden only on that browser. **Show hidden** brings them back dimmed, and **Unhide all** clears the list. Export CSV and title search leave hidden games out unless Show hidden is on.
 
 ## The platform's release rules
 

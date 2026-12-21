@@ -10,6 +10,7 @@ import backtest
 import charts
 import clones
 import config
+import picks
 import search_demand
 import trends
 from collect import atomic_write, read_csv, utc_text
@@ -431,6 +432,11 @@ def main():
         atomic_write(config.TRENDS_OUTPUT, json.dumps(trend_report(), ensure_ascii=False, separators=(",", ":")) + "\n")
     except Exception as error:  # Deliberately broad, as in enrich.py.
         print(f"trends skipped: {type(error).__name__}: {error}")
+    try:
+        report = picks.build(config.DATA_DIR, datetime.now(timezone.utc), result["games"])
+        atomic_write(config.PICKS_OUTPUT, json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n")
+    except Exception as error:  # Deliberately broad: the Early picks tab must never stop the watchlist.
+        print(f"picks skipped: {type(error).__name__}: {error}")
     print(f"Analyzed {result['eligible_count']} eligible games; {result['history_hours']}h history")
 
 

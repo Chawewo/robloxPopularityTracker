@@ -9,6 +9,7 @@ HISTORY_OUTPUT = ROOT / "dashboard" / "history.json"
 BACKTEST_OUTPUT = ROOT / "dashboard" / "backtest.json"
 MODEL_OUTPUT = ROOT / "dashboard" / "model.json"
 TRENDS_OUTPUT = ROOT / "dashboard" / "trends.json"
+PICKS_OUTPUT = ROOT / "dashboard" / "picks.json"
 STATUS_OUTPUT = ROOT / "dashboard" / "status.json"
 ENDPOINT = "https://api.rolimons.com/games/v1/gamelist"
 MIN_PLAYERS = 1_000  # "Traction" floor; the dashboard's player filter can go down to COLLECT_FLOOR.
