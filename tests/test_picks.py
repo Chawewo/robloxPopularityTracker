@@ -170,7 +170,7 @@ class TitleMatchTests(unittest.TestCase):
 class FetchTests(Fixture):
     def setUp(self):
         super().setUp()
-        self.calls = 0
+        self.calls, self.new = 0, None
         self.catalog = [["1", "Drop Eggs to the Core", "a"], ["2", "Feed Animal Farm", "b"], ["3", "Drop Egg Core 2", "c"]]
         self.peaks("1", {"2026-12-19": 1200, "2026-12-20": 2600}, today=2000)
         self.peaks("2", {"2026-12-19": 400, "2026-12-20": 500}, today=450)
@@ -179,8 +179,12 @@ class FetchTests(Fixture):
                       game("2", 450, "2026-12-19T10:00:00Z", name="Feed Animals")]
 
     def fetch(self, url, timeout):
-        self.calls += 1
         self.assertEqual(timeout, picks.CATALOG_TIMEOUT)
+        if url != picks.CATALOG_URL:
+            if self.new is None:
+                raise OSError("offline")
+            return self.new.encode()
+        self.calls += 1
         return json.dumps(self.catalog).encode()
 
     def test_downloads_once_and_stores_matches(self):
@@ -197,6 +201,15 @@ class FetchTests(Fixture):
         # Every candidate has a result, so a later run downloads nothing, even after 6 hours.
         self.build(self.games, fetch=self.fetch, now=NOW + timedelta(hours=7))
         self.assertEqual(self.calls, 1)
+
+    def test_new_islands_join_the_catalog(self):
+        self.new = ("first_seen,code,title,creator\n2026-12-20T10:00:00Z,9,Feed Animals Fast,x\n"
+                    "2026-12-19T10:00:00Z,2,Feed Animal Farm,b\nbad,8,Feed Animals Bad,x\n")
+        rows = {row["game_id"]: row["fortnite"] for row in self.build(self.games, fetch=self.fetch)["candidates"]}
+        self.assertEqual(rows["2"]["count"], 2)  # One new, and one in both lists counted once.
+        self.assertEqual(rows["2"]["examples"], ["Feed Animals Fast", "Feed Animal Farm"])
+        self.assertEqual(rows["2"]["newest"], "2026-12-20T10:00:00Z")
+        self.assertIsNone(rows["1"]["newest"])  # Only older islands match.
 
     def test_six_hour_gate_for_a_new_candidate(self):
         self.build(self.games[:1], fetch=self.fetch)
@@ -219,7 +232,7 @@ class FetchTests(Fixture):
         self.build(self.games[:1], fetch=self.fetch)
 
         def broken(url, timeout):
-            self.calls += 1
+            self.calls += url == picks.CATALOG_URL
             raise OSError("offline")
 
         report = self.build(self.games, fetch=broken, now=NOW + timedelta(hours=7))
@@ -375,6 +388,72 @@ class CandidateTests(Fixture):
         games = [game("bulk", 5000, "2026-12-16T03:00:00Z"), game("launch", 400, "2026-12-17T03:00:00Z")]
         order = [(row["game_id"], row["gate"]) for row in self.build(games)["candidates"]]
         self.assertEqual(order, [("launch", "passed"), ("bulk", "passed")])  # Same gate: the launch first.
+
+
+class ClimbingTests(Fixture):
+    """Readings every 30 minutes in the last three hours and the same hours a day earlier."""
+
+    def snapshots(self, series, skip=()):
+        end = datetime(2026, 12, 21, 5, 45, tzinfo=timezone.utc)
+        rows, stamps = [], []
+        for slot in (1, 0):
+            for step in range(5, -1, -1):
+                stamp = (end - timedelta(days=slot, minutes=30 * step)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                stamps.append(stamp)
+                rows += [dict(timestamp=stamp, game_id=game_id, players=pair[1 - slot]) for game_id, pair in series.items()
+                         if (game_id, slot, step) not in skip]
+        atomic_write(self.root / "collections.csv", csv_text(["timestamp", "games"], [dict(timestamp=stamp, games=1) for stamp in stamps]))
+        atomic_write(self.root / "snapshots" / "2026-12-002.csv", csv_text(["timestamp", "game_id", "players"], rows))
+        return stamps
+
+    def test_same_hour_averages(self):
+        self.save()
+        skip = {("thin", 1, step) for step in range(3)}
+        stamps = self.snapshots({"up": (400, 1000), "thin": (400, 1000)}, skip)
+        self.assertEqual(picks.same_hour(self.root, NOW, set(stamps)), {"up": (1000, 400)})  # Three readings are too few.
+        self.assertEqual(picks.same_hour(self.root, NOW, set()), {})
+        # A collection that never finished does not count.
+        self.assertEqual(picks.same_hour(self.root, NOW, set(stamps[:6] + stamps[9:])), {})
+
+    def test_climbing_list(self):
+        values = {"fast": (500, 1500), "rejected": (400, 800), "flat": (1000, 1100), "old": (500, 1500),
+                  "small": (100, 400), "big": (6000, 12000), "frozen": (500, 1500), "unknown": (500, 1000)}
+        self.save(dict(checked_at="2026-12-20T22:00:00Z", entries=[dict(game_id="rejected", call="rejected", title="R", checked_players=400)]))
+        self.snapshots(values)
+        ages = dict(old=61, unknown=None)
+        games = [game(game_id, pair[1], "2026-12-18T10:00:00Z", age=ages.get(game_id, 5), frozen=game_id == "frozen")
+                 for game_id, pair in values.items()]
+        report = self.build(games)
+        self.assertEqual([(row["game_id"], row["growth"], row["call"]) for row in report["climbing"]],
+                         [("fast", 3.0, None), ("rejected", 2.0, "rejected"), ("unknown", 2.0, None)])
+        self.assertEqual(report["counts"]["climbing"], 3)
+        self.assertEqual(report["checked"][0]["growth"], 2.0)
+
+
+class ScorecardTests(Fixture):
+    def test_log_keeps_old_calls_and_adds_nothing_twice(self):
+        self.save()
+        entries = [dict(game_id="1", call="port", title="One, Two", checked_players=100), dict(game_id="2", call="odd")]
+        climbing = [dict(game_id="3", name="Three", players=900, growth=2.0)]
+        rows = picks.update_log(self.root, NOW, "2026-12-20T22:00:00Z", entries, climbing)
+        self.assertEqual([(row["game_id"], row["kind"], row["players"]) for row in rows], [("1", "port", "100"), ("3", "climbing", "900")])
+        path = self.root / "picks" / "log.csv"
+        before = path.read_bytes()
+        later = NOW + timedelta(hours=1)
+        self.assertEqual(picks.update_log(self.root, later, "2026-12-20T22:00:00Z", entries, climbing), rows)
+        self.assertEqual(path.read_bytes(), before)
+        # A new check with another call is a new row, and the old one stays.
+        rows = picks.update_log(self.root, later, "2026-12-21T05:00:00Z", [dict(game_id="1", call="rejected", title="One, Two")], [])
+        self.assertEqual([row["kind"] for row in rows], ["port", "climbing", "rejected"])
+        self.assertEqual(rows[-1]["players"], "")
+
+    def test_grades_only_finished_days_after_the_log(self):
+        log = lambda game_id, day, kind="port", players="100": dict(logged_at=f"{day}T10:00:00Z", game_id=game_id, kind=kind, name="", players=players, ratio="")
+        days = {"doubled": {"2026-12-17": 2500, "2026-12-18": 5000}, "flat": {"2026-12-17": 1000, "2026-12-18": 1000, "2026-12-21": 9000},
+                "gone": {"2026-12-17": 1000}}
+        rows = [log(game_id, "2026-12-17") for game_id in days] + [log("new", "2026-12-20")]
+        port = picks.scorecard(rows, lambda game_id: days.get(game_id, {}), "2026-12-21")[0]
+        self.assertEqual(port, dict(kind="port", logged=4, graded=3, grew=1, doubled=1, big=1, median=1.0))
 
 
 class OpenDayTests(unittest.TestCase):

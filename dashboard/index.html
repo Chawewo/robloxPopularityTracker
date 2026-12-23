@@ -7,8 +7,8 @@
   <meta name="description" content="Find emerging games through steady climbs, release dates, and backtested breakout signals.">
   <meta name="robots" content="noindex, nofollow">
   <title>Discovery Tracker</title>
-  <link rel="stylesheet" href="style.css?v=19">
-  <script src="app.js?v=19" defer></script>
+  <link rel="stylesheet" href="style.css?v=20">
+  <script src="app.js?v=20" defer></script>
 </head>
 <body>
   <main>
@@ -216,6 +216,7 @@
         <section class="trend-tiles" aria-label="Early picks summary">
           <div class="tile"><span>PORT THIS WEEK</span><strong id="tile-port" class="rise">—</strong><small>Checked and worth building now</small></div>
           <div class="tile"><span>DECIDE TOMORROW</span><strong id="tile-decide" class="amber">—</strong><small>Checked, waiting on one more day</small></div>
+          <div class="tile"><span>CLIMBING NOW</span><strong id="tile-climbing" class="rise">—</strong><small>Young games well up on yesterday</small></div>
           <div class="tile"><span>NEW EARLY GAMES</span><strong id="tile-new">—</strong><small id="tile-new-note">Not checked yet</small></div>
           <div class="tile"><span>PASSED DAY TWO</span><strong id="tile-passed" class="rise">—</strong><small id="tile-passed-note">New games that grew on day 2</small></div>
         </section>
@@ -233,6 +234,19 @@
             </table>
           </div>
         </section>
+        <section class="panel" aria-labelledby="climbing-title">
+          <div class="trend-head">
+            <h2 id="climbing-title">Climbing now</h2>
+            <p id="climbing-note"></p>
+          </div>
+          <div class="table-scroll" data-hide-scope>
+            <table class="trend-table picks-table">
+              <thead><tr><th scope="col" class="hide-col" title="Tick a game to hide it from the game tables. Saved in this browser only.">HIDE</th><th scope="col">GAME</th><th scope="col" class="num">PLAYERS NOW</th><th scope="col" class="num" title="Average over the last 3 hours against the same 3 hours yesterday.">VS SAME HOURS YESTERDAY</th><th scope="col" class="num">LIKES</th><th scope="col">RELEASED</th><th scope="col" title="Fortnite islands whose title has every main word of this title. A title match only: it does not check how the island plays or how many people play it.">FORTNITE TITLE MATCHES</th></tr></thead>
+              <tbody id="climbing-rows"></tbody>
+            </table>
+          </div>
+          <p id="climbing-cut" class="panel-note picks-cut" hidden></p>
+        </section>
         <section class="panel" aria-labelledby="candidates-title">
           <div class="trend-head">
             <h2 id="candidates-title">New early games (not checked yet)</h2>
@@ -245,6 +259,18 @@
             </table>
           </div>
           <p id="candidates-cut" class="panel-note picks-cut" hidden></p>
+        </section>
+        <section class="panel" aria-labelledby="score-title">
+          <div class="trend-head">
+            <h2 id="score-title">How past calls did</h2>
+            <p>Every call and every climbing game is logged the first time it appears, then its best later day is compared with its best on the day it was logged. Only finished days count. If rejected games grow as often as the ones to port, the calls need work.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="trend-table">
+              <thead><tr><th scope="col">CALL</th><th scope="col" class="num">GRADED</th><th scope="col" class="num">GREW 1.25×</th><th scope="col" class="num">DOUBLED</th><th scope="col" class="num">REACHED 5,000</th><th scope="col" class="num">TYPICAL CHANGE</th></tr></thead>
+              <tbody id="score-rows"></tbody>
+            </table>
+          </div>
         </section>
         <p id="picks-note" class="trend-note"></p>
       </div>

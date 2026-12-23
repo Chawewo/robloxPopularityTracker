@@ -66,6 +66,7 @@ table.trend-table{min-width:720px;text-align:left}table.trend-table th{height:au
 table th.hide-col,table td.hide-col{width:38px;padding-left:12px;padding-right:0;text-align:center}.hide-label{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;cursor:pointer}.hide-label input{width:16px;height:16px;margin:0;accent-color:var(--up);cursor:pointer}.hide-label input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 tr.is-hidden>td:not(.hide-col){opacity:.42}.hidden-controls{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;flex-wrap:wrap}.hidden-controls[hidden]{display:none}.hidden-controls .check{font-size:11px}.quiet:disabled{opacity:.45;cursor:not-allowed}
 /* Early picks view */
+@media(min-width:901px){#view-picks .trend-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .picks-bar{display:flex;justify-content:flex-end;min-height:0}.picks-bar:empty{display:none}
 table.picks-table{min-width:1080px}table.picks-table td{vertical-align:top}table.picks-table td.hide-col{vertical-align:top;padding-top:9px}
 table.trend-table .group-row td{background:var(--wash);color:var(--text);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:9px 14px}.group-row td .muted{margin-left:6px;font-weight:500}.group-row td .quiet{margin-left:14px;text-transform:none;letter-spacing:0;font-weight:600}

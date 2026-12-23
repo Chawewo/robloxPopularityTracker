@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
-API = 'https://api.github.com/repos/Chawewo/robloxPopularityTracker'
+API = 'https://api.github.com/repos/Chawewo/RTracker'
 GIT = r'C:\Program Files\Git\cmd\git.exe'
 
 
