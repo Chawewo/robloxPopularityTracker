@@ -80,3 +80,4 @@ table.trend-table tbody tr.group-row:hover{background:none}
 .tile.stale-tile strong{opacity:.45}.notice.stale-note{margin:0 0 14px;border-left-color:var(--amber);color:var(--text)}
 .pick-example{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.picks-cut{margin:12px 0 0}
 @media(max-width:600px){.picks-bar{justify-content:flex-start}}
+@media(min-width:901px){table:has(>#rows) :is(th,td):not(.rank,.hide-col){padding-left:11px;padding-right:11px}}

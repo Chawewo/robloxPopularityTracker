@@ -173,7 +173,7 @@ The dashboard compares the peak of the last 24 hours with the peak on the matchi
 
 - **Released is the date the the platform experience was created.** Some games sit private for months or reuse an old experience, so a game titled `[NEW]` can show a date years ago. A game also appears here only after reaching the collection floor.
 - **Visits per day** needs two daily samples, so it stays blank for the first day or two.
-- **Minutes per visit** is an estimate from average sampled players and visits per day (Little's law). Sampling leans towards the hours the collector runs, so use it to compare games rather than as an exact figure.
+- **Minutes per visit** is an estimate: player-minutes divided by visits, both over the same stretch of the past week (Little's law). It needs two daily visit samples at least 12 hours apart and counts idle time, so games people leave running read high. Figures above 180 minutes are left blank, because they mean visits are not being counted. Use it to compare games rather than as an exact figure.
 
 ## Platform charts and community signals
 

@@ -204,6 +204,7 @@ const columns = [
       td.title = days == null ? 'Release date not fetched yet' : [g.created && `Created ${utcDate(g.created)}`, g.launch_estimated && `First seen on Up-and-Coming ${utcDate(g.first_up_and_coming)}. The platform limits that chart to games published in the past 28 days, so it launched no earlier than ${utcDate(new Date(Date.parse(g.first_up_and_coming) - 28 * DAY))}`].filter(Boolean).join(' · ');
     }},
   {id: 'players', label: 'PLAYING NOW', sort: 'players', on: true, render(td, g) { td.classList.add('number'); td.append(format.format(g.players)); }},
+  {id: 'minutes', label: 'MIN/VISIT ≈', sort: 'minutes_per_visit', on: true, title: 'About how many minutes a player stays each time they open the game, over the past week. Estimated from player counts and visits, and time spent idle counts too, so use it to compare games. Blank until a game has two days of visits.', ...textCell(g => g.minutes_per_visit == null ? '—' : g.minutes_per_visit.toFixed(1))},
   {id: 'spark', label: '30-DAY PEAKS', on: true, render: sparkCell},
   {id: 'period', on: true, dynamic: true, sort: 'period.pct', sub: 'period.delta', render: periodCell},
   {id: 'market', label: 'VS MARKET', sort: 'period.vsMarket', on: true, title: 'Change over the selected period after removing the median game\'s move, which cancels weekends and holidays.',
@@ -241,12 +242,17 @@ const columns = [
   {id: 'updated', label: 'UPDATED', sort: 'updated_days', first: 1, ...textCell(g => ageText(g.updated_days))},
   {id: 'genre', label: 'GENRE', sort: 'genre', first: 1, ...textCell(g => g.subgenre || g.genre || '—')},
   {id: 'visits', label: 'VISITS/DAY', sort: 'visits_per_day', ...textCell(g => g.visits_per_day == null ? '—' : compact.format(g.visits_per_day))},
-  {id: 'minutes', label: 'MIN/VISIT ≈', sort: 'minutes_per_visit', title: 'A rough estimate of time per visit from average players and visits per day. Longer usually means better retention.', ...textCell(g => g.minutes_per_visit == null ? '—' : g.minutes_per_visit.toFixed(1))},
   {id: 'likes', label: 'LIKES', sort: 'like_pct', ...textCell(g => g.like_pct == null ? '—' : `${g.like_pct.toFixed(0)}%`)},
   {id: 'favorites', label: 'FAVORITES', sort: 'favorites', ...textCell(g => g.favorites == null ? '—' : compact.format(g.favorites))},
   {id: 'total', label: 'TOTAL VISITS', sort: 'visits', ...textCell(g => g.visits == null ? '—' : compact.format(g.visits))},
 ];
 const visible = new Set(storageGet('columns', null) ?? columns.filter(c => c.on).map(c => c.id));
+// A saved column choice predates minutes per visit joining the standard set, so it is added once. Unticking it then sticks.
+if (!storageGet('columns-minutes', false)) {
+  visible.add('minutes');
+  if (storageGet('columns', null)) storageSet('columns', [...visible]);
+  storageSet('columns-minutes', true);
+}
 const tierOf = score => score >= 70 ? 'Hot' : score >= 40 ? 'Building' : score >= 15 ? 'Watch' : '';
 
 function theme() {

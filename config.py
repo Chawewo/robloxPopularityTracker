@@ -37,6 +37,8 @@ WINDOW_TOLERANCE_MINUTES = {1: 20, 6: 90, 24: 180, 48: 180, 72: 180, 168: 180}
 RETENTION_DAYS = 30  # Raw snapshots only. Daily peaks in data/daily are kept permanently.
 TOP_N = 100  # Display limit per lens; JSON retains all eligible games for sorting.
 STALE_MINUTES = 45
+PLAY_TIME_MIN_READINGS = 8  # Fewer player counts than this is too thin to estimate minutes per visit.
+PLAY_TIME_MAX_MINUTES = 180  # Above this the visit counter is missing visits, so the figure is left blank.
 SNAPSHOT_FILE_BYTES = 40 * 1024 * 1024
 PUBLISHED_HISTORY_DAYS = 365  # Daily peaks sent to the dashboard for any-length comparisons.
 

@@ -53,17 +53,23 @@ def describe(detail, latest):
         like_pct=round(up / (up + down) * 100, 1) if up is not None and down is not None and up + down else None)
 
 
-def engagement_rates(data_dir, latest):
-    """Visits and favorites per day from the first and last sample in the past week."""
+def engagement_samples(data_dir, latest):
+    """Each game's daily visits/favorites/likes samples from the past week, oldest first."""
     cutoff = utc_text(latest - timedelta(days=8))
     samples = defaultdict(list)
     for path in sorted((Path(data_dir) / "engagement").glob("*.csv"))[-2:]:
         for row in read_csv(path):
             if row["fetched_at"] >= cutoff and row["visits"]:
                 samples[row["game_id"]].append(row)
+    for rows in samples.values():
+        rows.sort(key=lambda row: row["fetched_at"])
+    return samples
+
+
+def engagement_rates(samples):
+    """Visits and favorites per day from the first and last sample in the past week."""
     rates = {}
     for game_id, rows in samples.items():
-        rows.sort(key=lambda row: row["fetched_at"])
         first, last = rows[0], rows[-1]
         days = (parse_time(last["fetched_at"]) - parse_time(first["fetched_at"])).total_seconds() / 86400
         if days >= 0.5:
@@ -72,6 +78,34 @@ def engagement_rates(data_dir, latest):
                 favorites_per_day=round((int(last["favorites"] or 0) - int(first["favorites"] or 0)) / days),
                 visits_accel_pct=visits_acceleration(rows), like_change=like_change(first, last))
     return rates
+
+
+def minutes_per_visit(rows, readings):
+    """Average minutes a visit lasts: player-minutes divided by visits over the same stretch of time.
+
+    Little's law. Both sides must cover the same hours: a week's average player count set against
+    a day's visits nearly doubled the figure for a game that was growing fast.
+    """
+    slack = timedelta(hours=1)
+    if not readings:
+        return None
+    seen_from, seen_to = readings[0][0] - slack, readings[-1][0] + slack
+    visits = [(stamp, int(row["visits"])) for stamp, row in ((parse_time(row["fetched_at"]), row) for row in rows)
+              if seen_from <= stamp <= seen_to]
+    if len(visits) < 2:
+        return None
+    (start, before), (end, after) = visits[0], visits[-1]
+    inside = [(stamp, players) for stamp, players in readings if start <= stamp <= end]
+    if after <= before or end - start < timedelta(hours=12) or len(inside) < config.PLAY_TIME_MIN_READINGS:
+        return None
+    covered = (inside[-1][0] - inside[0][0]).total_seconds()
+    if covered < (end - start).total_seconds() * 0.75:
+        return None
+    # Weighted by time, so an hour with many readings counts no more than an hour with few.
+    area = sum((left + right) / 2 * (later - earlier).total_seconds()
+               for (earlier, left), (later, right) in zip(inside, inside[1:]))
+    minutes = area / covered * (end - start).total_seconds() / 60 / (after - before)
+    return round(minutes, 1) if minutes <= config.PLAY_TIME_MAX_MINUTES else None
 
 
 def visits_acceleration(rows):
@@ -251,7 +285,8 @@ def build(data_dir=config.DATA_DIR, now=None):
     if any(snapshot_counts[stamp] != count for stamp, count in recent.items()):
         raise ValueError("Snapshot rows do not match the completed collection manifest")
     details = {row["game_id"]: row for row in read_csv(data_dir / "details.csv")}
-    rates = engagement_rates(data_dir, latest) if latest else {}
+    engagement = engagement_samples(data_dir, latest) if latest else {}
+    rates = engagement_rates(engagement)
     dates, daily = read_daily(data_dir)
     floors = read_floors(data_dir) + [current_floor]
     new_players = daily_change(data_dir, "badges", "game_id", "daily_awards", latest) if latest else {}
@@ -333,12 +368,9 @@ def build(data_dir=config.DATA_DIR, now=None):
         rate = rates.get(game_id)
         described = describe(details.get(game_id), latest)
         creator_id = details.get(game_id, {}).get("creator_id")
-        week = [count for stamp, count in ordered if stamp > latest - timedelta(days=7)]
         public_from, public_by = public_window(found, meta["first_seen"])
         described_age = described["age_days"]
         chance = model.get(game_id)
-        # Little's law: average concurrent players = arrivals per minute x minutes per visit.
-        minutes = round(sum(week) / len(week) * 1440 / rate["visits_per_day"], 1) if rate and rate["visits_per_day"] > 0 else None
         rows.append(dict(game_id=game_id, name=meta["name"], icon_url=meta["icon_url"],
             players=current, windows=windows, since_last=since_last, first_seen=meta["first_seen"],
             new_entrant=observed_new or crossed, crossed_floor=crossed,
@@ -346,7 +378,7 @@ def build(data_dir=config.DATA_DIR, now=None):
             available_windows=len(available), traction=current >= config.MIN_PLAYERS,
             peak_24h=rolling[game_id], tracked_peak=record,
             below_tracked_peak_pct=round((record - current) / record * 100, 1),
-            tracked_days=(latest - first_seen).days, minutes_per_visit=minutes,
+            tracked_days=(latest - first_seen).days, minutes_per_visit=minutes_per_visit(engagement.get(game_id, ()), ordered),
             **described, **(rate or dict(visits_per_day=None, favorites_per_day=None, visits_accel_pct=None, like_change=None)),
             favorites_per_1k=round(described["favorites"] / described["visits"] * 1000, 2) if described["visits"] and described["favorites"] is not None else None,
             new_players=new_players.get(game_id, (None, None))[0], new_players_change_pct=new_players.get(game_id, (None, None))[1],

@@ -11,7 +11,7 @@ import backtest
 import collect
 import config
 import enrich
-from analyze import build
+from analyze import build, minutes_per_visit
 from collect import prune, read_csv, save_snapshot
 from rollup import read_daily, rollup
 from signals import level, market_index, rising_streak, score
@@ -163,7 +163,45 @@ class AnalyzeTests(Workspace):
         self.assertEqual(row["genre"], "Simulation")
         self.assertEqual(row["like_pct"], 90)
         self.assertEqual(row["visits_per_day"], 2000)
-        self.assertEqual(row["minutes_per_visit"], 1036.8)
+        self.assertIsNone(row["minutes_per_visit"])  # One player count is not enough to estimate play time.
+
+
+class PlayTimeTests(unittest.TestCase):
+    start = datetime(2026, 9, 1, tzinfo=timezone.utc)
+
+    def readings(self, hours, players):
+        return [(self.start + timedelta(hours=hour), players(hour)) for hour in hours]
+
+    def visits(self, *samples):
+        return [dict(fetched_at=(self.start + timedelta(hours=hour)).isoformat().replace("+00:00", "Z"), visits=str(count))
+                for hour, count in samples]
+
+    def test_steady_game(self):
+        # 100 players all day is 144,000 player-minutes; 14,400 visits makes 10 minutes each.
+        self.assertEqual(minutes_per_visit(self.visits((0, 1000), (24, 15400)), self.readings(range(25), lambda hour: 100)), 10)
+
+    def test_players_outside_the_visit_samples_do_not_count(self):
+        readings = self.readings(range(73), lambda hour: 100 if hour <= 24 else 5000)
+        self.assertEqual(minutes_per_visit(self.visits((0, 1000), (24, 15400)), readings), 10)
+
+    def test_visits_from_before_the_first_player_count_are_left_out(self):
+        rows = self.visits((-72, 0), (0, 1000), (24, 15400))
+        self.assertEqual(minutes_per_visit(rows, self.readings(range(25), lambda hour: 100)), 10)
+
+    def test_busy_sampling_does_not_outweigh_quiet_hours(self):
+        # Half the day at 300 read every 15 minutes, half at 100 read hourly: the average is 200.
+        hours = [quarter / 4 for quarter in range(48)] + list(range(12, 25))
+        found = minutes_per_visit(self.visits((0, 0), (24, 14400)), self.readings(hours, lambda hour: 300 if hour < 12 else 100))
+        self.assertAlmostEqual(found, 20, delta=0.2)
+
+    def test_blank_when_it_cannot_be_trusted(self):
+        flat = self.readings(range(25), lambda hour: 100)
+        self.assertIsNone(minutes_per_visit(self.visits((0, 1000)), flat))
+        self.assertIsNone(minutes_per_visit(self.visits((0, 1000), (6, 5000)), flat))
+        self.assertIsNone(minutes_per_visit(self.visits((0, 1000), (24, 1000)), flat))
+        self.assertIsNone(minutes_per_visit(self.visits((0, 1000), (24, 1100)), flat))  # 1,440 minutes a visit.
+        self.assertIsNone(minutes_per_visit(self.visits((0, 1000), (24, 15400)), flat[:3] + flat[-3:]))  # Six readings.
+        self.assertIsNone(minutes_per_visit(self.visits((0, 1000), (24, 15400)), []))
 
 
 def rate_limited(url="http://x"):
